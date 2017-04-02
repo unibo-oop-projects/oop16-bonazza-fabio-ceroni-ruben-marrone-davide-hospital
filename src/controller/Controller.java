@@ -2,6 +2,8 @@ package controller;
 
 import java.util.List;
 
+import model.Patient;
+
 /**
  * Controller interface.
  * 
