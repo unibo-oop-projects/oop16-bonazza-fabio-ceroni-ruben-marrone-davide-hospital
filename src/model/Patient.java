@@ -126,9 +126,15 @@ public final class Patient {
             this.priority = p;
             return this;
         }
+        /**
+         * Builds the patient.
+         * 
+         * @return Patient
+         * @throws IllegalStateException
+         */
         public Patient build() throws IllegalStateException {
-            if ("controlli" == null) {
-                    throw new IllegalStateException("");
+            if (this.name == null || this.surname == null || this.codfis == null || this.sex == null || disease == null || age < 0) { //mettere enum per sessi e priorità?
+                    throw new IllegalStateException("Invalid Input");
             }
             return new Patient(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated);
         }
