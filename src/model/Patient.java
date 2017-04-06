@@ -116,7 +116,7 @@ public final class Patient {
         /**
          * adds the name.
          * 
-         * @param n
+         * @param n name
          * @return patient
          */
         public Builder name(final String n) {
@@ -126,7 +126,7 @@ public final class Patient {
         /**
          * adds the surname.
          * 
-         * @param c
+         * @param c surname
          * @return patient
          */
         public Builder surname(final String c) {
@@ -136,7 +136,7 @@ public final class Patient {
         /**
          * adds the fiscal code.
          * 
-         * @param cf
+         * @param cf fiscal code
          * @return patient
          */
         public Builder codfis(final String cf) {
@@ -146,7 +146,7 @@ public final class Patient {
         /**
          * adds the sex.
          * 
-         * @param s
+         * @param s sex
          * @return patient
          */
         public Builder sex(final String s) {
@@ -156,7 +156,7 @@ public final class Patient {
         /**
          * adds the disease.
          * 
-         * @param d
+         * @param d disease
          * @return patient
          */
         public Builder disease(final String d) {
@@ -166,7 +166,7 @@ public final class Patient {
         /**
          * adds log, empty by default.
          * 
-         * @param l
+         * @param l log
          * @return patient
          */
         public Builder log(final String l) {
@@ -176,7 +176,7 @@ public final class Patient {
         /**
          * adds the age.
          * 
-         * @param a
+         * @param a age
          * @return patient
          */
         public Builder age(final int a) {
@@ -186,7 +186,7 @@ public final class Patient {
         /**
          * adds the priority.
          * 
-         * @param p
+         * @param p priority
          * @return patient
          */
         public Builder priority(final int p) { //decidere i livelli di priorità

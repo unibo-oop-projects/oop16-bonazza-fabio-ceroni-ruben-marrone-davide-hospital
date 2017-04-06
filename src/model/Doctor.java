@@ -83,7 +83,7 @@ public final class Doctor {
         /**
          * adds the name.
          * 
-         * @param n
+         * @param n name
          * @return doctor
          */
         public Builder name(final String n) {
@@ -93,7 +93,7 @@ public final class Doctor {
         /**
          * adds the surname.
          * 
-         * @param c
+         * @param c surname
          * @return doctor
          */
         public Builder surname(final String c) {
@@ -103,7 +103,7 @@ public final class Doctor {
         /**
          * adds the fiscal code.
          * 
-         * @param cf
+         * @param cf fiscal code
          * @return doctor
          */
         public Builder codfis(final String cf) {
@@ -113,7 +113,7 @@ public final class Doctor {
         /**
          * adds the sex.
          * 
-         * @param s
+         * @param s sex
          * @return doctor
          */
         public Builder sex(final String s) {
@@ -123,7 +123,7 @@ public final class Doctor {
         /**
          * adds the age.
          * 
-         * @param a
+         * @param a age
          * @return doctor
          */
         public Builder age(final int a) {
@@ -132,7 +132,7 @@ public final class Doctor {
         }
         /**
          * 
-         * @param sp
+         * @param sp specialization
          * @return doctor
          */
         public Builder specializ(final String sp) {
