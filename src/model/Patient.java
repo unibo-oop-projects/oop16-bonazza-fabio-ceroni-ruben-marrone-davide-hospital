@@ -32,6 +32,73 @@ public final class Patient {
         this.isoperated = isoperated;
     }
     /**
+     * name getter.
+     * @return patient's name
+     */
+    public String getName() {
+        return this.name;
+    }
+    /**
+     * surname getter.
+     * @return patient's surname
+     */
+    public String getSurname() {
+        return this.surname;
+    }
+    /**
+     * codfis getter.
+     * @return patient's fiscal code
+     */
+    public String getCodfis() {
+        return this.codfis;
+    }
+    /**
+     * sex getter.
+     * @return patient's sex
+     */
+    public String getSex() {
+        return this.sex;
+    }
+    /**
+     * disease getter.
+     * @return patient's disease
+     */
+    public String getDisease() {
+        return this.disease;
+    }
+    /**
+     * log getter.
+     * @return patient's log
+     */
+    public String getLog() {
+        if (this.log.isPresent()) {
+            return this.log.get();
+        } else {
+            return "Log assente";
+        }
+    }
+    /**
+     * age getter.
+     * @return patient's age
+     */
+    public int getAge() {
+        return this.age;
+    }
+    /**
+     * priority getter.
+     * @return patient's priority
+     */
+    public int getPriority() {
+        return this.priority;
+    }
+    /**
+     * operation getter.
+     * @return patient's surgery status
+     */
+    public boolean getOperated() {
+        return this.isoperated;
+    }
+    /**
      * 
      * builder class.
      *
@@ -52,7 +119,7 @@ public final class Patient {
          * @param n
          * @return patient
          */
-        public Builder name(String n) {
+        public Builder name(final String n) {
             this.name = n;
             return this;
         }
@@ -62,7 +129,7 @@ public final class Patient {
          * @param c
          * @return patient
          */
-        public Builder surname(String c) {
+        public Builder surname(final String c) {
             this.surname = c;
             return this;
         }
@@ -72,7 +139,7 @@ public final class Patient {
          * @param cf
          * @return patient
          */
-        public Builder codfis(String cf) {
+        public Builder codfis(final String cf) {
             this.codfis = cf;
             return this;
         }
@@ -82,7 +149,7 @@ public final class Patient {
          * @param s
          * @return patient
          */
-        public Builder sex(String s) {
+        public Builder sex(final String s) {
             this.sex = s;
             return this;
         }
@@ -92,7 +159,7 @@ public final class Patient {
          * @param d
          * @return patient
          */
-        public Builder disease(String d) {
+        public Builder disease(final String d) {
             this.disease = d;
             return this;
         }
@@ -102,7 +169,7 @@ public final class Patient {
          * @param l
          * @return patient
          */
-        public Builder log(String l) {
+        public Builder log(final String l) {
             this.log = Optional.ofNullable(l);
             return this;
         }
@@ -112,7 +179,7 @@ public final class Patient {
          * @param a
          * @return patient
          */
-        public Builder age(int a) {
+        public Builder age(final int a) {
             this.age = a;
             return this;
         }
@@ -122,7 +189,7 @@ public final class Patient {
          * @param p
          * @return patient
          */
-        public Builder priority(int p) {//decidere i livelli di priorità
+        public Builder priority(final int p) { //decidere i livelli di priorità
             this.priority = p;
             return this;
         }
