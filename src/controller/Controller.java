@@ -40,7 +40,7 @@ public interface Controller {
    *          the Patient to dismiss
    */
 
-  void dismissPatient(Patient patient);
+  void dismissPatient(PatientImpl patient);
 
   /**
    * creates a Doctor using the input info and
@@ -82,13 +82,13 @@ public interface Controller {
    *    the Ward in which the Patient will be placed
    */
 
-  void assignPatient(Patient patient, Doctor doctor, Ward ward);
+  void assignPatient(PatientImpl patient, Doctor doctor, Ward ward);
 
   /**
    * uses the Model method to return the List of all Patients.
    */
 
-  List<Patient> getPatients();
+  List<PatientImpl> getPatients();
 
   /**
    * uses the Model method to return the List of all Doctors.
@@ -105,7 +105,7 @@ public interface Controller {
    *    the room in which the Patient will be operated
    */
 
-  void startOperation(Patient patient, OperatingRoom room);
+  void startOperation(PatientImpl patient, OperatingRoom room);
   
   /**
    * uses the Model method to end a surgery operation.
@@ -131,6 +131,6 @@ public interface Controller {
    *    the message to add to the log
    */
 
-  void updateLog(Patient patient, String log);
+  void updateLog(PatientImpl patient, String log);
 
 }

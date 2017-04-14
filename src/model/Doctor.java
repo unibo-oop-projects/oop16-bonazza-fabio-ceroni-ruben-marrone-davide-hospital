@@ -2,7 +2,7 @@ package model;
 
 import java.util.Optional;
 
-import model.Patient.Builder;
+import model.PatientImpl.Builder;
 
 /**
  * 

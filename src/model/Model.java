@@ -41,7 +41,7 @@ public interface Model {
      * returns a list of all patients in the hospital.
      * @return list of patients
      */
-    List<Patient> getAllPatients();
+    List<PatientImpl> getAllPatients();
     /**
      * returns a list of all Doctors in the hospital.
      * @return list of doctors
