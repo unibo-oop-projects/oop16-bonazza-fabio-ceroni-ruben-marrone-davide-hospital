@@ -15,11 +15,11 @@ public final class PatientImpl implements Patient {
     private final String disease;
     private final Optional<String> log;
     private final int age;
-    private final int priority;
+    private final String priority;
     private final boolean isoperated;
 
     private PatientImpl(final String name, final String surname, final String codfis, final String sex, final String disease,
-            final Optional<String> log, final int age, final int priority, final boolean isoperated) {
+            final Optional<String> log, final int age, final String priority, final boolean isoperated) {
         super();
         this.name = name;
         this.surname = surname;
@@ -88,7 +88,7 @@ public final class PatientImpl implements Patient {
      * @see model.Patient#getPriority()
      */
     @Override
-    public int getPriority() {
+    public String getPriority() {
         return this.priority;
     }
     /* (non-Javadoc)
@@ -111,7 +111,7 @@ public final class PatientImpl implements Patient {
         private String disease;
         private Optional<String> log = Optional.empty();
         private int age;
-        private int priority;
+        private String priority;
         private boolean isoperated = false; //falso a prescindere quando arriva
         /**
          * adds the name.
@@ -189,7 +189,7 @@ public final class PatientImpl implements Patient {
          * @param p priority
          * @return patient
          */
-        public Builder priority(final int p) { //decidere i livelli di priorità
+        public Builder priority(final String p) { //decidere i livelli di priorità
             this.priority = p;
             return this;
         }
@@ -200,7 +200,8 @@ public final class PatientImpl implements Patient {
          * @throws IllegalStateException e
          */
         public Patient build() throws IllegalStateException {
-            if (this.name == null || this.surname == null || this.codfis == null || this.sex == null || disease == null || age < 0) { //mettere enum per sessi e priorità?
+            if (this.name == null || this.surname == null || this.codfis == null
+                    || Enums.Sexes.isValidSex(sex) || Enums.Priorities.isValiPrio(priority) || disease == null || age < 0) { 
                     throw new IllegalStateException("Invalid Input");
             }
             return new PatientImpl(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated);

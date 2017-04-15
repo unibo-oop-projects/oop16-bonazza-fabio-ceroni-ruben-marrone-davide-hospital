@@ -52,7 +52,7 @@ public interface Patient {
      * priority getter.
      * @return patient's priority
      */
-    int getPriority();
+    String getPriority();
 
     /**
      * operation getter.

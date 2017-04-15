@@ -142,7 +142,8 @@ public final class DoctorImpl implements Doctor {
          * @throws IllegalStateException e
          */
         public Doctor build() throws IllegalStateException {
-            if (this.name == null || this.surname == null || this.codfis == null || this.sex == null || specialization == null || age < 0) { //mettere enum per sessi e priorità?
+            if (this.name == null || this.surname == null || this.codfis == null
+                    || Enums.Sexes.isValidSex(sex) || specialization == null || age < 0) {
                     throw new IllegalStateException("Invalid Input");
             }
             return new DoctorImpl(this.name, this.surname, this.codfis, this.sex, this.specialization, this.age);
