@@ -1,5 +1,9 @@
 package model;
-
+/**
+ * 
+ * Interface for Patient.
+ *
+ */
 public interface Patient {
 
     /**

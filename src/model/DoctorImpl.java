@@ -1,9 +1,5 @@
 package model;
 
-import java.util.Optional;
-
-import model.PatientImpl.Builder;
-
 /**
  * 
  * A Doctor.
@@ -17,7 +13,7 @@ public final class DoctorImpl implements Doctor {
     private final String specialization;
     private final int age;
 
-    private DoctorImpl(String name, String surname, String codfis, String sex, String specialization, int age) {
+    private DoctorImpl(final String name, final String surname, final String codfis, final String sex, final String specialization, final int age) {
         super();
         this.name = name;
         this.surname = surname;
@@ -143,7 +139,7 @@ public final class DoctorImpl implements Doctor {
          * Builds the doctor.
          * 
          * @return doctor
-         * @throws IllegalStateException
+         * @throws IllegalStateException e
          */
         public Doctor build() throws IllegalStateException {
             if (this.name == null || this.surname == null || this.codfis == null || this.sex == null || specialization == null || age < 0) { //mettere enum per sessi e priorità?

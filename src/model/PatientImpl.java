@@ -18,8 +18,8 @@ public final class PatientImpl implements Patient {
     private final int priority;
     private final boolean isoperated;
 
-    private PatientImpl(String name, String surname, String codfis, String sex, String disease, Optional<String> log, int age,
-            int priority, boolean isoperated) {
+    private PatientImpl(final String name, final String surname, final String codfis, final String sex, final String disease,
+            final Optional<String> log, final int age, final int priority, final boolean isoperated) {
         super();
         this.name = name;
         this.surname = surname;
@@ -197,7 +197,7 @@ public final class PatientImpl implements Patient {
          * Builds the patient.
          * 
          * @return Patient
-         * @throws IllegalStateException
+         * @throws IllegalStateException e
          */
         public Patient build() throws IllegalStateException {
             if (this.name == null || this.surname == null || this.codfis == null || this.sex == null || disease == null || age < 0) { //mettere enum per sessi e priorità?
