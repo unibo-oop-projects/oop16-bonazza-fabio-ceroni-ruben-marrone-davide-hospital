@@ -9,7 +9,7 @@ import java.util.Optional;
  * Ward the Patient is assigned to.
  *
  */
-public class WardImpl {
+public final class WardImpl {
     private final String name;
     private final int numRooms;
     private final Map<Integer, Patient> occupiedRooms;
@@ -48,7 +48,8 @@ public class WardImpl {
     public static class Builder {
         private String name;
         private int numRooms;
-        private Map<Integer, Optional<Patient>> occupiedRooms = new  HashMap<>();///booooh
+        private Map<Integer, Optional<Patient>> occupiedRooms = new  HashMap<>(); ///Boo
+
         /**
          * Adds the name.
          * @param n 
@@ -66,7 +67,17 @@ public class WardImpl {
         public Builder numRooms(final int r) {
             this.numRooms = r;
             return this;
-        
+        }
+        public Ward build() throws IllegalArgumentException {
+            if (Enums.WardTypes.isValidWard(this.name) || this.numRooms < 0) {
+                throw new IllegalArgumentException("Invalid Input");
+            }
+            return new WardImpl(this.name, this.numRooms, /*aggiunegere*/ null);
+        }
+       /* public Builder occupiedRooms(final Patient p){
+            this.occupiedRooms.put(arg0, p);
+            return this;
+        }*/
     }
 
 
