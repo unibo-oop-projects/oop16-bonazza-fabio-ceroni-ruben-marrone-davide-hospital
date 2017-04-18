@@ -9,7 +9,7 @@ import java.util.Map;
 public interface Ward {
 
     /**
-     * occupiedRooms getter.
+     * occupiedRooms getter, filters out the rooms where the value (a patient) is empty.
      * @return Map<Integer, Patient> occupiedRooms
      */
     Map<Integer, Patient> getOccupiedRooms();
@@ -26,16 +26,21 @@ public interface Ward {
      */
     int getNumRooms();
 
-    /**
-     * fullRooms getter.
-     * @return int fullRooms
-     */
-    int getFullRooms();
 
     /**
      * assigns a ward to a patient.
+     * @throws IllegalStateException e
      * @param p Patient
      */
-    void assignPatient(Patient p);
+    void assignPatient(Patient p) throws IllegalStateException;
+
+    /**
+     * removes a patient from its ward and from the hospital.
+     * 
+     * @param p Patient
+     * @throws IllegalArgumentException 
+     */
+
+    void removePatient(Patient p) throws IllegalArgumentException;
 
 }

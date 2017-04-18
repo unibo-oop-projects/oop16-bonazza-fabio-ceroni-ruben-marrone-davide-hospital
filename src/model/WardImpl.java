@@ -2,6 +2,9 @@ package model;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Map.Entry;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
 
 /**
@@ -12,22 +15,23 @@ import java.util.Map;
 public final class WardImpl implements Ward {
     private final String name;
     private final int numRooms;
-    private int fullRooms;
-    private final Map<Integer, Patient> occupiedRooms;
+    //private int fullRooms;
+    private final Map<Integer, Optional<Patient>> rooms;
 
-    private WardImpl(final String name, final int numRooms, final int fullRooms, final Map<Integer, Patient> occupiedRooms) {
+    private WardImpl(final String name, final int numRooms, final Map<Integer, Optional<Patient>> rooms) {
         super();
         this.name = name;
         this.numRooms = numRooms;
-        this.occupiedRooms = occupiedRooms;
-        this.fullRooms = fullRooms;
+        this.rooms = rooms;
     }
     /* (non-Javadoc)
      * @see model.Ward#getOccupiedRooms()
      */
     @Override
     public Map<Integer, Patient> getOccupiedRooms() {
-        return occupiedRooms;
+        return rooms.entrySet().stream()
+                .filter(map -> map.getValue().isPresent())
+                .collect(Collectors.toMap(map -> map.getKey(), map -> map.getValue().get()));
     }
     /* (non-Javadoc)
      * @see model.Ward#getName()
@@ -45,18 +49,28 @@ public final class WardImpl implements Ward {
     }
 
     @Override
-    public int getFullRooms() {
-        return this.fullRooms;
+    public void assignPatient(final Patient p) throws IllegalStateException {
+        if (rooms.size() == numRooms) {
+            throw new IllegalStateException("Ward is full");
+        }
+        for (Entry<Integer, Optional<Patient>> elem : rooms.entrySet()) {
+            if (!elem.getValue().isPresent()) { //se è libera inserisco
+                elem.setValue(Optional.of(p));
+            }
+        }
+    }
+    @Override
+    public void removePatient(final Patient p) throws IllegalArgumentException {
+        if (!rooms.containsValue(p)) {
+            throw new IllegalStateException("Patient isn't present");
+        }
+        for (Entry<Integer, Optional<Patient>> elem : rooms.entrySet()) {
+            if (elem.getValue().get().equals(p)) {
+                elem.setValue(Optional.empty());
+            }
+        }
     }
 
-    @Override
-    public void assignPatient(final Patient p) throws IllegalStateException {
-        if (this.fullRooms >= this.numRooms) {
-            throw new IllegalStateException();
-        }
-        this.fullRooms++;
-        this.occupiedRooms.put(this.fullRooms, p);
-    }
     /**
      * Builder class.
      *
@@ -64,8 +78,8 @@ public final class WardImpl implements Ward {
     public static class Builder {
         private String name;
         private int numRooms;
-        private int fullRooms = 0; //vuoto di default
-        private Map<Integer, Patient> occupiedRooms = new  HashMap<>(); ///Boo
+       //private int fullRooms = 0; //vuoto di default
+        private Map<Integer, Optional<Patient>> rooms = new  HashMap<>(); ///Boo
 
 
         /**
@@ -87,7 +101,7 @@ public final class WardImpl implements Ward {
             return this;
         }
         /**
-         * builds the ward.
+         * builds the ward, fills the map of rooms with empties as there are currently no patients.
          * @return Wardimpl
          * @throws IllegalArgumentException e
          */
@@ -95,12 +109,11 @@ public final class WardImpl implements Ward {
             if (Enums.WardTypes.isValidWard(this.name) || this.numRooms < 0) {
                 throw new IllegalArgumentException("Invalid Input");
             }
-            return new WardImpl(this.name, this.numRooms, this.fullRooms, this.occupiedRooms);
+            for (int i = 0; i <= numRooms; i++) {
+                rooms.put(i, Optional.empty());
+            }
+            //qua riempio la mappa
+            return new WardImpl(this.name, this.numRooms, this.rooms);
         }
-       /* public Builder occupiedRooms(final Patient p){
-            this.occupiedRooms.put(arg0, p);
-            return this;
-        }*/
     }
-
 }
