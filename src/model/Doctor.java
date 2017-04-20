@@ -1,4 +1,7 @@
 package model;
+
+import java.util.List;
+
 /**
  * 
  * Interface for Doctor.
@@ -41,5 +44,18 @@ public interface Doctor {
      * @return doctor's age
      */
     int getAge();
+
+    /**
+     * gets the assigned Patients.
+     * @return list of assigned patients
+     * @throws Exception 
+     */
+    List<Patient> getAssignedPatients() throws Exception;
+
+    /**
+     * assigns a patient to the doctor.
+     * @param p patient
+     */
+    void assignPatient(Patient p);
 
 }
