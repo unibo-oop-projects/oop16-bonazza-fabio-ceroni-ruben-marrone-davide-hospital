@@ -202,8 +202,12 @@ public final class PatientImpl implements Patient {
      * @see model.Patient#getOperated()
      */
     @Override
-    public boolean getOperated() {
+    public boolean isOperated() {
         return this.isoperated;
+    }
+    @Override
+    public void updateLog(String log) {
+        this.log.concat("\n" + log);
     }
 
 }

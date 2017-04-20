@@ -80,9 +80,11 @@ public class Hospital implements Model, Serializable{
 
     @Override
     public void updatePatientLog(final Patient p, final String log) {
-        Ward w = (Ward) wards.stream() //prima cerco il paziente
-             .filter(wd -> wd.getOccupiedRooms().values().contains(p))
-             .limit(1);
+        wards.stream() //prima cerco il paziente
+             .filter(wd -> wd.getOccupiedRooms()
+                     .values().contains(p))
+             .findAny().get().getOccupiedRooms()
+                     .values().forEach(pt -> pt.updateLog(log));
     }
 
 
