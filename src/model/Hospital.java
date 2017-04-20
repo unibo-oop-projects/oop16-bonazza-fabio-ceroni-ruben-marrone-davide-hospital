@@ -1,0 +1,89 @@
+package model;
+
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+
+public class Hospital implements Model, Serializable{
+
+    private List<Patient> waitingRoom = new ArrayList<>();
+    private List<Doctor> doctors = new ArrayList<>();
+    private List<Ward> wards = new ArrayList<>();
+    //aggiungere le operatingroom
+    
+    @Override
+    public void addPatient(final Patient p) { //  CONTROLLI PER DUPLICATI? EQUALS? CODICE FISCALE??
+        waitingRoom.add(p);
+    }
+
+    @Override
+    public void removePatient(final Patient p) { // GESTIRE ECCEZIONE COME?? CAMBIARE IL WARD??
+        wards.forEach(w -> w.removePatient(p));
+    }
+
+    @Override
+    public void addDoctor(final Doctor d) {
+        doctors.add(d);
+    }
+
+    @Override
+    public void removeDoctor(final Doctor d) throws IllegalArgumentException {
+        if (!doctors.contains(d)) {
+            throw new IllegalArgumentException("Doctor does not exist");
+        }
+        doctors.remove(d);
+    }
+
+    @Override
+    public void treatPatient(final Patient p, final Doctor d, final Ward w) {
+        wards.stream()
+             .filter(wd -> wd.equals(w))
+             .forEach(wd -> wd.enterPatient(p)); //FORSE IL FOREACH SI PUò LEVARE E SOSTITUIRE CON UNA ROBA PIù BELLA
+        doctors.stream()
+               .filter(dc -> dc.equals(d))
+               .forEach(dc -> dc.assignPatient(p));
+    }
+
+    @Override
+    public List<PatientImpl> getAllPatients() {
+        return null;
+    }
+
+    @Override
+    public List<Doctor> getAllDoctors() {
+        return doctors;
+    }
+    
+    @Override
+    public List<Ward> getAllWards() {
+        return wards;
+    }
+    
+    @Override
+    public void startSurgery(final Patient p, OperatingRoom r) {
+        // TODO Auto-generated method stub
+        
+    }
+    
+    @Override
+    public void endSurgery(OperatingRoom r) {
+        // TODO Auto-generated method stub
+        
+    }
+
+
+    @Override
+    public List<OperatingRoom> getAllOperatingRooms() {
+        // TODO Auto-generated method stub
+        return null;
+    }
+
+    @Override
+    public void updatePatientLog(final Patient p, final String log) {
+        Ward w = (Ward) wards.stream() //prima cerco il paziente
+             .filter(wd -> wd.getOccupiedRooms().values().contains(p))
+             .limit(1);
+    }
+
+
+}

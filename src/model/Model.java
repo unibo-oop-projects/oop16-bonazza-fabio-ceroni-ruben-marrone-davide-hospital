@@ -26,10 +26,11 @@ public interface Model {
     void addDoctor(Doctor d);
     /**
      * Removes a Doctor from the hospital.
-     * 
+     * @throws IllegalArgumentException e
      * @param d Doctor to remove
+     * 
      */
-    void removeDoctor(Doctor d);
+    void removeDoctor(Doctor d) throws IllegalArgumentException;
     /**
      * assigns a room and a doctor to a patient.
      * @param p patient
@@ -48,6 +49,11 @@ public interface Model {
      */
     List<Doctor> getAllDoctors();
     /**
+     * returns a list of all wards in the hospital.
+     * @return list of wards
+     */
+    List<Ward> getAllWards();
+    /**
      * assigns an operatingroom to a patient.
      * @param p patient
      * @param r operatingroom
@@ -57,7 +63,7 @@ public interface Model {
      * removes a patient from and operatingroom.
      * @param r operatingroom
      */
-    void endtSurgery(OperatingRoom r);
+    void endSurgery(OperatingRoom r);
     /** 
      * returns a list of all operating rooms and their status.
      * @return list of operatingrooms
