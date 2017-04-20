@@ -28,11 +28,11 @@ public interface Ward {
 
 
     /**
-     * assigns a ward to a patient.
+     * enters a Patient into a ward.
      * @throws IllegalStateException e
      * @param p Patient
      */
-    void assignPatient(Patient p) throws IllegalStateException;
+    void enterPatient(Patient p) throws IllegalStateException;
 
     /**
      * removes a patient from its ward and from the hospital.
