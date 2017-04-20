@@ -1,7 +1,5 @@
 package model;
 
-import java.util.Optional;
-
 /**
  * 
  * A patient to be cured.
@@ -13,13 +11,13 @@ public final class PatientImpl implements Patient {
     private final String codfis;
     private final String sex;
     private final String disease;
-    private final Optional<String> log;
+    private final String log;
     private final int age;
     private final String priority;
     private final boolean isoperated;
 
     private PatientImpl(final String name, final String surname, final String codfis, final String sex, final String disease,
-            final Optional<String> log, final int age, final String priority, final boolean isoperated) {
+            final String log, final int age, final String priority, final boolean isoperated) {
         super();
         this.name = name;
         this.surname = surname;
@@ -30,73 +28,6 @@ public final class PatientImpl implements Patient {
         this.age = age;
         this.priority = priority;
         this.isoperated = isoperated;
-    }
-    /* (non-Javadoc)
-     * @see model.Patient#getName()
-     */
-    @Override
-    public String getName() {
-        return this.name;
-    }
-    /* (non-Javadoc)
-     * @see model.Patient#getSurname()
-     */
-    @Override
-    public String getSurname() {
-        return this.surname;
-    }
-    /* (non-Javadoc)
-     * @see model.Patient#getCodfis()
-     */
-    @Override
-    public String getCodfis() {
-        return this.codfis;
-    }
-    /* (non-Javadoc)
-     * @see model.Patient#getSex()
-     */
-    @Override
-    public String getSex() {
-        return this.sex;
-    }
-    /* (non-Javadoc)
-     * @see model.Patient#getDisease()
-     */
-    @Override
-    public String getDisease() {
-        return this.disease;
-    }
-    /* (non-Javadoc)
-     * @see model.Patient#getLog()
-     */
-    @Override
-    public String getLog() {
-        if (this.log.isPresent()) {
-            return this.log.get();
-        } else {
-            return "Log assente";
-        }
-    }
-    /* (non-Javadoc)
-     * @see model.Patient#getAge()
-     */
-    @Override
-    public int getAge() {
-        return this.age;
-    }
-    /* (non-Javadoc)
-     * @see model.Patient#getPriority()
-     */
-    @Override
-    public String getPriority() {
-        return this.priority;
-    }
-    /* (non-Javadoc)
-     * @see model.Patient#getOperated()
-     */
-    @Override
-    public boolean getOperated() {
-        return this.isoperated;
     }
     /**
      * 
@@ -109,7 +40,7 @@ public final class PatientImpl implements Patient {
         private String codfis;
         private String sex;
         private String disease;
-        private Optional<String> log = Optional.empty();
+        private String log = "";
         private int age;
         private String priority;
         private boolean isoperated = false; //falso a prescindere quando arriva
@@ -170,7 +101,7 @@ public final class PatientImpl implements Patient {
          * @return patient
          */
         public Builder log(final String l) {
-            this.log = Optional.ofNullable(l);
+            this.log = l;
             return this;
         }
         /**
@@ -207,4 +138,72 @@ public final class PatientImpl implements Patient {
             return new PatientImpl(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated);
         }
     }
+    /* (non-Javadoc)
+     * @see model.Patient#getName()
+     */
+    @Override
+    public String getName() {
+        return this.name;
+    }
+    /* (non-Javadoc)
+     * @see model.Patient#getSurname()
+     */
+    @Override
+    public String getSurname() {
+        return this.surname;
+    }
+    /* (non-Javadoc)
+     * @see model.Patient#getCodfis()
+     */
+    @Override
+    public String getCodfis() {
+        return this.codfis;
+    }
+    /* (non-Javadoc)
+     * @see model.Patient#getSex()
+     */
+    @Override
+    public String getSex() {
+        return this.sex;
+    }
+    /* (non-Javadoc)
+     * @see model.Patient#getDisease()
+     */
+    @Override
+    public String getDisease() {
+        return this.disease;
+    }
+    /* (non-Javadoc)
+     * @see model.Patient#getLog()
+     */
+    @Override
+    public String getLog() {
+        if (!this.log.isEmpty()) {
+            return this.log;
+        } else {
+            return "Log assente";
+        }
+    }
+    /* (non-Javadoc)
+     * @see model.Patient#getAge()
+     */
+    @Override
+    public int getAge() {
+        return this.age;
+    }
+    /* (non-Javadoc)
+     * @see model.Patient#getPriority()
+     */
+    @Override
+    public String getPriority() {
+        return this.priority;
+    }
+    /* (non-Javadoc)
+     * @see model.Patient#getOperated()
+     */
+    @Override
+    public boolean getOperated() {
+        return this.isoperated;
+    }
+
 }
