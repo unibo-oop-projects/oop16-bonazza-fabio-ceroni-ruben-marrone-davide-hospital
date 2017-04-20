@@ -43,4 +43,5 @@ public interface Ward {
 
     void removePatient(Patient p) throws IllegalArgumentException;
 
+
 }
