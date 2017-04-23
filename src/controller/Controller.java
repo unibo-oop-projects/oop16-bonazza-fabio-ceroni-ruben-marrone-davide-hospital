@@ -1,8 +1,7 @@
 package controller;
 
 import java.util.List;
-
-import model.Patient;
+import model.*;
 
 /**
  * Controller interface.
@@ -33,7 +32,7 @@ public interface Controller {
    *          priority of the Patient
    */
 
-  void createPatient(String name, String surname, String codFis, int age, String sex, String disease, int priority);
+  void createPatient(String name, String surname, String codFis, String sex, String disease, int age, int priority);
 
   /**
    * uses the Model method to dismiss a Patient.
@@ -96,7 +95,7 @@ public interface Controller {
    * uses the Model method to return the List of all Doctors.
    */
 
-  List<Doctors> getDoctors();
+  List<Doctor> getDoctors();
 
   /**
    * uses the Model method to start a surgery operation.

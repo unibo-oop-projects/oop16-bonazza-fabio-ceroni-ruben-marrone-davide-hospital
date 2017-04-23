@@ -1,75 +1,106 @@
 package controller;
 
 import java.util.List;
+import model.*;
 
-import model.Patient;
-
-public class ControllerImpl implements Controller {
+public final class ControllerImpl implements Controller {
+  
+  Hospital model = new Hospital();
 
   @Override
-  public void createPatient(String name, String surname, String codFis, int age, String sex, String disease,
-      int priority) {
-    // TODO Auto-generated method stub
+  public void createPatient(String name, String surname, String codFis,
+      String sex, String disease, int age, int priority) {
+
+    Patient patient = new Patient.Builder()
+        .name(name)
+        .surname(surname)
+        .codfis(codFis)
+        .sex(sex)
+        .disease(disease)
+        .age(age)
+        .priority(priority)
+        .build();
+    
+    model.addPatient(patient);
     
   }
 
   @Override
   public void dismissPatient(Patient patient) {
-    // TODO Auto-generated method stub
+    
+    model.removePatient(patient);
     
   }
 
   @Override
-  public void createDoctor(String name, String surname, String codFis, int age, String sex, String specialization) {
-    // TODO Auto-generated method stub
+  public void createDoctor(String name, String surname, String codFis,
+      int age, String sex, String specialization) {
+    
+    Doctor doctor = new Doctor.Builder()
+        .name(name)
+        .surname(surname)
+        .codfis(codFis)
+        .sex(sex)
+        .specializ(specialization)
+        .age(age)
+        .build();
+
+    model.addDoctor(doctor);
     
   }
 
   @Override
   public void fireDoctor(Doctor doctor) {
-    // TODO Auto-generated method stub
+
+    model.removeDoctor(doctor);
     
   }
 
   @Override
   public void assignPatient(Patient patient, Doctor doctor, Ward ward) {
-    // TODO Auto-generated method stub
+
+    model.treatPatient(patient, doctor , ward);
     
   }
 
   @Override
   public List<Patient> getPatients() {
-    // TODO Auto-generated method stub
-    return null;
+    
+    return model.getAllPatients();
+    
   }
 
   @Override
-  public List<Doctors> getDoctors() {
-    // TODO Auto-generated method stub
-    return null;
+  public List<Doctor> getDoctors() {
+    
+    return model.getAllDoctors();
   }
 
   @Override
   public void startOperation(Patient patient, OperatingRoom room) {
-    // TODO Auto-generated method stub
+
+    model.startSurgery(patient, room);
     
   }
 
   @Override
   public void endOperation(OperatingRoom room) {
-    // TODO Auto-generated method stub
+
+    model.endtSurgery(room);
     
   }
 
   @Override
   public List<OperatingRoom> getOperatingRooms() {
-    // TODO Auto-generated method stub
-    return null;
+    
+    return model.getAllOperatingRoom();
+    
   }
 
   @Override
   public void updateLog(Patient patient, String log) {
-    // TODO Auto-generated method stub
+
+    model.updatePatientLog(patient, log);
     
   }
 
