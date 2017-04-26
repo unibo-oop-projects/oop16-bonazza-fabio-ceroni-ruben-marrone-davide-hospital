@@ -157,9 +157,9 @@ public final class DoctorImpl implements Doctor {
         return this.age;
     }
     @Override
-    public List<Patient> getAssignedPatients() throws Exception {
+    public List<Patient> getAssignedPatients() throws IllegalStateException {
         if (assignedPatients.size() == 0) {
-            throw new Exception("No assigned Patients");
+            throw new IllegalStateException("No assigned Patients");
         }
         return assignedPatients;
     }
