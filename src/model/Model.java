@@ -9,9 +9,10 @@ public interface Model {
     /**
      * Adds a new patient to the queue.
      * 
+     * @throws IllegalStateException e
      * @param p Patient to add.
      */
-    void addPatient(Patient p);
+    void addPatient(Patient p) throws IllegalStateException;
     /**
      * Removes a Patient from the hospital.
      * 
@@ -42,7 +43,7 @@ public interface Model {
      * returns a list of all patients in the hospital.
      * @return list of patients
      */
-    List<PatientImpl> getAllPatients();
+    List<Patient> getAllPatients();
     /**
      * returns a list of all Doctors in the hospital.
      * @return list of doctors

@@ -10,9 +10,14 @@ public class Hospital implements Model, Serializable{
     private List<Doctor> doctors = new ArrayList<>();
     private List<Ward> wards = new ArrayList<>();
     //aggiungere le operatingroom
-    
+
     @Override
-    public void addPatient(final Patient p) { //  CONTROLLI PER DUPLICATI? EQUALS? CODICE FISCALE??
+    public void addPatient(final Patient p) throws IllegalStateException{
+        waitingRoom.forEach(pt -> {
+            if (pt.getCodfis().equals(p.getCodfis())) {
+                throw new IllegalStateException("Patient already exists");
+            }
+        });
         waitingRoom.add(p);
     }
 
@@ -31,11 +36,14 @@ public class Hospital implements Model, Serializable{
         if (!doctors.contains(d)) {
             throw new IllegalArgumentException("Doctor does not exist");
         }
-        doctors.remove(d);
+        doctors.remove(d);//DEVO LEVARE I DOTTORI DAI PAZIENTI? si/ no??
+        
     }
 
     @Override
     public void treatPatient(final Patient p, final Doctor d, final Ward w) {
+        p.setDoctor(d);
+        
         wards.stream()
              .filter(wd -> wd.equals(w))
              .forEach(wd -> wd.enterPatient(p)); //FORSE IL FOREACH SI PUò LEVARE E SOSTITUIRE CON UNA ROBA PIù BELLA
@@ -45,8 +53,10 @@ public class Hospital implements Model, Serializable{
     }
 
     @Override
-    public List<PatientImpl> getAllPatients() {
-        return null;
+    public List<Patient> getAllPatients() {
+        List<Patient> l = new ArrayList<>();
+        wards.forEach(wd -> l.addAll(wd.getPatients()));
+        return l;
     }
 
     @Override
@@ -82,7 +92,7 @@ public class Hospital implements Model, Serializable{
     public void updatePatientLog(final Patient p, final String log) {
         wards.stream() //prima cerco il paziente
              .filter(wd -> wd.getOccupiedRooms()
-                     .values().contains(p))
+             .values().contains(p))
              .findAny().get().getOccupiedRooms()
                      .values().forEach(pt -> pt.updateLog(log));
     }

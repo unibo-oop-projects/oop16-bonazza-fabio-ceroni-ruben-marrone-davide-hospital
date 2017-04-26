@@ -1,6 +1,7 @@
 package model;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
@@ -16,7 +17,7 @@ public final class WardImpl implements Ward {
     private final int numRooms;
     private final Map<Integer, Patient> rooms;
 
-    private WardImpl(final String name, final int numRooms, final Map<Integer, Patient> rooms) {
+    private WardImpl(final String name, final int numRooms, final Map<Integer, Patient> rooms) {//LEVARE BUILDER
         super();
         this.name = name;
         this.numRooms = numRooms;
@@ -108,6 +109,11 @@ public final class WardImpl implements Ward {
                 elem.setValue(null);
             }
         }
+    }
+    @Override
+    public List<Patient> getPatients() {
+        return this.getOccupiedRooms().values().stream()
+                .collect(Collectors.toList());
     }
 
 }
