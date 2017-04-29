@@ -108,7 +108,7 @@ public final class DoctorImpl implements Doctor {
          */
         public Doctor build() throws IllegalStateException {
             if (this.name == null || this.surname == null || this.codfis == null
-                    || Enums.Sexes.isValidSex(sex) || specialization == null || age < 0) {
+                    || Enums.Sexes.isValidSex(sex) || Enums.Specializations.isValidSpec(specialization) || age < 0) {
                     throw new IllegalStateException("Invalid Input");
             }
             return new DoctorImpl(this.name, this.surname, this.codfis, this.sex, this.specialization, this.age, this.assignedPatients);
@@ -171,9 +171,6 @@ public final class DoctorImpl implements Doctor {
                 throw new IllegalArgumentException("Patient already assigned");
             }
         });
-       /*0 if (this.assignedPatients.contains(p)) {
-            throw new IllegalArgumentException("Patient already assigned");
-        }*/
         this.assignedPatients.add(p);
     }
     @Override
