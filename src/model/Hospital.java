@@ -109,7 +109,7 @@ public class Hospital implements Model, Serializable {
     public void updatePatientLog(final Patient p, final String log) {
         wards.stream() //prima cerco il paziente
              .filter(wd -> wd.getOccupiedRooms()
-             .values().filter(pt -> pt.getCodfis().equals(p.getCodfis()))/*contains(p))*/
+             .values().filter(pt -> pt.getCodfis().equals(p.getCodfis()))/*contains(p))*///nonvaa
              .findAny().get().getOccupiedRooms()
                      .values().forEach(pt -> pt.updateLog(log));
     }
