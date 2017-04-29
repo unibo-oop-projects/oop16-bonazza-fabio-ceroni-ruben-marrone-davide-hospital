@@ -15,53 +15,22 @@ import java.util.stream.Collectors;
 public final class WardImpl implements Ward {
     private final String name;
     private final int numRooms;
-    private final Map<Integer, Patient> rooms;
-
-    private WardImpl(final String name, final int numRooms, final Map<Integer, Patient> rooms) {//LEVARE BUILDER
+    private final Map<Integer, Patient> rooms = new  HashMap<>();
+    /**
+     * Constructor, creates an empty ward given name and number of rooms.
+     * @param name String
+     * @param numRooms int
+     * @throws IllegalArgumentException e
+     */
+    public WardImpl(final String name, final int numRooms) throws IllegalArgumentException { //LEVARE BUILDER
         super();
+        if (Enums.WardTypes.isValidWard(name) || numRooms < 0) {
+            throw new IllegalArgumentException("Invalid Input");
+        }
         this.name = name;
         this.numRooms = numRooms;
-        this.rooms = rooms;
-    }
-    /**
-     * Builder class.
-     *
-     */
-    public static class Builder {
-        private String name;
-        private int numRooms;
-        private Map<Integer, Patient> rooms = new  HashMap<>();
-        /**
-         * Adds the name.
-         * @param n 
-         * @return this
-         */
-        public Builder name(final String n) {
-            this.name = n;
-            return this;
-        }
-        /**
-         * Sets number of rooms.
-         * @param r 
-         * @return this
-         */
-        public Builder numRooms(final int r) {
-            this.numRooms = r;
-            return this;
-        }
-        /**
-         * builds the ward, fills the map of rooms with empties as there are currently no patients.
-         * @return Wardimpl
-         * @throws IllegalArgumentException e
-         */
-        public Ward build() throws IllegalArgumentException {
-            if (Enums.WardTypes.isValidWard(this.name) || this.numRooms < 0) {
-                throw new IllegalArgumentException("Invalid Input");
-            }
-            for (int i = 0; i <= numRooms; i++) { //qua riempio la mappa
-                rooms.put(i, null);
-            }
-            return new WardImpl(this.name, this.numRooms, this.rooms);
+        for (int i = 0; i <= numRooms; i++) { //qua riempio la mappa
+            rooms.put(i, null);
         }
     }
     /* (non-Javadoc)
