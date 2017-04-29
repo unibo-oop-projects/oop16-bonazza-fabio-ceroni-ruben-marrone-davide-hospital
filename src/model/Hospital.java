@@ -3,16 +3,24 @@ package model;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+/**
+ * Hospital Implementation.
+ * 
+ *
+ */
+public class Hospital implements Model, Serializable {
 
-public class Hospital implements Model, Serializable{
-
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -7863786660617651848L;
     private List<Patient> waitingRoom = new ArrayList<>();
     private List<Doctor> doctors = new ArrayList<>();
     private List<Ward> wards = new ArrayList<>();
     //aggiungere le operatingroom
 
     @Override
-    public void addPatient(final Patient p) throws IllegalStateException{
+    public void addPatient(final Patient p) throws IllegalStateException {
         waitingRoom.forEach(pt -> {
             if (pt.getCodfis().equals(p.getCodfis())) {
                 throw new IllegalStateException("Patient already exists");
@@ -23,6 +31,7 @@ public class Hospital implements Model, Serializable{
 
     @Override
     public void removePatient(final Patient p) { // GESTIRE ECCEZIONE COME?? CAMBIARE IL WARD??
+        doctors.forEach(d -> d.dismissPatient(p));
         wards.forEach(w -> w.removePatient(p));
     }
 
@@ -36,14 +45,14 @@ public class Hospital implements Model, Serializable{
         if (!doctors.contains(d)) {
             throw new IllegalArgumentException("Doctor does not exist");
         }
-        doctors.remove(d);//DEVO LEVARE I DOTTORI DAI PAZIENTI? si/ no??
-        
+        doctors.remove(d); //DEVO LEVARE I DOTTORI DAI PAZIENTI? si/ no??
+
     }
 
     @Override
     public void treatPatient(final Patient p, final Doctor d, final Ward w) {
         p.setDoctor(d);
-        
+
         wards.stream()
              .filter(wd -> wd.equals(w))
              .forEach(wd -> wd.enterPatient(p)); //FORSE IL FOREACH SI PUò LEVARE E SOSTITUIRE CON UNA ROBA PIù BELLA
@@ -63,12 +72,12 @@ public class Hospital implements Model, Serializable{
     public List<Doctor> getAllDoctors() {
         return doctors;
     }
-    
+
     @Override
     public List<Ward> getAllWards() {
         return wards;
     }
-    
+
     @Override
     public void startSurgery(final Patient p, OperatingRoom r) {
         // TODO Auto-generated method stub

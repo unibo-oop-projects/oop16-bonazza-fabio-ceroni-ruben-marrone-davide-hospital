@@ -138,7 +138,7 @@ public final class PatientImpl implements Patient {
                     || Enums.Sexes.isValidSex(sex) || Enums.Priorities.isValiPrio(priority) || disease == null || age < 0) { 
                     throw new IllegalStateException("Invalid Input");
             }
-            return new PatientImpl(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated,
+            return new PatientImpl(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated, 
                     this.doctor);
         }
     }
@@ -206,7 +206,7 @@ public final class PatientImpl implements Patient {
      * @see model.Patient#getOperated()
      */
     @Override
-    public boolean getOperatedStatus() {
+    public boolean isBeingOperated() {
         return this.isoperated;
     }
     @Override

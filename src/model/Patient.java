@@ -64,7 +64,7 @@ public interface Patient {
      * operation getter.
      * @return patient's surgery status
      */
-    boolean getOperatedStatus();
+    boolean isBeingOperated();
     /**
      * updates the patients log.
      * @param log l
