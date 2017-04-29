@@ -33,6 +33,12 @@ public interface Model {
      */
     void removeDoctor(Doctor d) throws IllegalArgumentException;
     /**
+     * adds a ward to the list.
+     * @throws IllegalStateException e
+     * @param w Ward
+     */
+    void addWard(Ward w) throws IllegalStateException;
+    /**
      * assigns a room and a doctor to a patient.
      * @param p patient
      * @param d doctor
@@ -76,4 +82,5 @@ public interface Model {
      * @param log log
      */
     void updatePatientLog(Patient p, String log);
+    
 }

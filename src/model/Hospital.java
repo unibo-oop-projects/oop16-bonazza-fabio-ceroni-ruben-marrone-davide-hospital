@@ -51,14 +51,22 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void treatPatient(final Patient p, final Doctor d, final Ward w) {
+        /*if (!wards.contains(w)) {
+            throw new IllegalArgumentException("Illegal Ward"); //boh
+        }*/
         p.setDoctor(d);
 
-        wards.stream()
-             .filter(wd -> wd.equals(w))
-             .forEach(wd -> wd.enterPatient(p)); //FORSE IL FOREACH SI PUò LEVARE E SOSTITUIRE CON UNA ROBA PIù BELLA
-        doctors.stream()
-               .filter(dc -> dc.equals(d))
-               .forEach(dc -> dc.assignPatient(p));
+        wards.forEach(wd -> {
+            if (wd.getName().equals(w.getName())) {
+                wd.enterPatient(p);
+            }
+        }); //non va
+        doctors.forEach(dc -> {
+            if (dc.getCodfis().equals(d.getCodfis())) {
+                dc.assignPatient(p);
+            }
+
+        });
     }
 
     @Override
@@ -101,9 +109,17 @@ public class Hospital implements Model, Serializable {
     public void updatePatientLog(final Patient p, final String log) {
         wards.stream() //prima cerco il paziente
              .filter(wd -> wd.getOccupiedRooms()
-             .values().contains(p))
+             .values().filter(pt -> pt.getCodfis().equals(p.getCodfis()))/*contains(p))*/
              .findAny().get().getOccupiedRooms()
                      .values().forEach(pt -> pt.updateLog(log));
+    }
+
+    @Override
+    public void addWard(final Ward w) throws IllegalStateException {
+        if (wards.contains(w)){
+            throw new IllegalStateException("Ward already exists");
+        }
+        wards.add(w);
     }
 
 
