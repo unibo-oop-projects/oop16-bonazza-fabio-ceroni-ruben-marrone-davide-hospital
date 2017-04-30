@@ -2,6 +2,7 @@ package test;
 
 import static org.junit.Assert.*;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.swing.SingleSelectionModel;
@@ -44,12 +45,45 @@ public class HospitalTest {
             .age(10)
             .priority("Alta")
             .build();
-   
-    
+    @Test
+    public void Test(){
+        List<Patient> l = new ArrayList<>();
+        List<Doctor> ds = new ArrayList<>();
+        List<Ward> ws = new ArrayList<>();
+        m.addPatient(p);
+        
+        //l = m.getWaitingPatients();
+        //System.out.println(l.size());
+        m.addDoctor(d);
+        //m.addDoctor(d);
+        ds = m.getAllDoctors();
+        System.out.println(ds.size());
+        m.removeDoctor(d);
+        ds = m.getAllDoctors();
+        ds.forEach(d -> d.getAssignedPatients().forEach(p -> System.out.println(p.getName())));
+        m.addWard(w);
+        
+        ws = m.getAllWards();
+        //System.out.println(ws.size());
+        m.treatPatient(p, d, w);
+        //l = w.getPatients();
+        l = m.getAllPatients();
+        //l.forEach(p -> System.out.println(p.getLog()));
+        m.updatePatientLog(p, "sturata la minchia");
+        m.updatePatientLog(p, "spento il colon");
+        l = m.getAllPatients();
+        //p.updateLog("cazzo");
+        //System.out.println(p.getLog());
+        l.forEach(pt -> System.out.println(pt.getLog()));
+    }
+    /*
     @Test
     public final void testAddPatient() {
         m.addPatient(p);
+        
     }
+    @Test
+    public void
     @Test
     public final void testAddWard() {
         m.addWard(w);
@@ -85,7 +119,8 @@ public class HospitalTest {
 
     @Test
     public final void testGetAllDoctors() {
-        fail("Not yet implemented"); // TODO
+        List<Doctor> l = m.getAllDoctors();
+        l.forEach(d -> System.out.println("cz"));
     }
 
     @Test
@@ -97,8 +132,8 @@ public class HospitalTest {
     @Test
     public final void testUpdatePatientLog() {
         System.out.println(p.getLog());
-        m.updatePatientLog(p, "cazzo");
+        //m.updatePatientLog(p, "cazzo");
         System.out.println(p.getLog());
     }
-
+    */
 }

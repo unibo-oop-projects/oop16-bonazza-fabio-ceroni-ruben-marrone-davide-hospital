@@ -167,7 +167,7 @@ public final class DoctorImpl implements Doctor {
     @Override
     public void assignPatient(final Patient p) throws IllegalArgumentException { //check col codfis
         this.assignedPatients.forEach(pt -> {
-            if (p.getCodfis().equals(p.getCodfis())) {
+            if (pt.getCodfis().equals(p.getCodfis())) {
                 throw new IllegalArgumentException("Patient already assigned");
             }
         });

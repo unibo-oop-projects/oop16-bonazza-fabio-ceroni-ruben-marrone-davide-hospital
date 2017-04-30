@@ -32,11 +32,20 @@ public class Hospital implements Model, Serializable {
     @Override
     public void removePatient(final Patient p) { // GESTIRE ECCEZIONE COME?? CAMBIARE IL WARD??
         doctors.forEach(d -> d.dismissPatient(p));
-        wards.forEach(w -> w.removePatient(p));
+        wards.forEach(w -> {
+            if (w.getPatients().contains(p)) {
+                w.removePatient(p);
+            }
+        });
     }
 
     @Override
     public void addDoctor(final Doctor d) {
+        doctors.forEach(dc -> {
+            if (dc.getCodfis().equals(d.getCodfis())) {
+                throw new IllegalStateException("Doctor already exists");
+            }
+        });
         doctors.add(d);
     }
 
@@ -51,9 +60,9 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void treatPatient(final Patient p, final Doctor d, final Ward w) {
-        /*if (!wards.contains(w)) {
+        if (!wards.contains(w)) {
             throw new IllegalArgumentException("Illegal Ward"); //boh
-        }*/
+        }
         p.setDoctor(d);
 
         wards.forEach(wd -> {
@@ -62,7 +71,7 @@ public class Hospital implements Model, Serializable {
             }
         }); //non va
         doctors.forEach(dc -> {
-            if (dc.getCodfis().equals(d.getCodfis())) {
+            if (dc.getCodfis().equals(d.getCodfis())) { //controllare se effettivamente assegna
                 dc.assignPatient(p);
             }
 
@@ -70,19 +79,19 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public List<Patient> getAllPatients() {
+    public List<Patient> getAllPatients() { //eccezione se vuota?
         List<Patient> l = new ArrayList<>();
         wards.forEach(wd -> l.addAll(wd.getPatients()));
         return l;
     }
 
     @Override
-    public List<Doctor> getAllDoctors() {
+    public List<Doctor> getAllDoctors() { //eccezione se vuota?
         return doctors;
     }
 
     @Override
-    public List<Ward> getAllWards() {
+    public List<Ward> getAllWards() { //eccezione se vuota?
         return wards;
     }
 
@@ -107,19 +116,29 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void updatePatientLog(final Patient p, final String log) {
+        wards.forEach(w -> {
+            if (!w.getPatients().contains(p)) {
+                throw new IllegalArgumentException("Patient does not exist");
+            } 
+        });
         wards.stream() //prima cerco il paziente
-             .filter(wd -> wd.getOccupiedRooms()
-             .values().filter(pt -> pt.getCodfis().equals(p.getCodfis()))/*contains(p))*///nonvaa
-             .findAny().get().getOccupiedRooms()
-                     .values().forEach(pt -> pt.updateLog(log));
+             .filter(wd -> wd.getOccupiedRooms().containsValue(p))
+             .findAny().get().getOccupiedRooms().values()
+             .forEach(pt -> pt.updateLog(log));
     }
 
     @Override
     public void addWard(final Ward w) throws IllegalStateException {
-        if (wards.contains(w)){
+        if (wards.contains(w)) {
             throw new IllegalStateException("Ward already exists");
         }
         wards.add(w);
+    }
+
+    @Override
+    public List<Patient> getWaitingPatients() {
+        // aggiungere controllo se vuota?
+        return waitingRoom;
     }
 
 

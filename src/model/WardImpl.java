@@ -65,6 +65,7 @@ public final class WardImpl implements Ward {
         for (Entry<Integer, Patient> elem : rooms.entrySet()) {
             if (elem.getValue() == null) { //se è libera inserisco
                 elem.setValue(p);
+                break; //non mi convince molto
             }
         }
     }
@@ -74,7 +75,7 @@ public final class WardImpl implements Ward {
             throw new IllegalStateException("Patient isn't present");
         }
         for (Entry<Integer, Patient> elem : rooms.entrySet()) {
-            if (elem.getValue().equals(p)) {
+            if (elem.getValue() != null && elem.getValue().equals(p)) {
                 elem.setValue(null);
             }
         }

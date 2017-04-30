@@ -32,9 +32,7 @@ public final class PatientImpl implements Patient {
         this.doctor = doctor;
     }
     /**
-     * 
      * builder class.
-     *
      */
     public static class Builder {
         private String name;
@@ -48,8 +46,7 @@ public final class PatientImpl implements Patient {
         private boolean isoperated = false; //falso a prescindere quando arriva
         private final Doctor doctor = null;
         /**
-         * adds the name.
-         * 
+         * adds the name. 
          * @param n name
          * @return patient
          */
@@ -59,7 +56,6 @@ public final class PatientImpl implements Patient {
         }
         /**
          * adds the surname.
-         * 
          * @param c surname
          * @return patient
          */
@@ -68,8 +64,7 @@ public final class PatientImpl implements Patient {
             return this;
         }
         /**
-         * adds the fiscal code.
-         * 
+         * adds the fiscal code. 
          * @param cf fiscal code
          * @return patient
          */
@@ -79,7 +74,6 @@ public final class PatientImpl implements Patient {
         }
         /**
          * adds the sex.
-         * 
          * @param s sex
          * @return patient
          */
@@ -88,8 +82,7 @@ public final class PatientImpl implements Patient {
             return this;
         }
         /**
-         * adds the disease.
-         * 
+         * adds the disease. 
          * @param d disease
          * @return patient
          */
@@ -99,7 +92,6 @@ public final class PatientImpl implements Patient {
         }
         /**
          * adds log, empty by default.
-         * 
          * @param l log
          * @return patient
          */
@@ -108,8 +100,7 @@ public final class PatientImpl implements Patient {
             return this;
         }
         /**
-         * adds the age.
-         * 
+         * adds the age. 
          * @param a age
          * @return patient
          */
@@ -119,7 +110,6 @@ public final class PatientImpl implements Patient {
         }
         /**
          * adds the priority.
-         * 
          * @param p priority
          * @return patient
          */
@@ -129,7 +119,6 @@ public final class PatientImpl implements Patient {
         }
         /**
          * Builds the patient.
-         * 
          * @return Patient
          * @throws IllegalStateException e
          */
@@ -210,8 +199,12 @@ public final class PatientImpl implements Patient {
         return this.isoperated;
     }
     @Override
-    public void updateLog(final String log) {
-        this.log.concat("\n" + log);
+    public void updateLog(final String l) {
+        if (log.isEmpty()) {
+            this.log = l;
+        } else {
+            this.log = log + '\n' + l;
+        }
     }
     @Override
     public Doctor getDoctor() {

@@ -82,5 +82,9 @@ public interface Model {
      * @param log log
      */
     void updatePatientLog(Patient p, String log);
-    
+    /**
+     * waitingroom getter
+     * @return list of patients in waitingroom
+     */
+    List<Patient> getWaitingPatients();
 }
