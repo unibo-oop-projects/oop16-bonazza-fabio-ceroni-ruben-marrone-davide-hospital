@@ -1,6 +1,6 @@
 package model;
 
-public class Serializer {
+public class Serializer {//va fatto cosi?
     /**
      * saves the state of the hospital to a file.
      */

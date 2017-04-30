@@ -85,5 +85,12 @@ public final class WardImpl implements Ward {
         return this.getOccupiedRooms().values().stream()
                 .collect(Collectors.toList());
     }
-
+    /**
+     * compares names.
+     * @param w Ward
+     * @return boolean
+     */
+    public boolean equals(Ward w) {
+        return w.getName().equals(this.name);
+    }
 }

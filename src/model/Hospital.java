@@ -5,8 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 /**
  * Hospital Implementation.
- * 
- *
  */
 public class Hospital implements Model, Serializable {
 
@@ -18,11 +16,11 @@ public class Hospital implements Model, Serializable {
     private List<Doctor> doctors = new ArrayList<>();
     private List<Ward> wards = new ArrayList<>();
     //aggiungere le operatingroom
-
+    //metttere le varie eccezioni, i metodi in se vanno tutti
     @Override
     public void addPatient(final Patient p) throws IllegalStateException {
         waitingRoom.forEach(pt -> {
-            if (pt.getCodfis().equals(p.getCodfis())) {
+            if (pt.equals(p)) {
                 throw new IllegalStateException("Patient already exists");
             }
         });
@@ -42,7 +40,7 @@ public class Hospital implements Model, Serializable {
     @Override
     public void addDoctor(final Doctor d) {
         doctors.forEach(dc -> {
-            if (dc.getCodfis().equals(d.getCodfis())) {
+            if (dc.equals(d)) {
                 throw new IllegalStateException("Doctor already exists");
             }
         });
@@ -66,12 +64,12 @@ public class Hospital implements Model, Serializable {
         p.setDoctor(d);
 
         wards.forEach(wd -> {
-            if (wd.getName().equals(w.getName())) {
+            if (wd.equals(w)) {
                 wd.enterPatient(p);
             }
-        }); //non va
+        });
         doctors.forEach(dc -> {
-            if (dc.getCodfis().equals(d.getCodfis())) { //controllare se effettivamente assegna
+            if (dc.equals(d)) {
                 dc.assignPatient(p);
             }
 
@@ -124,7 +122,11 @@ public class Hospital implements Model, Serializable {
         wards.stream() //prima cerco il paziente
              .filter(wd -> wd.getOccupiedRooms().containsValue(p))
              .findAny().get().getOccupiedRooms().values()
-             .forEach(pt -> pt.updateLog(log));
+             .forEach(pt -> {
+                 if (pt.equals(p)) {
+                     pt.updateLog(log);
+                 }
+             });
     }
 
     @Override

@@ -83,7 +83,7 @@ public interface Model {
      */
     void updatePatientLog(Patient p, String log);
     /**
-     * waitingroom getter
+     * waitingroom getter.
      * @return list of patients in waitingroom
      */
     List<Patient> getWaitingPatients();

@@ -217,5 +217,14 @@ public final class PatientImpl implements Patient {
         }
         this.doctor = d;
     }
+    /**
+     * equals compares codfis of p with the Patient.
+     * @param p Patient 
+     * @return boolean
+     */
+    public boolean equals(final Patient p) {
+        return p.getCodfis().equals(this.codfis);
+
+    }
 
 }

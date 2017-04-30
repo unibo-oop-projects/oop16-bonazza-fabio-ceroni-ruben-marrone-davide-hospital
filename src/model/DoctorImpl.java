@@ -158,7 +158,7 @@ public final class DoctorImpl implements Doctor {
     }
     @Override
     public List<Patient> getAssignedPatients() throws IllegalStateException {
-        if (assignedPatients.size() == 0) {
+        if (assignedPatients.isEmpty()) {
             throw new IllegalStateException("No assigned Patients");
         }
         return assignedPatients;
@@ -178,6 +178,14 @@ public final class DoctorImpl implements Doctor {
         if (!this.assignedPatients.contains(p)) {
             throw new IllegalArgumentException("Patient not assigned");
         }
+    }
+    /**
+     * compares codfis to see if they are equal.
+     * @param d Doctor
+     * @return boolean
+     */
+    public boolean equals(Doctor d) {
+        return d.getCodfis().equals(this.codfis);
     }
 
 }

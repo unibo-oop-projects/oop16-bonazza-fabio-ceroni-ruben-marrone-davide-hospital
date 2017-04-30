@@ -36,6 +36,14 @@ public class HospitalTest {
             .sex("Altro")
             .specializ("Otorinolaringoiatra")
             .build();
+    Doctor dp = new DoctorImpl.Builder()
+            .name("cazzo")
+            .surname("negro")
+            .age(78)
+            .codfis("ffghgfhdfg")
+            .sex("Altro")
+            .specializ("Otorinolaringoiatra")
+            .build();
     Patient p = new PatientImpl.Builder()
             .name("mario")
             .surname("rossi")
@@ -45,36 +53,51 @@ public class HospitalTest {
             .age(10)
             .priority("Alta")
             .build();
+    Patient pd = new PatientImpl.Builder()
+            .name("dio")
+            .surname("cane")
+            .codfis("MsdfgsdfgS137492789K")
+            .sex("Altro")
+            .disease("bestemmia acuta")
+            .age(5453)
+            .priority("Emergenza")
+            .build();
     @Test
     public void Test(){
         List<Patient> l = new ArrayList<>();
         List<Doctor> ds = new ArrayList<>();
         List<Ward> ws = new ArrayList<>();
-        m.addPatient(p);
         
+        m.addPatient(p);
+        m.addPatient(pd);
+        m.addDoctor(d);
+        m.addDoctor(dp);
+        m.addWard(w);
+        m.treatPatient(p, d, w);
+        m.treatPatient(pd, dp, w);
         //l = m.getWaitingPatients();
         //System.out.println(l.size());
-        m.addDoctor(d);
+        
         //m.addDoctor(d);
         ds = m.getAllDoctors();
         System.out.println(ds.size());
-        m.removeDoctor(d);
+        //m.removeDoctor(d);
         ds = m.getAllDoctors();
-        ds.forEach(d -> d.getAssignedPatients().forEach(p -> System.out.println(p.getName())));
-        m.addWard(w);
+        ds.forEach(d -> d.getAssignedPatients().forEach(p -> System.out.println(p.getDoctor().getName()+": "+p.getName())));//ok tutto funge fino a qui
+       
         
         ws = m.getAllWards();
         //System.out.println(ws.size());
-        m.treatPatient(p, d, w);
+        
         //l = w.getPatients();
         l = m.getAllPatients();
         //l.forEach(p -> System.out.println(p.getLog()));
         m.updatePatientLog(p, "sturata la minchia");
-        m.updatePatientLog(p, "spento il colon");
+        m.updatePatientLog(pd, "spento il colon");
         l = m.getAllPatients();
         //p.updateLog("cazzo");
         //System.out.println(p.getLog());
-        l.forEach(pt -> System.out.println(pt.getLog()));
+        l.forEach(pt -> System.out.println(pt.getName()+": "+pt.getLog()));
     }
     /*
     @Test
