@@ -1,136 +1,69 @@
 package model;
-
-import java.util.Optional;
-
 /**
  * 
- * A patient to be cured.
+ * Interface for Patient.
  *
  */
-public final class Patient {
-    private final String name;
-    private final String surname;
-    private final String codfis;
-    private final String sex;
-    private final String disease;
-    private final Optional<String> log;
-    private final int age;
-    private final int priority;
-    private final boolean isoperated;
+public interface Patient {
 
-    private Patient(String name, String surname, String codfis, String sex, String disease, Optional<String> log, int age,
-            int priority, boolean isoperated) {
-        super();
-        this.name = name;
-        this.surname = surname;
-        this.codfis = codfis;
-        this.sex = sex;
-        this.disease = disease;
-        this.log = log;
-        this.age = age;
-        this.priority = priority;
-        this.isoperated = isoperated;
-    }
     /**
-     * 
-     * builder class.
+     * name getter.
+     * @return patient's name
+     */
+    String getName();
+
+    /**
+     * surname getter.
+     * @return patient's surname
+     */
+    String getSurname();
+
+    /**
+     * codfis getter.
+     * @return patient's fiscal code
+     */
+    String getCodfis();
+
+    /**
+     * sex getter.
+     * @return patient's sex
+     */
+    String getSex();
+
+    /**
+     * disease getter.
+     * @return patient's disease
+     */
+    String getDisease();
+
+    /**
+     * log getter.
+     * @return patient's log
+     */
+    String getLog();
+
+    /**
+     * age getter.
+     * @return patient's age
+     */
+    int getAge();
+
+    /**
+     * priority getter.
+     * @return patient's priority
+     */
+    String getPriority();
+
+    /**
+     * operation getter.
+     * @return patient's surgery status
+     */
+    boolean isOperated();
+    /**
+     * updates the patients log.
+     * @param log l
      *
      */
-    public static class Builder {
-        private String name;
-        private String surname;
-        private String codfis;
-        private String sex;
-        private String disease;
-        private Optional<String> log = Optional.empty();
-        private int age;
-        private int priority;
-        private boolean isoperated = false; //falso a prescindere quando arriva
-        /**
-         * adds the name.
-         * 
-         * @param n
-         * @return patient
-         */
-        public Builder name(String n) {
-            this.name = n;
-            return this;
-        }
-        /**
-         * adds the surname.
-         * 
-         * @param c
-         * @return patient
-         */
-        public Builder surname(String c) {
-            this.surname = c;
-            return this;
-        }
-        /**
-         * adds the fiscal code.
-         * 
-         * @param cf
-         * @return patient
-         */
-        public Builder codfis(String cf) {
-            this.codfis = cf;
-            return this;
-        }
-        /**
-         * adds the sex.
-         * 
-         * @param s
-         * @return patient
-         */
-        public Builder sex(String s) {
-            this.sex = s;
-            return this;
-        }
-        /**
-         * adds the disease.
-         * 
-         * @param d
-         * @return patient
-         */
-        public Builder disease(String d) {
-            this.disease = d;
-            return this;
-        }
-        /**
-         * adds log, empty by default.
-         * 
-         * @param l
-         * @return patient
-         */
-        public Builder log(String l) {
-            this.log = Optional.ofNullable(l);
-            return this;
-        }
-        /**
-         * adds the age.
-         * 
-         * @param a
-         * @return patient
-         */
-        public Builder age(int a) {
-            this.age = a;
-            return this;
-        }
-        /**
-         * adds the priority.
-         * 
-         * @param p
-         * @return patient
-         */
-        public Builder priority(int p) {//decidere i livelli di priorità
-            this.priority = p;
-            return this;
-        }
-        public Patient build() throws IllegalStateException {
-            if ("controlli" == null) {
-                    throw new IllegalStateException("");
-            }
-            return new Patient(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated);
-        }
-    }
+    void updateLog(String log);
+
 }
