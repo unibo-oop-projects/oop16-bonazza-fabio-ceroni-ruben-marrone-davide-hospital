@@ -12,7 +12,7 @@ import model.Patient;
 import model.PatientImpl;
 import model.Ward;
 import model.WardImpl;
-import model.WardImpl.Builder;
+
 
 public class WardImplTest {
 
@@ -20,10 +20,7 @@ public class WardImplTest {
 
     @Test
     public void test() {
-        Ward w = new WardImpl.Builder()
-                .name("Medicina")
-                .numRooms(100)
-                .build();
+        Ward w = new WardImpl("Medicina",100);
         Patient p = new PatientImpl.Builder()
                 .name("mario")
                 .surname("rossi")

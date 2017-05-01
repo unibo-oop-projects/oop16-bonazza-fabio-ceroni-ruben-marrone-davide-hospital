@@ -1,5 +1,6 @@
 package model;
 
+import java.util.List;
 import java.util.Map;
 /**
  * Ward with rooms for patients.
@@ -13,6 +14,12 @@ public interface Ward {
      * @return Map<Integer, Patient> occupiedRooms
      */
     Map<Integer, Patient> getOccupiedRooms();
+
+    /**
+     * returns all patients in a ward.
+     * @return List of Patients
+     */
+    List<Patient> getPatients();
 
     /**
      * Name getter.

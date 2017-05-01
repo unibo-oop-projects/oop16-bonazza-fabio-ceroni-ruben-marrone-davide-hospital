@@ -20,7 +20,7 @@ public class Enums {
         PEDIATRIA("Pediatria");
         
         private final String nome;
-        
+
         WardTypes(final String nome) {
             this.nome = nome;
         }
@@ -67,8 +67,8 @@ public class Enums {
         BASSA("Bassa", 0),
         MEDIA("Media", 1),
         ALTA("Alta", 2),
-        MOLTALTA("Molto ALta", 3);
-        
+        MOLTALTA("Emergenza", 3);
+
         private final String prio;
         private final int livello;
 
@@ -78,6 +78,7 @@ public class Enums {
         }
         /**
          * returns String of priority.
+         * @return String
          */
         public String toString() {
             return this.prio;
@@ -92,6 +93,38 @@ public class Enums {
                     .map(Priorities::name)
                     .collect(Collectors.toSet())
                     .contains(prio);
+        }
+    }
+    /**
+     * doctor specializations.
+     *
+     */
+    public enum Specializations {
+        CARDIOCHIRURGO("Cardiochirurgo"),
+        GINECOLOGO("Ginecologo"),
+        DERMATOLOGO("Dermatologo"),
+        NEUROLOGO("Neurologo"),
+        ONCOLOGO("Oncologo"),
+        ORTOPEDICO("Ortopedico"),
+        OTORINOLARINGOIATRA("Otorinolaringoiatra"),
+        PEDIATRA("Pediatra"),
+        PSICHIATRA("Psichiatra");
+
+        private final String spec;
+
+        Specializations(final String spec) {
+            this.spec = spec;
+        }
+        /**
+         * checks if spec is valid.
+         * @param spec String
+         * @return boolean
+         */
+        public static boolean isValidSpec(final String spec) {
+            return Arrays.stream(Specializations.values())
+                    .map(Specializations::name)
+                    .collect(Collectors.toSet())
+                    .contains(spec);
         }
     }
 }
