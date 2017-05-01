@@ -29,6 +29,9 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void removePatient(final Patient p) {
+        if (waitingRoom.contains(p)) {
+            waitingRoom.remove(p);
+        }
         doctors.forEach(d -> {
             try { //non bellissimo
                 d.dismissPatient(p);
