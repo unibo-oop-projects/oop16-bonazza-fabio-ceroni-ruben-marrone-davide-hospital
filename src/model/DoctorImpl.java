@@ -178,6 +178,7 @@ public final class DoctorImpl implements Doctor {
         if (!this.assignedPatients.contains(p)) {
             throw new IllegalArgumentException("Patient not assigned");
         }
+        this.assignedPatients.remove(p);
     }
     /**
      * compares codfis to see if they are equal.

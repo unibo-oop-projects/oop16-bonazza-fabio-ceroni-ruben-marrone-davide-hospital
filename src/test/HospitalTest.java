@@ -74,6 +74,7 @@ public class HospitalTest {
         m.addDoctor(dp);
         m.addWard(w);
         m.treatPatient(p, d, w);
+        //m.removePatient(pd);
         m.treatPatient(pd, dp, w);
         //l = m.getWaitingPatients();
         //System.out.println(l.size());
@@ -81,7 +82,7 @@ public class HospitalTest {
         //m.addDoctor(d);
         ds = m.getAllDoctors();
         System.out.println(ds.size());
-        //m.removeDoctor(d);
+        m.removeDoctor(d);
         ds = m.getAllDoctors();
         ds.forEach(d -> d.getAssignedPatients().forEach(p -> System.out.println(p.getDoctor().getName()+": "+p.getName())));//ok tutto funge fino a qui
        
@@ -98,6 +99,10 @@ public class HospitalTest {
         //p.updateLog("cazzo");
         //System.out.println(p.getLog());
         l.forEach(pt -> System.out.println(pt.getName()+": "+pt.getLog()));
+        m.removePatient(pd);
+        
+        l= m.getAllPatients();
+        System.out.println(l.size());
     }
     /*
     @Test
