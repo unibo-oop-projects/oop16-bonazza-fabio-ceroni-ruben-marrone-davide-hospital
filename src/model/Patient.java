@@ -55,15 +55,28 @@ public interface Patient {
     String getPriority();
 
     /**
+     * doctor getter.
+     * @return patient's doctor
+     */
+    Doctor getDoctor();
+
+    /**
      * operation getter.
      * @return patient's surgery status
      */
-    boolean isOperated();
+    boolean isBeingOperated();
     /**
      * updates the patients log.
      * @param log l
      *
      */
     void updateLog(String log);
+
+    /**
+     * sets the patients doctor.
+     * @param d Doctor
+     * @throws IllegalStateException e
+     */
+    void setDoctor(Doctor d) throws IllegalStateException;
 
 }

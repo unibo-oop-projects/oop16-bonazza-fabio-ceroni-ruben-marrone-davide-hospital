@@ -11,13 +11,14 @@ public final class PatientImpl implements Patient {
     private final String codfis;
     private final String sex;
     private final String disease;
-    private final String log;
+    private String log;
     private final int age;
     private final String priority;
-    private final boolean isoperated;
+    private boolean isoperated;
+    private Doctor doctor;
 
     private PatientImpl(final String name, final String surname, final String codfis, final String sex, final String disease,
-            final String log, final int age, final String priority, final boolean isoperated) {
+            final String log, final int age, final String priority, final boolean isoperated, final Doctor doctor) {
         super();
         this.name = name;
         this.surname = surname;
@@ -28,11 +29,10 @@ public final class PatientImpl implements Patient {
         this.age = age;
         this.priority = priority;
         this.isoperated = isoperated;
+        this.doctor = doctor;
     }
     /**
-     * 
      * builder class.
-     *
      */
     public static class Builder {
         private String name;
@@ -44,9 +44,9 @@ public final class PatientImpl implements Patient {
         private int age;
         private String priority;
         private boolean isoperated = false; //falso a prescindere quando arriva
+        private final Doctor doctor = null;
         /**
-         * adds the name.
-         * 
+         * adds the name. 
          * @param n name
          * @return patient
          */
@@ -56,7 +56,6 @@ public final class PatientImpl implements Patient {
         }
         /**
          * adds the surname.
-         * 
          * @param c surname
          * @return patient
          */
@@ -65,8 +64,7 @@ public final class PatientImpl implements Patient {
             return this;
         }
         /**
-         * adds the fiscal code.
-         * 
+         * adds the fiscal code. 
          * @param cf fiscal code
          * @return patient
          */
@@ -76,7 +74,6 @@ public final class PatientImpl implements Patient {
         }
         /**
          * adds the sex.
-         * 
          * @param s sex
          * @return patient
          */
@@ -85,8 +82,7 @@ public final class PatientImpl implements Patient {
             return this;
         }
         /**
-         * adds the disease.
-         * 
+         * adds the disease. 
          * @param d disease
          * @return patient
          */
@@ -96,7 +92,6 @@ public final class PatientImpl implements Patient {
         }
         /**
          * adds log, empty by default.
-         * 
          * @param l log
          * @return patient
          */
@@ -105,8 +100,7 @@ public final class PatientImpl implements Patient {
             return this;
         }
         /**
-         * adds the age.
-         * 
+         * adds the age. 
          * @param a age
          * @return patient
          */
@@ -116,7 +110,6 @@ public final class PatientImpl implements Patient {
         }
         /**
          * adds the priority.
-         * 
          * @param p priority
          * @return patient
          */
@@ -126,7 +119,6 @@ public final class PatientImpl implements Patient {
         }
         /**
          * Builds the patient.
-         * 
          * @return Patient
          * @throws IllegalStateException e
          */
@@ -135,7 +127,8 @@ public final class PatientImpl implements Patient {
                     || Enums.Sexes.isValidSex(sex) || Enums.Priorities.isValiPrio(priority) || disease == null || age < 0) { 
                     throw new IllegalStateException("Invalid Input");
             }
-            return new PatientImpl(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated);
+            return new PatientImpl(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated, 
+                    this.doctor);
         }
     }
     /* (non-Javadoc)
@@ -202,12 +195,36 @@ public final class PatientImpl implements Patient {
      * @see model.Patient#getOperated()
      */
     @Override
-    public boolean isOperated() {
+    public boolean isBeingOperated() {
         return this.isoperated;
     }
     @Override
-    public void updateLog(String log) {
-        this.log.concat("\n" + log);
+    public void updateLog(final String l) {
+        if (log.isEmpty()) {
+            this.log = l;
+        } else {
+            this.log = log + '\n' + l;
+        }
+    }
+    @Override
+    public Doctor getDoctor() {
+        return this.doctor;
+    }
+    @Override
+    public void setDoctor(final Doctor d) throws IllegalStateException {
+        if (this.doctor != null) {
+            throw new IllegalStateException("Doctor already assigned");
+        }
+        this.doctor = d;
+    }
+    /**
+     * equals compares codfis of p with the Patient.
+     * @param p Patient 
+     * @return boolean
+     */
+    public boolean equals(final Patient p) {
+        return p.getCodfis().equals(this.codfis);
+
     }
 
 }

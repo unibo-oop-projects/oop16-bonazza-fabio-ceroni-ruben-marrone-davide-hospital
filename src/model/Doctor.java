@@ -48,14 +48,22 @@ public interface Doctor {
     /**
      * gets the assigned Patients.
      * @return list of assigned patients
-     * @throws Exception 
+     * @throws IllegalStateException 
      */
-    List<Patient> getAssignedPatients() throws Exception;
+    List<Patient> getAssignedPatients() throws IllegalStateException;
 
     /**
      * assigns a patient to the doctor.
+     * @throws IllegalArgumentException e
      * @param p patient
      */
-    void assignPatient(Patient p);
+    void assignPatient(Patient p) throws IllegalArgumentException;
+
+    /**
+     * removes a patient from the doctor's assigned patients list.
+     * @throws IllegalArgumentException e
+     * @param p patient
+     */
+    void dismissPatient(Patient p) throws IllegalArgumentException;
 
 }

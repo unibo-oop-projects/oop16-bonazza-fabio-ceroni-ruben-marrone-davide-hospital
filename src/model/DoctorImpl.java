@@ -108,7 +108,7 @@ public final class DoctorImpl implements Doctor {
          */
         public Doctor build() throws IllegalStateException {
             if (this.name == null || this.surname == null || this.codfis == null
-                    || Enums.Sexes.isValidSex(sex) || specialization == null || age < 0) {
+                    || Enums.Sexes.isValidSex(sex) || Enums.Specializations.isValidSpec(specialization) || age < 0) {
                     throw new IllegalStateException("Invalid Input");
             }
             return new DoctorImpl(this.name, this.surname, this.codfis, this.sex, this.specialization, this.age, this.assignedPatients);
@@ -157,16 +157,36 @@ public final class DoctorImpl implements Doctor {
         return this.age;
     }
     @Override
-    public List<Patient> getAssignedPatients() throws Exception {
-        if (assignedPatients.size() == 0) {
-            throw new Exception("No assigned Patients");
+    public List<Patient> getAssignedPatients() throws IllegalStateException {
+        if (assignedPatients.isEmpty()) {
+            throw new IllegalStateException("No assigned Patients");
         }
         return assignedPatients;
     }
 
     @Override
-    public void assignPatient(final Patient p) {
+    public void assignPatient(final Patient p) throws IllegalArgumentException { //check col codfis
+        this.assignedPatients.forEach(pt -> {
+            if (pt.getCodfis().equals(p.getCodfis())) {
+                throw new IllegalArgumentException("Patient already assigned");
+            }
+        });
         this.assignedPatients.add(p);
+    }
+    @Override
+    public void dismissPatient(final Patient p) throws IllegalArgumentException {
+        if (!this.assignedPatients.contains(p)) {
+            throw new IllegalArgumentException("Patient not assigned");
+        }
+        this.assignedPatients.remove(p);
+    }
+    /**
+     * compares codfis to see if they are equal.
+     * @param d Doctor
+     * @return boolean
+     */
+    public boolean equals(Doctor d) {
+        return d.getCodfis().equals(this.codfis);
     }
 
 }
