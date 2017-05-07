@@ -14,6 +14,10 @@ import java.util.stream.Collectors;
  *
  */
 public final class WardImpl implements Ward, Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 6537322559767491122L;
     private final String name;
     private final int numRooms;
     private final Map<Integer, Patient> rooms = new  HashMap<>();
@@ -91,7 +95,7 @@ public final class WardImpl implements Ward, Serializable {
      * @param w Ward
      * @return boolean
      */
-    public boolean equals(Ward w) {
+    public boolean equals(final Ward w) {
         return w.getName().equals(this.name);
     }
 }

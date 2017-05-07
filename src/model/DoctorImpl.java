@@ -10,6 +10,10 @@ import java.util.List;
  *
  */
 public final class DoctorImpl implements Doctor, Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 5869408709054138269L;
     private final String name;
     private final String surname;
     private final String codfis;
@@ -186,7 +190,7 @@ public final class DoctorImpl implements Doctor, Serializable {
      * @param d Doctor
      * @return boolean
      */
-    public boolean equals(Doctor d) {
+    public boolean equals(final Doctor d) {
         return d.getCodfis().equals(this.codfis);
     }
 
