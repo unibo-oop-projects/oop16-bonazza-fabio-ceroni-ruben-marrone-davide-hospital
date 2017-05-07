@@ -1,9 +1,14 @@
 package model;
 
+import java.io.IOException;
+import java.io.ObjectInput;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 /**
+ * 
  * Hospital Implementation.
  */
 public class Hospital implements Model, Serializable {
@@ -12,10 +17,20 @@ public class Hospital implements Model, Serializable {
      * 
      */
     private static final long serialVersionUID = -7863786660617651848L;
-    private List<Patient> waitingRoom = new ArrayList<>();
-    private List<Doctor> doctors = new ArrayList<>();
-    private List<Ward> wards = new ArrayList<>();
+    private List<Patient> waitingRoom;
+    private List<Doctor> doctors;
+    private List<Ward> wards;
     //aggiungere le operatingroom
+    //davide rendi serializzabile operatingroom
+    /**
+     * default constructor.
+     */
+    public Hospital() {
+        super();
+        this.waitingRoom = new ArrayList<>();
+        this.doctors = new ArrayList<>();
+        this.wards = new ArrayList<>();
+    }
 
     @Override
     public void addPatient(final Patient p) throws IllegalStateException {
@@ -27,6 +42,7 @@ public class Hospital implements Model, Serializable {
         waitingRoom.add(p);
     }
 
+
     @Override
     public void removePatient(final Patient p) {
         if (waitingRoom.contains(p)) {
@@ -35,7 +51,7 @@ public class Hospital implements Model, Serializable {
         doctors.forEach(d -> {
             try { //non bellissimo
                 d.dismissPatient(p);
-            } catch (Exception e) {}
+            } catch (Exception e) { }
         });
         wards.forEach(w -> {
             if (w.getPatients().contains(p)) {
@@ -165,6 +181,14 @@ public class Hospital implements Model, Serializable {
         }
         return waitingRoom;
     }
+    @Override
+    public void serializeModel(final ObjectOutputStream out) throws IOException {
+        out.writeObject(this);
+    }
+    @Override
+    public Hospital deserializeModel(final ObjectInputStream in) throws ClassNotFoundException, IOException {
+        return (Hospital) in.readObject();
 
+    }
 
 }

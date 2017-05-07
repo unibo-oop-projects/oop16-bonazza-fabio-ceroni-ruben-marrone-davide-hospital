@@ -1,11 +1,13 @@
 package model;
 
+import java.io.Serializable;
+
 /**
  * 
  * A patient to be cured.
  *
  */
-public final class PatientImpl implements Patient {
+public final class PatientImpl implements Patient, Serializable {
     private final String name;
     private final String surname;
     private final String codfis;

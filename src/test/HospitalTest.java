@@ -2,6 +2,7 @@ package test;
 
 import static org.junit.Assert.*;
 
+import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -26,8 +27,10 @@ public class HospitalTest {
        
         
     }
-    Model m = new Hospital();
-    Ward w = new WardImpl("Medicina",100);
+    Model m =new Hospital();
+    //setup
+    
+  /*  Ward w = new WardImpl("Medicina",100);
     Doctor d = new DoctorImpl.Builder()
             .name("Carlo")
             .surname("Conti")
@@ -61,49 +64,87 @@ public class HospitalTest {
             .disease("bestemmia acuta")
             .age(5453)
             .priority("Emergenza")
-            .build();
+            .build();*/
+    
     @Test
     public void Test(){
         List<Patient> l = new ArrayList<>();
         List<Doctor> ds = new ArrayList<>();
         List<Ward> ws = new ArrayList<>();
-        
-        m.addPatient(p);
+        //setup
+      /*  m.addPatient(p);
         m.addPatient(pd);
+        
         m.addDoctor(d);
         m.addDoctor(dp);
+        
         m.addWard(w);
+        
         m.treatPatient(p, d, w);
-        //m.removePatient(pd);
         m.treatPatient(pd, dp, w);
+        
+        m.updatePatientLog(p, "sturata la minchia");
+        m.updatePatientLog(pd, "spento il colon");*/
+        //m.removePatient(pd);
         //l = m.getWaitingPatients();
         //System.out.println(l.size());
         
         //m.addDoctor(d);
-        ds = m.getAllDoctors();
-        System.out.println(ds.size());
-        m.removeDoctor(d);
-        ds = m.getAllDoctors();
-        ds.forEach(d -> d.getAssignedPatients().forEach(p -> System.out.println(p.getDoctor().getName()+": "+p.getName())));//ok tutto funge fino a qui
-       
-        
-        ws = m.getAllWards();
-        //System.out.println(ws.size());
-        
+        //ds = m.getAllDoctors();
+        //System.out.println(ds.size());
+        //m.removeDoctor(d);
+        //ds = m.getAllDoctors();
+        //ds.forEach(d -> d.getAssignedPatients().forEach(p -> System.out.println(p.getDoctor().getName()+": "+p.getName())));//ok tutto funge fino a qui
+
+        //ws = m.getAllWards();
+        //System.out.println(ws.size());  
         //l = w.getPatients();
-        l = m.getAllPatients();
+      //  l = m.getAllPatients();
         //l.forEach(p -> System.out.println(p.getLog()));
-        m.updatePatientLog(p, "sturata la minchia");
-        m.updatePatientLog(pd, "spento il colon");
-        l = m.getAllPatients();
+      //  
+        //l = m.getAllPatients();
         //p.updateLog("cazzo");
         //System.out.println(p.getLog());
-        l.forEach(pt -> System.out.println(pt.getName()+": "+pt.getLog()));
-        m.removePatient(pd);
+        //l.forEach(pt -> System.out.println(pt.getName()+": "+pt.getLog()));
+        //m.removePatient(pd);
+       /* 
+            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("oks.dat"));) {
+                //out.writeObject(m);
+                m.serializeModel(out);
+            } catch (FileNotFoundException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+                System.out.println("diocane");
+            } catch (IOException e) {
+                // TODO Auto-generated catch block
+                e.printStackTrace();
+                System.out.println("porcamaDONNA");
+            }
+      */
         
-        l= m.getAllPatients();
-        System.out.println(l.size());
+            try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("oks.dat"))) {
+                m = m.deserializeModel(in);
+            } catch (FileNotFoundException d) {
+                // TODO Auto-generated catch block
+                d.printStackTrace();
+                System.out.println("diocane");
+            } catch (IOException d) {
+                // TODO Auto-generated catch block
+                d.printStackTrace();
+                System.out.println("porcamaDONNA");
+            } catch (ClassNotFoundException d) {
+                // TODO Auto-generated catch block
+                d.printStackTrace();
+            }
+        
+
+
+        l = m.getAllPatients();
+        l.forEach(pt -> System.out.println(pt.getName() + ": " + pt.getLog()));
     }
+
+    //l= m.getAllPatients();
+    //System.out.println(l.size());
     /*
     @Test
     public final void testAddPatient() {

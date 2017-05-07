@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,7 +9,7 @@ import java.util.List;
  * A Doctor.
  *
  */
-public final class DoctorImpl implements Doctor {
+public final class DoctorImpl implements Doctor, Serializable {
     private final String name;
     private final String surname;
     private final String codfis;
