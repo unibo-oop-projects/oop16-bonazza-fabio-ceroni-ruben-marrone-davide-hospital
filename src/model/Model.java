@@ -1,5 +1,8 @@
 package model;
 
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.List;
 
 /**
@@ -39,7 +42,7 @@ public interface Model {
     void addWard(Ward w) throws IllegalStateException;
     /**
      * assigns a room and a doctor to a patient.
-     * @throws IllegalArgumentException
+     * @throws IllegalArgumentException e
      * @param p patient
      * @param d doctor
      * @param w ward
@@ -92,4 +95,18 @@ public interface Model {
      * @return list of patients in waitingroom
      */
     List<Patient> getWaitingPatients() throws IllegalStateException;
+    /**
+     * saves the state of the model to a file.
+     * @param out stream where to serialize
+     * @throws IOException e
+     */
+    void serializeModel(ObjectOutputStream out) throws IOException;
+    /**
+     * Loads the state of the model from a file.
+     * @param in stream to get data from
+     * @return a Hospital from the file
+     * @throws ClassNotFoundException e
+     * @throws IOException e
+     */
+    Hospital deserializeModel(ObjectInputStream in) throws ClassNotFoundException, IOException;
 }
