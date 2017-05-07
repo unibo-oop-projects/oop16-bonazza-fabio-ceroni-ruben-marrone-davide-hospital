@@ -18,7 +18,7 @@ public class Enums {
         CARDIOLOGIA("Cardiologia"),
         ORTOPEDIA("Ortopedia"),
         PEDIATRIA("Pediatria");
-        
+
         private final String nome;
 
         WardTypes(final String nome) {
