@@ -1,7 +1,6 @@
 package model;
 
 import java.io.IOException;
-import java.io.ObjectInput;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.io.Serializable;
@@ -34,6 +33,11 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void addPatient(final Patient p) throws IllegalStateException {
+        wards.forEach(wd -> {
+            if (wd.getPatients().contains(p)) {
+                throw new IllegalStateException("Patient already exists");
+            }
+        });
         waitingRoom.forEach(pt -> {
             if (pt.equals(p)) {
                 throw new IllegalStateException("Patient already exists");
@@ -49,9 +53,9 @@ public class Hospital implements Model, Serializable {
             waitingRoom.remove(p);
         }
         doctors.forEach(d -> {
-            try { //non bellissimo
+            if (d.getAssignedPatients().contains(p)) {
                 d.dismissPatient(p);
-            } catch (Exception e) { }
+            }
         });
         wards.forEach(w -> {
             if (w.getPatients().contains(p)) {
@@ -76,6 +80,22 @@ public class Hospital implements Model, Serializable {
             throw new IllegalArgumentException("Doctor does not exist");
         }
         doctors.remove(d);
+    }
+
+    @Override
+    public void addWard(final Ward w) throws IllegalStateException {
+        if (wards.contains(w)) {
+            throw new IllegalStateException("Ward already exists");
+        }
+        wards.add(w);
+    }
+
+    @Override
+    public void removeWard(final Ward w) throws IllegalArgumentException {
+        if (!wards.contains(w)) {
+            throw new IllegalArgumentException("Ward does not exist");
+        }
+        wards.remove(w);
     }
 
     @Override
@@ -112,6 +132,14 @@ public class Hospital implements Model, Serializable {
             throw new IllegalStateException("No Patients in the Hospital");
         }
         return l;
+    }
+
+    @Override
+    public List<Patient> getWaitingPatients() {
+        if (waitingRoom.isEmpty()) {
+            throw new IllegalStateException("No Patients in the Waiting Room");
+        }
+        return waitingRoom;
     }
 
     @Override
@@ -166,21 +194,6 @@ public class Hospital implements Model, Serializable {
              });
     }
 
-    @Override
-    public void addWard(final Ward w) throws IllegalStateException {
-        if (wards.contains(w)) {
-            throw new IllegalStateException("Ward already exists");
-        }
-        wards.add(w);
-    }
-
-    @Override
-    public List<Patient> getWaitingPatients() {
-        if (wards.isEmpty()) {
-            throw new IllegalStateException("No Patients in the Waiting Room");
-        }
-        return waitingRoom;
-    }
     @Override
     public void serializeModel(final ObjectOutputStream out) throws IOException {
         out.writeObject(this);

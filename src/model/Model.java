@@ -41,6 +41,12 @@ public interface Model {
      */
     void addWard(Ward w) throws IllegalStateException;
     /**
+     * removes a ward from the hospital.
+     * @param w Ward to remove
+     * @throws IllegalArgumentException e
+     */
+    void removeWard(Ward w) throws IllegalArgumentException;
+    /**
      * assigns a room and a doctor to a patient.
      * @throws IllegalArgumentException e
      * @param p patient
