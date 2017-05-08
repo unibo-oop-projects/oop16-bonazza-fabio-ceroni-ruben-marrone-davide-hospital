@@ -30,7 +30,7 @@ public class HospitalTest {
     Model m =new Hospital();
     //setup
     
-  /*  Ward w = new WardImpl("Medicina",100);
+    Ward w = new WardImpl("Medicina",100);
     Doctor d = new DoctorImpl.Builder()
             .name("Carlo")
             .surname("Conti")
@@ -64,7 +64,7 @@ public class HospitalTest {
             .disease("bestemmia acuta")
             .age(5453)
             .priority("Emergenza")
-            .build();*/
+            .build();
     
     @Test
     public void Test(){
@@ -72,19 +72,27 @@ public class HospitalTest {
         List<Doctor> ds = new ArrayList<>();
         List<Ward> ws = new ArrayList<>();
         //setup
-      /*  m.addPatient(p);
+        m.addPatient(p);
         m.addPatient(pd);
-        
+        //m.removePatient(p);
+        //m.getAllWards();
+        //m.getAllDoctors();
         m.addDoctor(d);
         m.addDoctor(dp);
+        //m.removeDoctor(d);
+        //m.removeDoctor(d);
         
         m.addWard(w);
+        //m.removeWard(w);
+        //m.removeWard(w);
         
-        m.treatPatient(p, d, w);
-        m.treatPatient(pd, dp, w);
-        
+       // m.treatPatient(p, d, w);
+        //m.addPatient(p);
+       // m.treatPatient(pd, dp, w);
+       // m.getWaitingPatients();
+        //m.getAllPatients();
         m.updatePatientLog(p, "sturata la minchia");
-        m.updatePatientLog(pd, "spento il colon");*/
+        m.updatePatientLog(pd, "spento il colon");
         //m.removePatient(pd);
         //l = m.getWaitingPatients();
         //System.out.println(l.size());
@@ -121,7 +129,7 @@ public class HospitalTest {
                 System.out.println("porcamaDONNA");
             }
       */
-        
+        /*
             try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("oks.dat"))) {
                 m = m.deserializeModel(in);
             } catch (FileNotFoundException d) {
@@ -136,11 +144,11 @@ public class HospitalTest {
                 // TODO Auto-generated catch block
                 d.printStackTrace();
             }
-        
+        */
 
 
-        l = m.getAllPatients();
-        l.forEach(pt -> System.out.println(pt.getName() + ": " + pt.getLog()));
+     /*   l = m.getAllPatients();
+        l.forEach(pt -> System.out.println(pt.getName() + ": " + pt.getLog()));*/
     }
 
     //l= m.getAllPatients();
