@@ -7,7 +7,6 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 /**
- * 
  * Hospital Implementation.
  */
 public class Hospital implements Model, Serializable {
@@ -19,7 +18,7 @@ public class Hospital implements Model, Serializable {
     private List<Patient> waitingRoom;
     private List<Doctor> doctors;
     private List<Ward> wards;
-    //aggiungere le operatingroom
+    private List<OperatingRoom> operatingRooms;
     //davide rendi serializzabile operatingroom
     /**
      * default constructor.
@@ -160,21 +159,18 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void startSurgery(final Patient p, OperatingRoom r) {
-        // TODO Auto-generated method stub
-        
+      r.addPatient(p);
     }
     
     @Override
     public void endSurgery(OperatingRoom r) {
-        // TODO Auto-generated method stub
-        
+      r.removePatient();
     }
 
 
     @Override
     public List<OperatingRoom> getAllOperatingRooms() {
-        // TODO Auto-generated method stub
-        return null;
+        return operatingRooms;
     }
 
     @Override
@@ -198,6 +194,7 @@ public class Hospital implements Model, Serializable {
     public void serializeModel(final ObjectOutputStream out) throws IOException {
         out.writeObject(this);
     }
+
     @Override
     public Hospital deserializeModel(final ObjectInputStream in) throws ClassNotFoundException, IOException {
         return (Hospital) in.readObject();
