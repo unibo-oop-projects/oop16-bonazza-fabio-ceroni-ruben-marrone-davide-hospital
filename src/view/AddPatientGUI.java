@@ -1,6 +1,7 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Toolkit;
@@ -10,10 +11,13 @@ import java.awt.event.ActionListener;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+
+import model.Enums;
 
 /**
  * GUI opens window to add a patient.
@@ -25,26 +29,19 @@ public class AddPatientGUI extends JFrame implements ActionListener {
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
+    private final int textSize = 25;
     private final Float font = 20.0f;
 
-    private JLabel l1;
-    private JLabel l2;
-    private JLabel l3;
-    private JLabel l4;
-    private JLabel l5;
-    private JLabel l6;
-    private JLabel l7;
-    private JTextField t1;
-    private JTextField t2;
-    private JTextField t3;
-    private JTextField t4;
-    private JTextField t5;
-    private JTextField t6;
-    private JTextField t7;
+    private JLabel labelName, labelSurname, labelCodFis, labelAge, labelSex, labelDisease, labelPriority;
+    private JTextField textName, textSurname, textCodFis, textAge, textDisease;
+    private JComboBox<Enums.Sexes> textSex;
+    private JComboBox<Enums.Priorities> textPriority;
     private JButton confirm;
 
+    private String name, surname, codFis, sex, disease;
+    private int age, priority;
     /**
-     * GUI constructor.
+     * 
      */
     public AddPatientGUI() {
         JFrame frame = new JFrame();
@@ -54,60 +51,70 @@ public class AddPatientGUI extends JFrame implements ActionListener {
         frame.setLayout(new BorderLayout());
         frame.setTitle("Insert patient info");
 
-        l1 = new JLabel("Insert name");
-        l1.setFont(l1.getFont().deriveFont(font));
-        t1 = new JTextField();
+        labelName = new JLabel("Name: ");
+        labelName.setFont(labelName.getFont().deriveFont(font));
+        labelName.setAlignmentX(Component.RIGHT_ALIGNMENT);
+        textName = new JTextField();
+        textName.setColumns(textSize);
 
-        l2 = new JLabel("Insert surname");
-        l2.setFont(l1.getFont().deriveFont(font));
-        t2 = new JTextField();
+        labelSurname = new JLabel("Surname: ");
+        labelSurname.setFont(labelSurname.getFont().deriveFont(font));
+        labelSurname.setAlignmentX(Component.RIGHT_ALIGNMENT);
+        textSurname = new JTextField();
 
-        l3 = new JLabel("Insert codFis");
-        l3.setFont(l1.getFont().deriveFont(font));
-        t3 = new JTextField();
+        labelCodFis = new JLabel("CodFis: ");
+        labelCodFis.setFont(labelCodFis.getFont().deriveFont(font));
+        labelCodFis.setAlignmentX(Component.RIGHT_ALIGNMENT);
+        textCodFis = new JTextField();
 
-        l4 = new JLabel("Insert age");
-        l4.setFont(l1.getFont().deriveFont(font));
-        t4 = new JTextField();
+        labelAge = new JLabel("Age: ");
+        labelAge.setFont(labelAge.getFont().deriveFont(font));
+        labelAge.setAlignmentX(Component.RIGHT_ALIGNMENT);
+        textAge = new JTextField();
 
-        l5 = new JLabel("Insert sex");
-        l5.setFont(l1.getFont().deriveFont(font));
-        t5 = new JTextField();
+        labelSex = new JLabel("Sex: ");
+        labelSex.setFont(labelSex.getFont().deriveFont(font));
+        labelSex.setAlignmentX(Component.RIGHT_ALIGNMENT);
+        textSex = new JComboBox<Enums.Sexes>(Enums.Sexes.values());
 
-        l6 = new JLabel("Insert disease");
-        l6.setFont(l1.getFont().deriveFont(font));
-        t6 = new JTextField();
+        labelDisease = new JLabel("Disease: ");
+        labelDisease.setFont(labelDisease.getFont().deriveFont(font));
+        labelDisease.setAlignmentX(Component.RIGHT_ALIGNMENT);
+        textDisease = new JTextField();
 
-        l7 = new JLabel("Insert priority");
-        l7.setFont(l1.getFont().deriveFont(font));
-        t7 = new JTextField();
+        labelPriority = new JLabel("Priority: ");
+        labelPriority.setFont(labelPriority.getFont().deriveFont(font));
+        labelPriority.setAlignmentX(Component.RIGHT_ALIGNMENT);
+        textPriority = new JComboBox<Enums.Priorities>(Enums.Priorities.values());
 
         confirm = new JButton("Confirm");
         confirm.addActionListener(this);
 
         JPanel canvas = new JPanel();
-        frame.add(canvas, BorderLayout.CENTER);
+        frame.add(canvas, BorderLayout.WEST);
         canvas.setLayout(new BoxLayout(canvas, BoxLayout.PAGE_AXIS));
         JPanel canvas2 = new JPanel();
-        frame.add(canvas2,  BorderLayout.EAST);
-        canvas2.setLayout(new FlowLayout());
+        frame.add(canvas2,  BorderLayout.CENTER);
+        canvas2.setLayout(new BoxLayout(canvas2, BoxLayout.PAGE_AXIS));
+        JPanel canvas3 = new JPanel();
+        frame.add(canvas3,  BorderLayout.EAST);
+        canvas3.setLayout(new FlowLayout());
 
-        canvas.add(l1);
-        canvas.add(t1);
-        canvas.add(l2);
-        canvas.add(t2);
-        canvas.add(l3);
-        canvas.add(t3);
-        canvas.add(l4);
-        canvas.add(t4);
-        canvas.add(l5);
-        canvas.add(t5);
-        canvas.add(l6);
-        canvas.add(t6);
-        canvas.add(l7);
-        canvas.add(t7);
-        canvas2.add(confirm);
-        //canvas.add(confirm);
+        canvas.add(labelName);
+        canvas2.add(textName);
+        canvas.add(labelSurname);
+        canvas2.add(textSurname);
+        canvas.add(labelCodFis);
+        canvas2.add(textCodFis);
+        canvas.add(labelAge);
+        canvas2.add(textAge);
+        canvas.add(labelSex);
+        canvas2.add(textSex);
+        canvas.add(labelDisease);
+        canvas2.add(textDisease);
+        canvas.add(labelPriority);
+        canvas2.add(textPriority);
+        canvas3.add(confirm);
 
         frame.setVisible(true);
         frame.pack();
@@ -116,7 +123,14 @@ public class AddPatientGUI extends JFrame implements ActionListener {
     @Override
     public void actionPerformed(final ActionEvent event) {
         if (event.getSource() == confirm) {
-            System.out.println("Confirmed");
+            name = textName.getText();
+            surname = textSurname.getText();
+            codFis = textCodFis.getText();
+            sex = textSex.getSelectedItem().toString();
+            disease = textDisease.getText();
+            age = Integer.parseInt(textAge.getText());
+            priority = Integer.parseInt(textPriority.getSelectedItem().toString());
+            GUI.createPatient(name, surname, codFis, sex, disease, age, priority);
         }
     }
 }
