@@ -1,5 +1,7 @@
 package controller;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.List;
 import model.*;
 
@@ -32,7 +34,8 @@ public interface Controller {
    *          priority of the Patient
    */
 
-  void createPatient(String name, String surname, String codFis, String sex, String disease, int age, int priority);
+  void createPatient(String name, String surname, String codFis,
+      String sex, String disease, int age, String priority);
 
   /**
    * uses the Model method to dismiss a Patient.
@@ -61,7 +64,8 @@ public interface Controller {
    *          specialization of the Doctor
    */
 
-  void createDoctor(String name, String surname, String codFis, int age, String sex, String specialization);
+  void createDoctor(String name, String surname, String codFis, int age, 
+      String sex, String specialization);
 
   /**
    * uses the Model method to fire a Patient.
@@ -133,5 +137,28 @@ public interface Controller {
    */
 
   void updateLog(Patient patient, String log);
+  
+  /**
+   * Save the current hospital.
+   * 
+   * @param file
+   *    the file on which to save the hospital
+   * @throws IOException 
+   * @throws FileNotFoundException 
+   */
+
+  void save(String file) throws FileNotFoundException, IOException;
+  
+  /**
+   * load a hospital.
+   * 
+   * @param file
+   *    the file from which to load the hospital
+   * @throws IOException 
+   * @throws FileNotFoundException 
+   * @throws ClassNotFoundException 
+   */
+
+  void load(String file) throws FileNotFoundException, IOException, ClassNotFoundException;
 
 }
