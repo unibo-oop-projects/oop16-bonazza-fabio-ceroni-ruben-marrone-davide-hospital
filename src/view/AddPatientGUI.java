@@ -38,8 +38,8 @@ public class AddPatientGUI extends JFrame implements ActionListener {
     private JComboBox<Enums.Priorities> textPriority;
     private JButton confirm;
 
-    private String name, surname, codFis, sex, disease;
-    private int age, priority;
+    private String name, surname, codFis, sex, disease, priority;
+    private int age;
     /**
      * 
      */
@@ -129,7 +129,7 @@ public class AddPatientGUI extends JFrame implements ActionListener {
             sex = textSex.getSelectedItem().toString();
             disease = textDisease.getText();
             age = Integer.parseInt(textAge.getText());
-            priority = Integer.parseInt(textPriority.getSelectedItem().toString());
+            priority = textPriority.getSelectedItem().toString();
             GUI.createPatient(name, surname, codFis, sex, disease, age, priority);
         }
     }

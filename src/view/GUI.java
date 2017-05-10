@@ -7,6 +7,8 @@ import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
@@ -93,7 +95,26 @@ public class GUI extends JFrame implements ActionListener {
         } else if (event.getSource() == load) {
             JFileChooser fc = new JFileChooser();
             fc.showOpenDialog(this);
-            System.out.println(fc.getSelectedFile());
+            try {
+                controller.load(fc.getSelectedFile().toString()); //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<    exceptions to be handled
+            } catch (FileNotFoundException e) {
+               System.out.println("File not found");
+            } catch (ClassNotFoundException e) {
+                System.out.println("Class not found");
+            } catch (IOException e) {
+                System.out.println("IO Exception");
+            } catch (Exception e) {
+               System.out.println("Other Exceptions");
+            }
+        } else if (event.getSource() == save) {
+            JFileChooser fc = new JFileChooser();
+            fc.showSaveDialog(this);
+            try {
+                controller.save(fc.getSelectedFile().toString());
+            } catch (IOException e) {
+                System.out.println("IO Exception");
+            }
+            System.out.println(fc.getSelectedFile().toString());
         }
     }
     /**
@@ -107,7 +128,7 @@ public class GUI extends JFrame implements ActionListener {
      * @param priority priorità.
      */
     public static void createPatient(final String name, final String surname, final String codFis, final String sex,
-                                     final String disease, final int age, final int priority) {
+                                     final String disease, final int age, final String priority) {
         controller.createPatient(name, surname, codFis, sex, disease, age, priority);
     }
     /**
