@@ -14,10 +14,8 @@ public interface OperatingRoom {
   
   /**
    * Removes the Patient from the operating room.
-   * 
-   * @param patient Patient to remove
    */
-  void removePatient(Patient patient) throws IllegalStateException;
+  void removePatient() throws IllegalStateException;
   
   /**
    * returns the patient in the operating room.
