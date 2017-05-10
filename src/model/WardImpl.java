@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,7 +13,11 @@ import java.util.stream.Collectors;
  * Ward the Patient is assigned to.
  *
  */
-public final class WardImpl implements Ward {
+public final class WardImpl implements Ward, Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 6537322559767491122L;
     private final String name;
     private final int numRooms;
     private final Map<Integer, Patient> rooms = new  HashMap<>();
@@ -90,7 +95,7 @@ public final class WardImpl implements Ward {
      * @param w Ward
      * @return boolean
      */
-    public boolean equals(Ward w) {
+    public boolean equals(final Ward w) {
         return w.getName().equals(this.name);
     }
 }

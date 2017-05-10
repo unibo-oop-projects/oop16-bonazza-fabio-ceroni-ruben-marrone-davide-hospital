@@ -1,7 +1,13 @@
 package model;
 
-public class OperatingRoomImpl implements OperatingRoom {
+import java.io.Serializable;
 
+public class OperatingRoomImpl implements OperatingRoom, Serializable {
+
+  /**
+   * 
+   */
+  private static final long serialVersionUID = 3859013547562707649L;
   private Patient patient;
   private Doctor doctor;
 
@@ -13,7 +19,7 @@ public class OperatingRoomImpl implements OperatingRoom {
   }
 
   @Override
-  public void addPatient(final Patient patient) throws IllegalStateException {
+  public void addPatient(final Patient patient) throws IllegalStateException{
 
     if (this.patient == null) {
       this.patient = patient;
@@ -25,7 +31,7 @@ public class OperatingRoomImpl implements OperatingRoom {
   }
 
   @Override
-  public void removePatient(final Patient patient) throws IllegalStateException {
+  public void removePatient() throws IllegalStateException {
 
     if (this.patient == null) {
       throw new IllegalStateException("Room is empty.");

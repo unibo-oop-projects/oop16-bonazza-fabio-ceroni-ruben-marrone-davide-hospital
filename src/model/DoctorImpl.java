@@ -1,5 +1,6 @@
 package model;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,7 +9,11 @@ import java.util.List;
  * A Doctor.
  *
  */
-public final class DoctorImpl implements Doctor {
+public final class DoctorImpl implements Doctor, Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 5869408709054138269L;
     private final String name;
     private final String surname;
     private final String codfis;
@@ -185,7 +190,7 @@ public final class DoctorImpl implements Doctor {
      * @param d Doctor
      * @return boolean
      */
-    public boolean equals(Doctor d) {
+    public boolean equals(final Doctor d) {
         return d.getCodfis().equals(this.codfis);
     }
 

@@ -1,11 +1,17 @@
 package model;
 
+import java.io.Serializable;
+
 /**
  * 
  * A patient to be cured.
  *
  */
-public final class PatientImpl implements Patient {
+public final class PatientImpl implements Patient, Serializable {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 8833036873397943289L;
     private final String name;
     private final String surname;
     private final String codfis;

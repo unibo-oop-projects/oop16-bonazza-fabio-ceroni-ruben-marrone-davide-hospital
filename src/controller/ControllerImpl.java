@@ -1,17 +1,25 @@
 package controller;
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.util.List;
 import model.*;
 
+/**
+ *  Controller implementation.
+ */
 public final class ControllerImpl implements Controller {
   
-  Hospital model = new Hospital();
+  Hospital hosp = new Hospital();
 
   @Override
-  public void createPatient(String name, String surname, String codFis,
-      String sex, String disease, int age, int priority) {
-
-    Patient patient = new Patient.Builder()
+  public void createPatient(final String name,final String surname,final String codFis,
+      final String sex,final String disease,final int age,final String priority) {
+    final Patient patient = new PatientImpl.Builder()
         .name(name)
         .surname(surname)
         .codfis(codFis)
@@ -21,22 +29,18 @@ public final class ControllerImpl implements Controller {
         .priority(priority)
         .build();
     
-    model.addPatient(patient);
-    
+    hosp.addPatient(patient);
   }
 
   @Override
-  public void dismissPatient(Patient patient) {
-    
-    model.removePatient(patient);
-    
+  public void dismissPatient(final Patient patient) {    
+    hosp.removePatient(patient);
   }
 
   @Override
-  public void createDoctor(String name, String surname, String codFis,
-      int age, String sex, String specialization) {
-    
-    Doctor doctor = new Doctor.Builder()
+  public void createDoctor(final String name,final String surname,final String codFis,
+      final int age,final String sex,final String specialization) {    
+    final Doctor doctor = new DoctorImpl.Builder()
         .name(name)
         .surname(surname)
         .codfis(codFis)
@@ -45,63 +49,60 @@ public final class ControllerImpl implements Controller {
         .age(age)
         .build();
 
-    model.addDoctor(doctor);
-    
+    hosp.addDoctor(doctor);    
   }
 
   @Override
-  public void fireDoctor(Doctor doctor) {
-
-    model.removeDoctor(doctor);
-    
+  public void fireDoctor(final Doctor doctor) {
+    hosp.removeDoctor(doctor);    
   }
 
   @Override
-  public void assignPatient(Patient patient, Doctor doctor, Ward ward) {
-
-    model.treatPatient(patient, doctor , ward);
-    
+  public void assignPatient(final Patient patient,final Doctor doctor,final Ward ward) {
+    hosp.treatPatient(patient, doctor , ward);    
   }
 
   @Override
-  public List<Patient> getPatients() {
-    
-    return model.getAllPatients();
-    
+  public List<Patient> getPatients() {    
+    return hosp.getAllPatients();    
   }
 
   @Override
-  public List<Doctor> getDoctors() {
-    
-    return model.getAllDoctors();
+  public List<Doctor> getDoctors() {    
+    return hosp.getAllDoctors();
   }
 
   @Override
-  public void startOperation(Patient patient, OperatingRoom room) {
-
-    model.startSurgery(patient, room);
-    
+  public void startOperation(final Patient patient,final OperatingRoom room) {
+    hosp.startSurgery(patient, room);    
   }
 
   @Override
-  public void endOperation(OperatingRoom room) {
-
-    model.endtSurgery(room);
-    
+  public void endOperation(final OperatingRoom room) {
+    hosp.endSurgery(room);    
   }
 
   @Override
-  public List<OperatingRoom> getOperatingRooms() {
-    
-    return model.getAllOperatingRoom();
-    
+  public List<OperatingRoom> getOperatingRooms() {    
+    return hosp.getAllOperatingRooms();    
   }
 
   @Override
-  public void updateLog(Patient patient, String log) {
+  public void updateLog(final Patient patient,final String log) {
+    hosp.updatePatientLog(patient, log);    
+  }
 
-    model.updatePatientLog(patient, log);
-    
+  @Override
+  public void save(final String file) throws FileNotFoundException, IOException {
+    final ObjectOutputStream output = new ObjectOutputStream(new FileOutputStream(file));
+    hosp.serializeModel(output);
+  }
+
+  @Override
+  public void load(final String file) 
+      throws FileNotFoundException, IOException, ClassNotFoundException {
+    final ObjectInputStream input = new ObjectInputStream(new FileInputStream(file));
+    hosp.deserializeModel(input);
   }
 
 }
