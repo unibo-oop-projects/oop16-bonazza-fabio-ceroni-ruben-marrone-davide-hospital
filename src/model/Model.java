@@ -71,13 +71,15 @@ public interface Model {
      * assigns an operatingroom to a patient.
      * @param p patient
      * @param r operatingroom
+     * @throws IllegalStateException e
      */
-    void startSurgery(Patient p, OperatingRoom r);
+    void startSurgery(Patient p, OperatingRoom r) throws IllegalStateException;
     /**
      * removes a patient from and operatingroom.
      * @param r operatingroom
+     * @throws IllegalStateException e
      */
-    void endSurgery(OperatingRoom r);
+    void endSurgery(OperatingRoom r) throws IllegalStateException;
     /** 
      * returns a list of all operating rooms and their status.
      * @return list of operatingrooms
