@@ -1,21 +1,30 @@
 package model;
 
 /**
- * Interface for Patient.
+ * Interface for OperatingRoom.
  */
 public interface OperatingRoom {
 
   /**
    * Adds a patient to the operating room.
    * 
-   * @param patient Patient to add.
+   * @param patient
+   *    Patient to add.
+   * @throws IllegalStateException e
    */
   void addPatient(Patient patient) throws IllegalStateException;
   
   /**
    * Removes the Patient from the operating room.
+   * 
+   * @throws IllegalStateException e
    */
   void removePatient() throws IllegalStateException;
+  
+  /**
+   * returns the name of the operating room.
+   */
+  String getName();
   
   /**
    * returns the patient in the operating room.

@@ -32,6 +32,20 @@ public interface Model {
      */
     void removeDoctor(Doctor d) throws IllegalArgumentException;
     /**
+     * Adds a new OperatingRoom to the hospital.
+     * 
+     * @param room OperatingRoom to add.
+     * @throws IllegalStateException e
+     */
+    void addOperatingRoom(OperatingRoom room) throws IllegalStateException;
+    /**
+     * Remove an OperatingRoom from the hospital.
+     * 
+     * @param room OperatingRoom to remove.
+     * @throws IllegalStateException e
+     */
+    void removeOperatingRoom(OperatingRoom room) throws IllegalStateException;
+    /**
      * assigns a room and a doctor to a patient.
      * @param p patient
      * @param d doctor
