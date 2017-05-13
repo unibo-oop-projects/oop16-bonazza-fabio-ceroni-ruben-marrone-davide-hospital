@@ -102,7 +102,7 @@ public final class ControllerImpl implements Controller {
   public void load(final String file) 
       throws FileNotFoundException, IOException, ClassNotFoundException {
     final ObjectInputStream input = new ObjectInputStream(new FileInputStream(file));
-    hosp.deserializeModel(input);
+    hosp = hosp.deserializeModel(input);
   }
 
 }
