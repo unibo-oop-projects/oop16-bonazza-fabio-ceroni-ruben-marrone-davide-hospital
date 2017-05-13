@@ -5,14 +5,22 @@ import java.io.Serializable;
 public class OperatingRoomImpl implements OperatingRoom, Serializable {
 
   /**
-   * 
+   * Implementation of OperatingRoom.
    */
   private static final long serialVersionUID = 3859013547562707649L;
+  private String name;
   private Patient patient;
   private Doctor doctor;
 
-  public OperatingRoomImpl() {
+  /**
+   * Constructor for OperatingRoom.
+   * 
+   * @param name
+   *    the name of the OperatingRoom
+   */
+  public OperatingRoomImpl(final String name) {
 
+    this.name = name;
     this.patient = null;
     this.doctor = null;
 
@@ -41,17 +49,19 @@ public class OperatingRoomImpl implements OperatingRoom, Serializable {
     }
 
   }
+  
+  @Override
+  public String getName() {
+    return this.name;
+  }
 
   @Override
   public Patient getPatient() {
-
     return this.patient;
-
   }
 
   @Override
   public Doctor getDoctor() {
-
     return this.doctor;
   }
 

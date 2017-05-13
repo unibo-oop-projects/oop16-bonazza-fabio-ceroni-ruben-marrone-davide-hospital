@@ -47,6 +47,20 @@ public interface Model {
      */
     void removeWard(Ward w) throws IllegalArgumentException;
     /**
+     * Adds a new OperatingRoom to the hospital.
+     * 
+     * @param room OperatingRoom to add.
+     * @throws IllegalStateException e
+     */
+    void addOperatingRoom(OperatingRoom room) throws IllegalStateException;
+    /**
+     * Remove an OperatingRoom from the hospital.
+     * 
+     * @param room OperatingRoom to remove.
+     * @throws IllegalStateException e
+     */
+    void removeOperatingRoom(OperatingRoom room) throws IllegalStateException;
+    /**
      * assigns a room and a doctor to a patient.
      * @throws IllegalArgumentException e
      * @param p patient
@@ -76,13 +90,15 @@ public interface Model {
      * assigns an operatingroom to a patient.
      * @param p patient
      * @param r operatingroom
+     * @throws IllegalStateException e
      */
-    void startSurgery(Patient p, OperatingRoom r);
+    void startSurgery(Patient p, OperatingRoom r) throws IllegalStateException;
     /**
      * removes a patient from and operatingroom.
      * @param r operatingroom
+     * @throws IllegalStateException e
      */
-    void endSurgery(OperatingRoom r);
+    void endSurgery(OperatingRoom r) throws IllegalStateException;
     /** 
      * returns a list of all operating rooms and their status.
      * @return list of operatingrooms
