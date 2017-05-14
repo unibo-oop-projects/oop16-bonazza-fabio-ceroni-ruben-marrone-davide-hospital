@@ -46,7 +46,7 @@ public class Enums {
             for (WardTypes elem : WardTypes.values()) {
                 arr.add(elem.nome);
             }
-            return (String[]) arr.toArray();
+            return arr.toArray(new String[0]);
         }
         /**
          * name getter.
@@ -88,7 +88,7 @@ public class Enums {
             for (Sexes elem : Sexes.values()) {
                 arr.add(elem.sex);
             }
-            return (String[]) arr.toArray();
+            return arr.toArray(new String[0]);
         }
         /**
          * sex getter.
@@ -141,7 +141,7 @@ public class Enums {
             for (Priorities elem : Priorities.values()) {
                 arr.add(elem.prio);
             }
-            return (String[]) arr.toArray();
+            return arr.toArray(new String[0]);
         }
         /**
          * priority getter.
@@ -198,7 +198,7 @@ public class Enums {
             for (Specializations elem : Specializations.values()) {
                 arr.add(elem.spec);
             }
-            return (String[]) arr.toArray();
+            return arr.toArray(new String[0]);
         }
         /**
          * spec getter.
