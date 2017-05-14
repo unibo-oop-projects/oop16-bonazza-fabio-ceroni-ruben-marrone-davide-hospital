@@ -3,24 +3,18 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
 import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.awt.event.MouseAdapter;
 
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
-import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JSeparator;
 import javax.swing.JTextArea;
-import javax.swing.JTextField;
+import javax.swing.SwingConstants;
 
-import controller.ControllerImpl;
-import model.Enums;
 import model.Patient;
 import model.PatientImpl;
 
@@ -28,7 +22,7 @@ import model.PatientImpl;
  * Class used to display patient info.
  *
  */
-public class PatientInfo extends JFrame implements ActionListener {
+public class PatientInfo extends JFrame {
     /**
      * 
      */
@@ -38,22 +32,19 @@ public class PatientInfo extends JFrame implements ActionListener {
     private int height = (int) screenSize.getHeight();
     private JLabel labelName, labelSurname, labelCodFis, labelAge, labelSex, labelDisease, labelPriority;
     private JLabel name, surname, codFis, age, sex, disease, priority;
-    private JTextArea log;
+    private JTextArea log, logUpdate;
     private final Float font = 20.0f;
-    private JButton updateLog, treat;
+    private JButton updateLog, treat;//<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<aggiungere treatPatient
     private final int columns = 30;
-    private final int rows = 4;
-    private Dimension maximumSize;
+    private final int rows = 5;
     /**
      * 
      * @param patient paziente.
      */
     public PatientInfo(final Patient patient) {
-        maximumSize.setSize(30, 4);
-        
         JFrame frame = new JFrame();
         frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        frame.setSize(width / 3, height / 3);
+        frame.setSize(width / 2, height / 2);
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
         frame.setTitle("Patient's information");
@@ -67,7 +58,8 @@ public class PatientInfo extends JFrame implements ActionListener {
         JPanel east = new JPanel();
         east.setLayout(new BoxLayout(east, BoxLayout.PAGE_AXIS));
         frame.add(east, BorderLayout.EAST);
-        JPanel south = new JPanel(new FlowLayout());
+        JPanel south = new JPanel();
+        south.setLayout(new BoxLayout(south, BoxLayout.PAGE_AXIS));
         frame.add(south, BorderLayout.SOUTH);
 
         //Labels for the patient's info
@@ -128,14 +120,33 @@ public class PatientInfo extends JFrame implements ActionListener {
         priority = new JLabel(patient.getPriority());
         priority.setFont(labelPriority.getFont().deriveFont(font));
         priority.setAlignmentX(Component.LEFT_ALIGNMENT);
+        //JSeparator sep = new JSeparator();
 
+        JLabel patientLog = new JLabel("Patient's Log");
+        patientLog.setFont(labelPriority.getFont().deriveFont(font));
         log = new JTextArea();
         log.setColumns(columns);
         log.setRows(rows);
         log.setText(patient.getLog());
-        log.setMaximumSize(maximumSize);
+        log.setLineWrap(true);
+        log.setEditable(false);
+        JScrollPane scrollPane = new JScrollPane(log);
+        logUpdate = new JTextArea();
+        logUpdate.setColumns(columns);
+        logUpdate.setRows(rows);
+        logUpdate.setLineWrap(true);
+        JScrollPane scrollPane2 = new JScrollPane(logUpdate);
+        JLabel patientUpdate = new JLabel("Log Update");
+        patientUpdate.setFont(labelPriority.getFont().deriveFont(font));
+
         updateLog = new JButton("Update Log");
-        updateLog.addActionListener(this);
+        updateLog.addActionListener(a -> {
+            if (!logUpdate.getText().equals("")) {
+                patient.updateLog(logUpdate.getText());
+                log.setText(patient.getLog());
+                logUpdate.setText(null);
+            }
+        });
 
         //adding all labels with infos
         west.add(labelName);
@@ -152,22 +163,18 @@ public class PatientInfo extends JFrame implements ActionListener {
         center.add(sex);
         center.add(disease);
         center.add(priority);
-        south.add(log);
+        //south.add(log);
+        south.add(new JSeparator(SwingConstants.HORIZONTAL));
+        south.add(patientLog);
+        south.add(scrollPane);
+        south.add(patientUpdate);
+        south.add(scrollPane2);
         east.add(updateLog);
 
         frame.setVisible(true);
-        frame.pack();
+        //frame.pack();
     }
-
-    @Override
-    public void actionPerformed(final ActionEvent event) {
-        if (event.getSource() == log) {
-        }
-    }
-    /**
-     * 
-     * @param args parametro.
-     */
+/*
     public static void main(final  String[] args) {
         //final ControllerImpl controller = new ControllerImpl();
         final Patient patient = new PatientImpl.Builder()
@@ -180,8 +187,7 @@ public class PatientInfo extends JFrame implements ActionListener {
                 .priority("Bassa")
                 .build();
         patient.updateLog("Test 1");
-        
         new PatientInfo(patient);
-    }
+    }*/
 
 }

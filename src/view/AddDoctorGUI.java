@@ -38,7 +38,8 @@ public class AddDoctorGUI extends JFrame implements ActionListener {
     private JButton confirm;
     private JTextArea message;
     private String name, surname, codFis, sex, specialization;
-    private int age, columns = 30, rows = 3;
+    private int age;
+    private final int columns = 30, rows = 3;
 
     /**
      * Constructor for addPatient.
@@ -123,8 +124,8 @@ public class AddDoctorGUI extends JFrame implements ActionListener {
             name = textName.getText();
             surname = textSurname.getText();
             codFis = textCodFis.getText();
-            //sex = textSex.getSelectedItem().toString();
-            //specialization = textSpecialization.getSelectedItem().toString();
+            sex = textSex.getSelectedItem().toString();
+            specialization = textSpecialization.getSelectedItem().toString();
             age = Integer.parseInt(textAge.getText());
             GUI.createDoctor(name, surname, codFis, sex, age, specialization);
         }
