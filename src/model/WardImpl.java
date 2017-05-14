@@ -90,12 +90,32 @@ public final class WardImpl implements Ward, Serializable {
         return this.getOccupiedRooms().values().stream()
                 .collect(Collectors.toList());
     }
-    /**
-     * compares names.
-     * @param w Ward
-     * @return boolean
-     */
-    public boolean equals(final Ward w) {
-        return w.getName().equals(this.name);
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        return result;
+    }
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        WardImpl other = (WardImpl) obj;
+        if (name == null) {
+            if (other.name != null) {
+                return false;
+            }
+        } else if (!name.equals(other.name)) {
+            return false;
+        }
+        return true;
     }
 }

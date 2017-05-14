@@ -119,44 +119,26 @@ public final class DoctorImpl implements Doctor, Serializable {
             return new DoctorImpl(this.name, this.surname, this.codfis, this.sex, this.specialization, this.age, this.assignedPatients);
         }
     }
-    /* (non-Javadoc)
-     * @see model.Doctor#getName()
-     */
     @Override
     public String getName() {
         return this.name;
     }
-    /* (non-Javadoc)
-     * @see model.Doctor#getSurname()
-     */
     @Override
     public String getSurname() {
         return this.surname;
     }
-    /* (non-Javadoc)
-     * @see model.Doctor#getCodfis()
-     */
     @Override
     public String getCodfis() {
         return this.codfis;
     }
-    /* (non-Javadoc)
-     * @see model.Doctor#getSex()
-     */
     @Override
     public String getSex() {
         return this.sex;
     }
-    /* (non-Javadoc)
-     * @see model.Doctor#getSpecialization()
-     */
     @Override
     public String getSpecialization() {
         return this.specialization;
     }
-    /* (non-Javadoc)
-     * @see model.Doctor#getAge()
-     */
     @Override
     public int getAge() {
         return this.age;
@@ -185,13 +167,32 @@ public final class DoctorImpl implements Doctor, Serializable {
         }
         this.assignedPatients.remove(p);
     }
-    /**
-     * compares codfis to see if they are equal.
-     * @param d Doctor
-     * @return boolean
-     */
-    public boolean equals(final Doctor d) {
-        return d.getCodfis().equals(this.codfis);
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((codfis == null) ? 0 : codfis.hashCode());
+        return result;
     }
-
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        DoctorImpl other = (DoctorImpl) obj;
+        if (codfis == null) {
+            if (other.codfis != null) {
+                return false;
+            }
+        } else if (!codfis.equals(other.codfis)) {
+            return false;
+        }
+        return true;
+    }
 }

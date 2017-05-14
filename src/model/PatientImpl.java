@@ -223,14 +223,32 @@ public final class PatientImpl implements Patient, Serializable {
         }
         this.doctor = d;
     }
-    /**
-     * equals compares codfis of p with the Patient.
-     * @param p Patient 
-     * @return boolean
-     */
-    public boolean equals(final Patient p) {
-        return p.getCodfis().equals(this.codfis);
-
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((codfis == null) ? 0 : codfis.hashCode());
+        return result;
     }
-
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        PatientImpl other = (PatientImpl) obj;
+        if (codfis == null) {
+            if (other.codfis != null) {
+                return false;
+            }
+        } else if (!codfis.equals(other.codfis)) {
+            return false;
+        }
+        return true;
+    }
 }
