@@ -58,6 +58,23 @@ public final class ControllerImpl implements Controller {
   }
 
   @Override
+  public void createWard(final String name, final int numRooms) {
+    final Ward ward = new WardImpl(name, numRooms);
+    hosp.addWard(ward);
+  }
+
+  @Override
+  public void createOperatingRoom(final String name) {
+    final OperatingRoom room = new OperatingRoomImpl(name);
+    hosp.addOperatingRoom(room);
+  }
+  
+  @Override
+  public void deleteOperatingRoom(final OperatingRoom room) {
+    hosp.removeOperatingRoom(room);
+  }
+  
+  @Override
   public void assignPatient(final Patient patient,final Doctor doctor,final Ward ward) {
     hosp.treatPatient(patient, doctor , ward);    
   }
