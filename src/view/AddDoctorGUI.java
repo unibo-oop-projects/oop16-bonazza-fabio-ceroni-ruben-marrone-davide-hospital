@@ -14,6 +14,7 @@ import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTextArea;
 import javax.swing.JTextField;
 
 import model.Enums;
@@ -32,12 +33,12 @@ public class AddDoctorGUI extends JFrame implements ActionListener {
     private final Float font = 20.0f;
 
     private JTextField textName, textSurname, textCodFis, textAge;
-    private JComboBox<Enums.Sexes> textSex;
-    private JComboBox<Enums.Specializations> textSpecialization;
+    private JComboBox<String> textSex;
+    private JComboBox<String> textSpecialization;
     private JButton confirm;
-
+    private JTextArea message;
     private String name, surname, codFis, sex, specialization;
-    private int age;
+    private int age, columns = 30, rows = 3;
 
     /**
      * Constructor for addPatient.
@@ -74,15 +75,18 @@ public class AddDoctorGUI extends JFrame implements ActionListener {
         JLabel labelSex = new JLabel("Sex: ");
         labelSex.setFont(labelSex.getFont().deriveFont(font));
         labelSex.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        textSex = new JComboBox<Enums.Sexes>(Enums.Sexes.values());
+        textSex = new JComboBox<String>(Enums.Sexes.getSexNames());
 
         JLabel labelSpecialization = new JLabel("Specialization: ");
         labelSpecialization.setFont(labelSpecialization.getFont().deriveFont(font));
         labelSpecialization.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        textSpecialization = new JComboBox<Enums.Specializations>(Enums.Specializations.values());
+        textSpecialization = new JComboBox<String>(Enums.Specializations.getSpecNames());
 
         confirm = new JButton("Confirm");
         confirm.addActionListener(this);
+        message = new JTextArea();
+        message.setEditable(false);
+        message.setSize(columns, rows);
 
         JPanel canvas = new JPanel();
         frame.add(canvas, BorderLayout.WEST);
@@ -107,6 +111,7 @@ public class AddDoctorGUI extends JFrame implements ActionListener {
         canvas.add(labelSpecialization);
         canvas2.add(textSpecialization);
         canvas3.add(confirm);
+        canvas3.add(message);
 
         frame.setVisible(true);
         frame.pack();
@@ -118,8 +123,8 @@ public class AddDoctorGUI extends JFrame implements ActionListener {
             name = textName.getText();
             surname = textSurname.getText();
             codFis = textCodFis.getText();
-            sex = textSex.getSelectedItem().toString();
-            specialization = textSpecialization.getSelectedItem().toString();
+            //sex = textSex.getSelectedItem().toString();
+            //specialization = textSpecialization.getSelectedItem().toString();
             age = Integer.parseInt(textAge.getText());
             GUI.createDoctor(name, surname, codFis, sex, age, specialization);
         }

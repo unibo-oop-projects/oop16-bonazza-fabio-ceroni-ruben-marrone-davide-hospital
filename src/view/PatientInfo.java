@@ -1,0 +1,187 @@
+package view;
+
+import java.awt.BorderLayout;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.GridLayout;
+import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextArea;
+import javax.swing.JTextField;
+
+import controller.ControllerImpl;
+import model.Enums;
+import model.Patient;
+import model.PatientImpl;
+
+/**
+ * Class used to display patient info.
+ *
+ */
+public class PatientInfo extends JFrame implements ActionListener {
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -4492719116961904672L;
+    private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    private int width = (int) screenSize.getWidth();
+    private int height = (int) screenSize.getHeight();
+    private JLabel labelName, labelSurname, labelCodFis, labelAge, labelSex, labelDisease, labelPriority;
+    private JLabel name, surname, codFis, age, sex, disease, priority;
+    private JTextArea log;
+    private final Float font = 20.0f;
+    private JButton updateLog, treat;
+    private final int columns = 30;
+    private final int rows = 4;
+    private Dimension maximumSize;
+    /**
+     * 
+     * @param patient paziente.
+     */
+    public PatientInfo(final Patient patient) {
+        maximumSize.setSize(30, 4);
+        
+        JFrame frame = new JFrame();
+        frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        frame.setSize(width / 3, height / 3);
+        frame.setLocationByPlatform(true);
+        frame.setLayout(new BorderLayout());
+        frame.setTitle("Patient's information");
+
+        JPanel west = new JPanel();
+        west.setLayout(new BoxLayout(west, BoxLayout.PAGE_AXIS));
+        frame.add(west, BorderLayout.WEST);
+        JPanel center = new JPanel();
+        center.setLayout(new BoxLayout(center, BoxLayout.PAGE_AXIS));
+        frame.add(center, BorderLayout.CENTER);
+        JPanel east = new JPanel();
+        east.setLayout(new BoxLayout(east, BoxLayout.PAGE_AXIS));
+        frame.add(east, BorderLayout.EAST);
+        JPanel south = new JPanel(new FlowLayout());
+        frame.add(south, BorderLayout.SOUTH);
+
+        //Labels for the patient's info
+        labelName = new JLabel("Name: ");
+        labelName.setFont(labelName.getFont().deriveFont(font));
+        labelName.setAlignmentX(Component.RIGHT_ALIGNMENT);
+
+        labelSurname = new JLabel("Surname: ");
+        labelSurname.setFont(labelSurname.getFont().deriveFont(font));
+        labelSurname.setAlignmentX(Component.RIGHT_ALIGNMENT);
+
+        labelCodFis = new JLabel("CodFis: ");
+        labelCodFis.setFont(labelCodFis.getFont().deriveFont(font));
+        labelCodFis.setAlignmentX(Component.RIGHT_ALIGNMENT);
+
+        labelAge = new JLabel("Age: ");
+        labelAge.setFont(labelAge.getFont().deriveFont(font));
+        labelAge.setAlignmentX(Component.RIGHT_ALIGNMENT);
+
+        labelSex = new JLabel("Sex: ");
+        labelSex.setFont(labelSex.getFont().deriveFont(font));
+        labelSex.setAlignmentX(Component.RIGHT_ALIGNMENT);
+
+        labelDisease = new JLabel("Disease: ");
+        labelDisease.setFont(labelDisease.getFont().deriveFont(font));
+        labelDisease.setAlignmentX(Component.RIGHT_ALIGNMENT);
+
+        labelPriority = new JLabel("Priority: ");
+        labelPriority.setFont(labelPriority.getFont().deriveFont(font));
+        labelPriority.setAlignmentX(Component.RIGHT_ALIGNMENT);
+
+        //Actual patient's infos, next to their respective labels
+        name = new JLabel(patient.getName());
+        name.setFont(labelPriority.getFont().deriveFont(font));
+        name.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        surname = new JLabel(patient.getSurname());
+        surname.setFont(labelPriority.getFont().deriveFont(font));
+        surname.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        codFis = new JLabel(patient.getCodfis());
+        codFis.setFont(labelPriority.getFont().deriveFont(font));
+        codFis.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        Integer num = patient.getAge();
+        age = new JLabel(num.toString());
+        age.setFont(labelPriority.getFont().deriveFont(font));
+        age.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        sex = new JLabel(patient.getSex());
+        sex.setFont(labelPriority.getFont().deriveFont(font));
+        sex.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        disease = new JLabel(patient.getDisease());
+        disease.setFont(labelPriority.getFont().deriveFont(font));
+        disease.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        priority = new JLabel(patient.getPriority());
+        priority.setFont(labelPriority.getFont().deriveFont(font));
+        priority.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        log = new JTextArea();
+        log.setColumns(columns);
+        log.setRows(rows);
+        log.setText(patient.getLog());
+        log.setMaximumSize(maximumSize);
+        updateLog = new JButton("Update Log");
+        updateLog.addActionListener(this);
+
+        //adding all labels with infos
+        west.add(labelName);
+        west.add(labelSurname);
+        west.add(labelCodFis);
+        west.add(labelAge);
+        west.add(labelSex);
+        west.add(labelDisease);
+        west.add(labelPriority);
+        center.add(name);
+        center.add(surname);
+        center.add(codFis);
+        center.add(age);
+        center.add(sex);
+        center.add(disease);
+        center.add(priority);
+        south.add(log);
+        east.add(updateLog);
+
+        frame.setVisible(true);
+        frame.pack();
+    }
+
+    @Override
+    public void actionPerformed(final ActionEvent event) {
+        if (event.getSource() == log) {
+        }
+    }
+    /**
+     * 
+     * @param args parametro.
+     */
+    public static void main(final  String[] args) {
+        //final ControllerImpl controller = new ControllerImpl();
+        final Patient patient = new PatientImpl.Builder()
+                .name("A nome")
+                .surname("A cognome")
+                .codfis("2")
+                .sex("Maschio")
+                .disease("malattia")
+                .age(20)
+                .priority("Bassa")
+                .build();
+        patient.updateLog("Test 1");
+        
+        new PatientInfo(patient);
+    }
+
+}
