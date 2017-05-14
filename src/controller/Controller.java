@@ -33,7 +33,6 @@ public interface Controller {
    * @param priority
    *          priority of the Patient
    */
-
   void createPatient(String name, String surname, String codFis,
       String sex, String disease, int age, String priority);
 
@@ -43,7 +42,6 @@ public interface Controller {
    * @param patient
    *          the Patient to dismiss
    */
-
   void dismissPatient(Patient patient);
 
   /**
@@ -63,7 +61,6 @@ public interface Controller {
    * @param specialization
    *          specialization of the Doctor
    */
-
   void createDoctor(String name, String surname, String codFis, int age, 
       String sex, String specialization);
 
@@ -73,8 +70,35 @@ public interface Controller {
    * @param doctor
    *          the Doctor to fire
    */
-
   void fireDoctor(Doctor doctor);
+  
+  /**
+   * creates a Ward using the input info and
+   * uses the Model method to add it to the hospital.
+   * 
+   * @param name
+   *          name of the Ward
+   * @param numRooms
+   *          number of rooms in the Ward
+   */
+  void createWard(String name, int numRooms);
+  
+  /**
+   * creates a OperatingRoom using the input info and
+   * uses the Model method to add it to the hospital.
+   * 
+   * @param name
+   *          name of the OperatingRoom
+   */
+  void createOperatingRoom(String name);
+  
+  /**
+   * uses the Model method to cancel an OperatingRoom.
+   * 
+   * @param room
+   *          the OperatingRoom to cancel
+   */
+  void deleteOperatingRoom(OperatingRoom room);
 
   /**
    * uses the Model method to assign a Patient to a Doctor.
@@ -86,19 +110,16 @@ public interface Controller {
    * @param ward
    *    the Ward in which the Patient will be placed
    */
-
   void assignPatient(Patient patient, Doctor doctor, Ward ward);
 
   /**
    * uses the Model method to return the List of all Patients.
    */
-
   List<Patient> getPatients();
 
   /**
    * uses the Model method to return the List of all Doctors.
    */
-
   List<Doctor> getDoctors();
 
   /**
@@ -109,7 +130,6 @@ public interface Controller {
    * @param room
    *    the room in which the Patient will be operated
    */
-
   void startOperation(Patient patient, OperatingRoom room);
   
   /**
@@ -118,13 +138,11 @@ public interface Controller {
    * @param room
    *    the room in which the operation will be ended
    */
-
   void endOperation(OperatingRoom room);
 
   /**
    * uses the Model method to return the List of all Operating Rooms.
    */
-
   List<OperatingRoom> getOperatingRooms();
   
   /**
@@ -135,7 +153,6 @@ public interface Controller {
    * @param log
    *    the message to add to the log
    */
-
   void updateLog(Patient patient, String log);
   
   /**
@@ -146,7 +163,6 @@ public interface Controller {
    * @throws IOException 
    * @throws FileNotFoundException 
    */
-
   void save(String file) throws FileNotFoundException, IOException;
   
   /**
@@ -158,7 +174,6 @@ public interface Controller {
    * @throws FileNotFoundException 
    * @throws ClassNotFoundException 
    */
-
   void load(String file) throws FileNotFoundException, IOException, ClassNotFoundException;
 
 }
