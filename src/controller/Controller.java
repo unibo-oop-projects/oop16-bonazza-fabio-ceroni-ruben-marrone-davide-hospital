@@ -113,9 +113,14 @@ public interface Controller {
   void assignPatient(Patient patient, Doctor doctor, Ward ward);
 
   /**
-   * uses the Model method to return the List of all Patients.
+   * uses the Model method to return the List of Patients in the Wards.
    */
   List<Patient> getPatients();
+  
+  /**
+   * uses the Model method to return the List of Patients in the waiting room.
+   */
+  List<Patient> getWaitingPatients();
 
   /**
    * uses the Model method to return the List of all Doctors.

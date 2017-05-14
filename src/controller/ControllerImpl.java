@@ -122,4 +122,10 @@ public final class ControllerImpl implements Controller {
     hosp = hosp.deserializeModel(input);
   }
 
+@Override
+public List<Patient> getWaitingPatients() {
+    // TODO Auto-generated method stub
+    return null;
+}
+
 }
