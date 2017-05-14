@@ -1,6 +1,8 @@
 package model;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Collectors;
 
 /**
@@ -35,6 +37,24 @@ public class Enums {
                     .collect(Collectors.toSet())
                     .contains(ward);
         }
+        /**
+         * returns all elements of the enum in string form.
+         * @return array of strings
+         */
+        public static String[] getWardNames() {
+            List<String>  arr = new ArrayList<>();
+            for (WardTypes elem : WardTypes.values()) {
+                arr.add(elem.nome);
+            }
+            return (String[]) arr.toArray();
+        }
+        /**
+         * name getter.
+         * @return nome
+         */
+        public String getNome() {
+            return nome;
+        }
     }
     /**
      * Sexes. 
@@ -44,9 +64,9 @@ public class Enums {
         FEMMINA("Femmina"),
         ALTRO("Altro");
 
-        private final String sesso;
-        Sexes(final String sesso) {
-            this.sesso = sesso;
+        private final String sex;
+        Sexes(final String sex) {
+            this.sex = sex;
         }
         /**
          * checks if sex is valid.
@@ -59,6 +79,24 @@ public class Enums {
                     .collect(Collectors.toSet())
                     .contains(sex);
         }
+        /**
+         * returns all elements of the enum in string form.
+         * @return array of strings
+         */
+        public static String[] getSexNames() {
+            List<String>  arr = new ArrayList<>();
+            for (Sexes elem : Sexes.values()) {
+                arr.add(elem.sex);
+            }
+            return (String[]) arr.toArray();
+        }
+        /**
+         * sex getter.
+         * @return sex
+         */
+        public String getSex() {
+            return sex;
+        }
     }
     /**
      * Priorities.
@@ -67,14 +105,14 @@ public class Enums {
         BASSA("Bassa", 0),
         MEDIA("Media", 1),
         ALTA("Alta", 2),
-        MOLTALTA("Emergenza", 3);
+        EMERGENZA("Emergenza", 3);
 
         private final String prio;
-        private final int livello;
+        private final int level;
 
-        Priorities(final String prio, final int livello) {
+        Priorities(final String prio, final int level) {
             this.prio = prio;
-            this.livello = livello;
+            this.level = level;
         }
         /**
          * returns String of priority.
@@ -93,6 +131,31 @@ public class Enums {
                     .map(Priorities::name)
                     .collect(Collectors.toSet())
                     .contains(prio);
+        }
+        /**
+         * returns all elements of the enum in string form.
+         * @return array of strings
+         */
+        public static String[] getPrioNames() {
+            List<String>  arr = new ArrayList<>();
+            for (Priorities elem : Priorities.values()) {
+                arr.add(elem.prio);
+            }
+            return (String[]) arr.toArray();
+        }
+        /**
+         * priority getter.
+         * @return priority
+         */
+        public String getPrio() {
+            return prio;
+        }
+        /**
+         * level getter.
+         * @return level
+         */
+        public int getLevel() {
+            return level;
         }
     }
     /**
@@ -125,6 +188,24 @@ public class Enums {
                     .map(Specializations::name)
                     .collect(Collectors.toSet())
                     .contains(spec);
+        }
+        /**
+         * returns all elements of the enum in string form.
+         * @return array of strings
+         */
+        public static String[] getSpecNames() {
+            List<String>  arr = new ArrayList<>();
+            for (Specializations elem : Specializations.values()) {
+                arr.add(elem.spec);
+            }
+            return (String[]) arr.toArray();
+        }
+        /**
+         * spec getter.
+         * @return spec
+         */
+        public String getSpec() {
+            return spec;
         }
     }
 }
