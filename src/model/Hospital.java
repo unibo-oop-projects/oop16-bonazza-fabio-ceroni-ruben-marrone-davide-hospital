@@ -19,7 +19,6 @@ public class Hospital implements Model, Serializable {
     private List<Doctor> doctors;
     private List<Ward> wards;
     private List<OperatingRoom> operatingRooms;
-    //davide rendi serializzabile operatingroom
     /**
      * default constructor.
      */
@@ -75,8 +74,11 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void removeDoctor(final Doctor d) {
+        if (!d.getAssignedPatients().isEmpty()) {
+            throw new IllegalStateException("Doctor still has assigned patients");
+        }
         if (!doctors.contains(d)) {
-            throw new IllegalArgumentException("Doctor does not exist");
+            throw new IllegalStateException("Doctor does not exist");
         }
         doctors.remove(d);
     }
@@ -90,9 +92,9 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public void removeWard(final Ward w) throws IllegalArgumentException {
+    public void removeWard(final Ward w) throws IllegalStateException {
         if (!wards.contains(w)) {
-            throw new IllegalArgumentException("Ward does not exist");
+            throw new IllegalStateException("Ward does not exist");
         }
         wards.remove(w);
     }
@@ -100,13 +102,13 @@ public class Hospital implements Model, Serializable {
     @Override
     public void treatPatient(final Patient p, final Doctor d, final Ward w) {
         if (!wards.contains(w)) {
-            throw new IllegalArgumentException("Illegal Ward");
+            throw new IllegalStateException("Illegal Ward");
         }
         if (!waitingRoom.contains(p)) {
-            throw new IllegalArgumentException("Illegal Patient");
+            throw new IllegalStateException("Illegal Patient");
         }
         if (!doctors.contains(d)) {
-            throw new IllegalArgumentException("Illegal Doctor");
+            throw new IllegalStateException("Illegal Doctor");
         }
         waitingRoom.remove(p);
         p.setDoctor(d);
@@ -204,10 +206,10 @@ public class Hospital implements Model, Serializable {
     public void updatePatientLog(final Patient p, final String log) {
         wards.forEach(w -> {
             if (!w.getPatients().contains(p)) {
-                throw new IllegalArgumentException("Patient does not exist");
+                throw new IllegalStateException("Patient does not exist");
             } 
         });
-        wards.stream() //prima cerco il paziente
+        wards.stream()
              .filter(wd -> wd.getOccupiedRooms().containsValue(p))
              .findAny().get().getOccupiedRooms().values()
              .forEach(pt -> {
