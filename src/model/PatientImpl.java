@@ -119,7 +119,7 @@ public final class PatientImpl implements Patient, Serializable {
          * @param p priority
          * @return patient
          */
-        public Builder priority(final String p) { //decidere i livelli di priorità
+        public Builder priority(final String p) { //decidere i livelli di prioritï¿½
             this.priority = p;
             return this;
         }
@@ -131,7 +131,7 @@ public final class PatientImpl implements Patient, Serializable {
         public Patient build() throws IllegalStateException {
             if (this.name == null || this.surname == null || this.codfis == null
                     || Enums.Sexes.isValidSex(sex) || Enums.Priorities.isValiPrio(priority) || disease == null || age < 0) { 
-                    throw new IllegalStateException("Invalid Input");
+                    throw new IllegalArgumentException("Invalid Input");
             }
             return new PatientImpl(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated, 
                     this.doctor);

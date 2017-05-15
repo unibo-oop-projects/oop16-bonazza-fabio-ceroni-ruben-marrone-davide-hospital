@@ -34,29 +34,21 @@ public final class WardImpl implements Ward, Serializable {
         }
         this.name = name;
         this.numRooms = numRooms;
-        for (int i = 0; i <= numRooms; i++) { //qua riempio la mappa
+        for (int i = 0; i <= numRooms; i++) {
             rooms.put(i, null);
         }
     }
-    /* (non-Javadoc)
-     * @see model.Ward#getOccupiedRooms()
-     */
     @Override
     public Map<Integer, Patient> getOccupiedRooms() {
         return rooms.entrySet().stream()
                 .filter(map -> map.getValue() != null)
                 .collect(Collectors.toMap(map -> map.getKey(), map -> map.getValue()));
     }
-    /* (non-Javadoc)
-     * @see model.Ward#getName()
-     */
     @Override
     public String getName() {
         return this.name;
+
     }
-    /* (non-Javadoc)
-     * @see model.Ward#getNumRooms()
-     */
     @Override
     public int getNumRooms() {
         return this.numRooms;
@@ -68,7 +60,7 @@ public final class WardImpl implements Ward, Serializable {
             throw new IllegalStateException("Ward is full");
         }
         for (Entry<Integer, Patient> elem : rooms.entrySet()) {
-            if (elem.getValue() == null) { //se è libera inserisco
+            if (elem.getValue() == null) { //se ï¿½ libera inserisco
                 elem.setValue(p);
                 break; //non mi convince molto
             }
