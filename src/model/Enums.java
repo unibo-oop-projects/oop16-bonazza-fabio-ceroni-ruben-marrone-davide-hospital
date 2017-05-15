@@ -60,9 +60,9 @@ public class Enums {
      * Sexes. 
      */
     public enum Sexes {
-        MASCHIO("Maschio"),
-        FEMMINA("Femmina"),
-        ALTRO("Altro");
+        MALE("Male"),
+        FEMALE("Female"),
+        OTHER("Other");
 
         private final String sex;
         Sexes(final String sex) {
@@ -102,10 +102,10 @@ public class Enums {
      * Priorities.
      */
     public enum Priorities {
-        BASSA("Bassa", 0),
-        MEDIA("Media", 1),
-        ALTA("Alta", 2),
-        EMERGENZA("Emergenza", 3);
+        LOW("Low", 0),
+        MEDIUM("Medium", 1),
+        HIGH("High", 2),
+        EMERGENCY("Emergency", 3);
 
         private final String prio;
         private final int level;
