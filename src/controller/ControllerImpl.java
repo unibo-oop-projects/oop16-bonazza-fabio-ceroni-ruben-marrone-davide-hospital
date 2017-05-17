@@ -81,7 +81,12 @@ public final class ControllerImpl implements Controller {
 
   @Override
   public List<Patient> getPatients() {    
-    return hosp.getAllPatients();    
+    return hosp.getAllPatients();
+  }
+
+  @Override
+  public List<Patient> getWaitingPatients() {
+    return hosp.getWaitingPatients();
   }
 
   @Override

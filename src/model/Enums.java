@@ -15,11 +15,26 @@ public class Enums {
      * Various types of wards.
      */
     public enum WardTypes {
-        MEDICINA("Medicina"),
-        GINECOLOGIA("Ginecologia"),
-        CARDIOLOGIA("Cardiologia"),
-        ORTOPEDIA("Ortopedia"),
-        PEDIATRIA("Pediatria");
+        /**
+         * 
+         */
+        MEDICINE("Medicine"),
+        /**
+         * 
+         */
+        GINECOLOGY("Ginecology"),
+        /**
+         * 
+         */
+        CARDIOLOGY("Cardiology"),
+        /**
+         * 
+         */
+        ORTOPEDICS("Ortopedics"),
+        /**
+         * 
+         */
+        PEDIATRICS("Pediatrics");
 
         private final String nome;
 
@@ -60,9 +75,18 @@ public class Enums {
      * Sexes. 
      */
     public enum Sexes {
-        MASCHIO("Maschio"),
-        FEMMINA("Femmina"),
-        ALTRO("Altro");
+        /**
+         * 
+         */
+        MALE("Male"),
+        /**
+         * 
+         */
+        FEMALE("Female"),
+        /**
+         * 
+         */
+        OTHER("Other");
 
         private final String sex;
         Sexes(final String sex) {
@@ -102,10 +126,22 @@ public class Enums {
      * Priorities.
      */
     public enum Priorities {
-        BASSA("Bassa", 0),
-        MEDIA("Media", 1),
-        ALTA("Alta", 2),
-        EMERGENZA("Emergenza", 3);
+        /**
+         * 
+         */
+        LOW("Low", 0),
+        /**
+         * 
+         */
+        MEDIUM("Medium", 1),
+        /**
+         * 
+         */
+        HIGH("High", 2),
+        /**
+         * 
+         */
+        EMERGENCY("Emergency", 3);
 
         private final String prio;
         private final int level;
@@ -163,15 +199,42 @@ public class Enums {
      *
      */
     public enum Specializations {
-        CARDIOCHIRURGO("Cardiochirurgo"),
-        GINECOLOGO("Ginecologo"),
-        DERMATOLOGO("Dermatologo"),
-        NEUROLOGO("Neurologo"),
-        ONCOLOGO("Oncologo"),
-        ORTOPEDICO("Ortopedico"),
-        OTORINOLARINGOIATRA("Otorinolaringoiatra"),
-        PEDIATRA("Pediatra"),
-        PSICHIATRA("Psichiatra");
+        /**
+         * 
+         */
+        HEARTSURGEON("Heart Surgeon"),
+        /**
+         * 
+         */
+        GINECOLOGYST("Ginecologyst"),
+        /**
+         * 
+         */
+        DERMATOLOGIST("Dermatologist"),
+        /**
+         * 
+         */
+        NEUROLOGIST("Neurologist"),
+        /**
+         * 
+         */
+        ONCOLOGIST("Oncologist"),
+        /**
+         * 
+         */
+        ORTHOPEDIC("Orthopedic"),
+        /**
+         * 
+         */
+        OTORHINOLARYNGOLOGIST("Otorhinolaryngologist"),
+        /**
+         * 
+         */
+        PEDIATRIACIAN("Pediatrician"),
+        /**
+         * 
+         */
+        PSYCHIATRIST("Psychiatrist");
 
         private final String spec;
 

@@ -33,7 +33,7 @@ public interface Model {
      * @param d Doctor to remove
      * 
      */
-    void removeDoctor(Doctor d) throws IllegalArgumentException;
+    void removeDoctor(Doctor d) throws IllegalStateException;
     /**
      * adds a ward to the list.
      * @throws IllegalStateException e
@@ -45,7 +45,7 @@ public interface Model {
      * @param w Ward to remove
      * @throws IllegalArgumentException e
      */
-    void removeWard(Ward w) throws IllegalArgumentException;
+    void removeWard(Ward w) throws IllegalStateException;
     /**
      * Adds a new OperatingRoom to the hospital.
      * 
@@ -67,7 +67,7 @@ public interface Model {
      * @param d doctor
      * @param w ward
      */
-    void treatPatient(Patient p, Doctor d, Ward w) throws IllegalArgumentException;
+    void treatPatient(Patient p, Doctor d, Ward w) throws IllegalStateException;
     /**
      * returns a list of all patients in the hospital.
      * @throws IllegalStateException e
@@ -110,7 +110,7 @@ public interface Model {
      * @param p patient
      * @param log log
      */
-    void updatePatientLog(Patient p, String log) throws IllegalArgumentException;
+    void updatePatientLog(Patient p, String log) throws IllegalStateException;
     /**
      * waitingroom getter.
      * @throws IllegalStateException e
