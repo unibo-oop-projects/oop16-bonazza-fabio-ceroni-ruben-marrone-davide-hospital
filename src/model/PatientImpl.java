@@ -129,52 +129,34 @@ public final class PatientImpl implements Patient, Serializable {
          * @throws IllegalStateException e
          */
         public Patient build() throws IllegalStateException {
-            if (this.name == null || this.surname == null || this.codfis == null
-                    || Enums.Sexes.isValidSex(sex) || Enums.Priorities.isValiPrio(priority) || disease == null || age < 0) { 
+            if (this.name == "" || this.surname == "" || this.codfis == ""
+                    || Enums.Sexes.isValidSex(sex) || Enums.Priorities.isValiPrio(priority) || disease == "" || age < 0) { 
                     throw new IllegalArgumentException("Invalid Input");
             }
             return new PatientImpl(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated, 
                     this.doctor);
         }
     }
-    /* (non-Javadoc)
-     * @see model.Patient#getName()
-     */
     @Override
     public String getName() {
         return this.name;
     }
-    /* (non-Javadoc)
-     * @see model.Patient#getSurname()
-     */
     @Override
     public String getSurname() {
         return this.surname;
     }
-    /* (non-Javadoc)
-     * @see model.Patient#getCodfis()
-     */
     @Override
     public String getCodfis() {
         return this.codfis;
     }
-    /* (non-Javadoc)
-     * @see model.Patient#getSex()
-     */
     @Override
     public String getSex() {
         return this.sex;
     }
-    /* (non-Javadoc)
-     * @see model.Patient#getDisease()
-     */
     @Override
     public String getDisease() {
         return this.disease;
     }
-    /* (non-Javadoc)
-     * @see model.Patient#getLog()
-     */
     @Override
     public String getLog() {
         if (!this.log.isEmpty()) {
@@ -183,23 +165,14 @@ public final class PatientImpl implements Patient, Serializable {
             return "Log assente";
         }
     }
-    /* (non-Javadoc)
-     * @see model.Patient#getAge()
-     */
     @Override
     public int getAge() {
         return this.age;
     }
-    /* (non-Javadoc)
-     * @see model.Patient#getPriority()
-     */
     @Override
     public String getPriority() {
         return this.priority;
     }
-    /* (non-Javadoc)
-     * @see model.Patient#getOperated()
-     */
     @Override
     public boolean isBeingOperated() {
         return this.isoperated;
