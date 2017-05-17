@@ -112,7 +112,7 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @throws IllegalStateException e
          */
         public Doctor build() throws IllegalStateException {
-            if (this.name == null || this.surname == null || this.codfis == null
+            if (this.name == "" || this.surname == "" || this.codfis == ""
                     || Enums.Sexes.isValidSex(sex) || Enums.Specializations.isValidSpec(specialization) || age < 0) {
                     throw new IllegalArgumentException("Invalid Input");
             }

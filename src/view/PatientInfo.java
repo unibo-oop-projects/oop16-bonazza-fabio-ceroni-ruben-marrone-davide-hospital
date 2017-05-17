@@ -15,6 +15,8 @@ import javax.swing.JSeparator;
 import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 
+import controller.Controller;
+import controller.ControllerImpl;
 import model.Doctor;
 import model.DoctorImpl;
 import model.Patient;
@@ -193,16 +195,17 @@ public class PatientInfo extends JFrame {
         frame.setVisible(true);
         //frame.pack();
     }
-/*
+
     public static void main(final  String[] args) {
+       
         final Patient patient = new PatientImpl.Builder()
-                .name("A nome")
+                .name("")
                 .surname("A cognome")
                 .codfis("2")
                 .sex("Maschio")
-                .disease("malattia")
+                .disease("")
                 .age(20)
-                .priority("Bassa")
+                .priority("PROVA")
                 .build();
         patient.updateLog("Test 1");
 
@@ -217,6 +220,6 @@ public class PatientInfo extends JFrame {
         
         patient.setDoctor(doctor);
         new PatientInfo(patient);
-    }*/
+    }
 
 }
