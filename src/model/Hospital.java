@@ -179,13 +179,17 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void startSurgery(final Patient p, final OperatingRoom r) {
-      if (!wards.contains(p)) {
-        throw new IllegalStateException("Patient does not exist");
-      }
-      if (!operatingRooms.contains(r)) {
-        throw new IllegalStateException("OperatingRoom does not exist");
-      }
-      r.addPatient(p);
+        if (!wards.contains(p)) {
+            throw new IllegalStateException("Patient does not exist");
+        }
+        if (!operatingRooms.contains(r)) {
+            throw new IllegalStateException("OperatingRoom does not exist");
+        }
+        operatingRooms.forEach(or -> {
+            if (or.getName().equals(r.getName())) {
+                or.addPatient(p);
+            }
+        });
     }
     
     @Override
@@ -193,7 +197,11 @@ public class Hospital implements Model, Serializable {
       if (!operatingRooms.contains(r)) {
         throw new IllegalStateException("OperatingRoom does not exist");
       }
-      r.removePatient();
+      operatingRooms.forEach(or -> {
+          if (or.getName().equals(r.getName())) {
+              or.removePatient();
+          }
+      });
     }
 
 
