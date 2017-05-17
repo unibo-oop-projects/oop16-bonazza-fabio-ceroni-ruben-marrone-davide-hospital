@@ -6,14 +6,12 @@ import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Toolkit;
 
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
@@ -23,7 +21,7 @@ import model.Enums;
  * GUI opens window to add a patient.
  *
  */
-public class AddPatientGUI extends JFrame implements ActionListener {
+public class AddPatientGUI extends JFrame {
 
     private static final long serialVersionUID = -1950120880146044222L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -88,7 +86,17 @@ public class AddPatientGUI extends JFrame implements ActionListener {
         textPriority = new JComboBox<String>(Enums.Priorities.getPrioNames());
 
         confirm = new JButton("Confirm");
-        confirm.addActionListener(this);
+        confirm.addActionListener(a -> {
+            name = textName.getText();
+            surname = textSurname.getText();
+            codFis = textCodFis.getText();
+            sex = textSex.getSelectedItem().toString();
+            disease = textDisease.getText();
+            age = Integer.parseInt(textAge.getText());
+            priority = textPriority.getSelectedItem().toString();
+            GUI.createPatient(name, surname, codFis, sex, disease, age, priority);
+            JOptionPane.showMessageDialog(frame, "Patient added correctly");
+        });
 
         JPanel canvas = new JPanel();
         frame.add(canvas, BorderLayout.WEST);
@@ -118,19 +126,5 @@ public class AddPatientGUI extends JFrame implements ActionListener {
 
         frame.setVisible(true);
         frame.pack();
-    }
-
-    @Override
-    public void actionPerformed(final ActionEvent event) {
-        if (event.getSource() == confirm) {
-            name = textName.getText();
-            surname = textSurname.getText();
-            codFis = textCodFis.getText();
-            sex = textSex.getSelectedItem().toString();
-            disease = textDisease.getText();
-            age = Integer.parseInt(textAge.getText());
-            priority = textPriority.getSelectedItem().toString();
-            GUI.createPatient(name, surname, codFis, sex, disease, age, priority);
-        }
     }
 }

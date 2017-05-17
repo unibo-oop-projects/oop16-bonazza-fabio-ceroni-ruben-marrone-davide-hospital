@@ -10,6 +10,7 @@ import java.awt.event.ActionListener;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
@@ -17,8 +18,10 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
+import javax.swing.SwingConstants;
 
 import controller.ControllerImpl;
+import model.Patient;
 
 /**
  * 
@@ -31,10 +34,10 @@ public class GUI extends JFrame implements ActionListener {
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
-    private JButton addPatient, addDoctor, load, save;
-    private JLabel center;
+    private JButton addPatient, addDoctor, load, save, waitPat;
+    //private JLabel label;
     private JScrollPane scroll;
-    private final int gridHeight = 5;
+    private final int gridHeight = 8;
     private final int gridWidth = 1;
     /**
      * Controller.
@@ -52,6 +55,19 @@ public class GUI extends JFrame implements ActionListener {
         frame.setTitle("Main view");
         frame.setLayout(new BorderLayout());
 
+        JPanel box = new JPanel();
+        box.setLayout(new GridLayout(gridHeight, gridWidth));
+        JPanel west = new JPanel(new GridBagLayout());
+        frame.add(west, BorderLayout.WEST);
+        west.add(box);
+        JPanel center = new JPanel();
+        center.setLayout(new BoxLayout(center, BoxLayout.PAGE_AXIS));
+        //frame.add(center, BorderLayout.CENTER);
+
+        //label = new JLabel("Scrollable label");
+        scroll = new JScrollPane(center);
+        frame.add(scroll, BorderLayout.CENTER);
+
         addPatient = new JButton("Add patient");
         addPatient.addActionListener(this);
         addDoctor = new JButton("Add doctor");
@@ -61,19 +77,35 @@ public class GUI extends JFrame implements ActionListener {
         load.addActionListener(this);
         save = new JButton("Save");
         save.addActionListener(this);
+        waitPat = new JButton("Waiting room patients");
+        waitPat.addActionListener(a -> {
+            try {
+                center.removeAll();
+                controller.getWaitingPatients().forEach(p -> {
+                    center.add(new JLabel("Name: " + p.getName()));
+                    center.add(new JLabel("Surname: " + p.getSurname()));
+                    JButton info = new JButton("View info");
+                    info.addActionListener(b -> new PatientInfo(p));
+                    center.add(info);
+                    center.add(new JLabel(""));
+                    center.add(new JSeparator(SwingConstants.HORIZONTAL));
+                });
+                center.revalidate();
+            } catch (IllegalStateException e) {
+                center.add(new JLabel("No patients in waiting room"));
+                System.out.println("No patients in waiting room");
+                center.revalidate();
+            }
+        });
 
-        JPanel box = new JPanel(new GridLayout(gridHeight, gridWidth));
+
         box.add(load);
         box.add(save);
         box.add(separator);
         box.add(addPatient);
         box.add(addDoctor);
-        JPanel west = new JPanel(new GridBagLayout());
-        west.add(box);
+        box.add(waitPat);
 
-        center = new JLabel("Scrollable label");
-        scroll = new JScrollPane(center);
-        frame.add(west, BorderLayout.WEST);
         frame.add(scroll);
         frame.setVisible(true);
     }
