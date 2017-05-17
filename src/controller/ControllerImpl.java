@@ -81,7 +81,12 @@ public final class ControllerImpl implements Controller {
 
   @Override
   public List<Patient> getPatients() {    
-    return hosp.getAllPatients();    
+    return hosp.getAllPatients();
+  }
+
+  @Override
+  public List<Patient> getWaitingPatients() {
+    return hosp.getWaitingPatients();
   }
 
   @Override
@@ -121,11 +126,5 @@ public final class ControllerImpl implements Controller {
     final ObjectInputStream input = new ObjectInputStream(new FileInputStream(file));
     hosp = hosp.deserializeModel(input);
   }
-
-@Override
-public List<Patient> getWaitingPatients() {
-    // TODO Auto-generated method stub
-    return null;
-}
 
 }
