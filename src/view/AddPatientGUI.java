@@ -34,8 +34,8 @@ public class AddPatientGUI extends JFrame implements ActionListener {
 
     private JLabel labelName, labelSurname, labelCodFis, labelAge, labelSex, labelDisease, labelPriority;
     private JTextField textName, textSurname, textCodFis, textAge, textDisease;
-    private JComboBox<Enums.Sexes> textSex;
-    private JComboBox<Enums.Priorities> textPriority;
+    private JComboBox<String> textSex;
+    private JComboBox<String> textPriority;
     private JButton confirm;
 
     private String name, surname, codFis, sex, disease, priority;
@@ -75,7 +75,7 @@ public class AddPatientGUI extends JFrame implements ActionListener {
         labelSex = new JLabel("Sex: ");
         labelSex.setFont(labelSex.getFont().deriveFont(font));
         labelSex.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        textSex = new JComboBox<Enums.Sexes>(Enums.Sexes.values());
+        textSex = new JComboBox<String>(Enums.Sexes.getSexNames());
 
         labelDisease = new JLabel("Disease: ");
         labelDisease.setFont(labelDisease.getFont().deriveFont(font));
@@ -85,7 +85,7 @@ public class AddPatientGUI extends JFrame implements ActionListener {
         labelPriority = new JLabel("Priority: ");
         labelPriority.setFont(labelPriority.getFont().deriveFont(font));
         labelPriority.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        textPriority = new JComboBox<Enums.Priorities>(Enums.Priorities.values());
+        textPriority = new JComboBox<String>(Enums.Priorities.getPrioNames());
 
         confirm = new JButton("Confirm");
         confirm.addActionListener(this);

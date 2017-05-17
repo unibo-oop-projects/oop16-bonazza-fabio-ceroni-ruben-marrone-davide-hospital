@@ -15,6 +15,8 @@ import javax.swing.JSeparator;
 import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
 
+import model.Doctor;
+import model.DoctorImpl;
 import model.Patient;
 import model.PatientImpl;
 
@@ -30,11 +32,11 @@ public class PatientInfo extends JFrame {
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
-    private JLabel labelName, labelSurname, labelCodFis, labelAge, labelSex, labelDisease, labelPriority;
-    private JLabel name, surname, codFis, age, sex, disease, priority;
+    private JLabel labelName, labelSurname, labelCodFis, labelAge, labelSex, labelDisease, labelPriority, labelDoctor;
+    private JLabel name, surname, codFis, age, sex, disease, priority, doctor;
     private JTextArea log, logUpdate;
     private final Float font = 20.0f;
-    private JButton updateLog, treat;//<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<aggiungere treatPatient
+    private JButton updateLog, treat; //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<aggiungere treatPatient
     private final int columns = 30;
     private final int rows = 5;
     /**
@@ -91,6 +93,10 @@ public class PatientInfo extends JFrame {
         labelPriority.setFont(labelPriority.getFont().deriveFont(font));
         labelPriority.setAlignmentX(Component.RIGHT_ALIGNMENT);
 
+        labelDoctor = new JLabel("Doctor: ");
+        labelDoctor.setFont(labelPriority.getFont().deriveFont(font));
+        labelDoctor.setAlignmentX(Component.RIGHT_ALIGNMENT);
+
         //Actual patient's infos, next to their respective labels
         name = new JLabel(patient.getName());
         name.setFont(labelPriority.getFont().deriveFont(font));
@@ -120,6 +126,17 @@ public class PatientInfo extends JFrame {
         priority = new JLabel(patient.getPriority());
         priority.setFont(labelPriority.getFont().deriveFont(font));
         priority.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        doctor = new JLabel();
+        doctor.setFont(labelPriority.getFont().deriveFont(font));
+        doctor.setAlignmentX(Component.LEFT_ALIGNMENT);
+        if (patient.getDoctor() == null) {
+            doctor.setText("None");
+        } else {
+            doctor = new JLabel(patient.getDoctor().getName() + " " + patient.getDoctor().getSurname());
+            doctor.setFont(labelPriority.getFont().deriveFont(font));
+        }
+
         //JSeparator sep = new JSeparator();
 
         JLabel patientLog = new JLabel("Patient's Log");
@@ -156,6 +173,7 @@ public class PatientInfo extends JFrame {
         west.add(labelSex);
         west.add(labelDisease);
         west.add(labelPriority);
+        west.add(labelDoctor);
         center.add(name);
         center.add(surname);
         center.add(codFis);
@@ -163,6 +181,7 @@ public class PatientInfo extends JFrame {
         center.add(sex);
         center.add(disease);
         center.add(priority);
+        center.add(doctor);
         //south.add(log);
         south.add(new JSeparator(SwingConstants.HORIZONTAL));
         south.add(patientLog);
@@ -176,7 +195,6 @@ public class PatientInfo extends JFrame {
     }
 /*
     public static void main(final  String[] args) {
-        //final ControllerImpl controller = new ControllerImpl();
         final Patient patient = new PatientImpl.Builder()
                 .name("A nome")
                 .surname("A cognome")
@@ -187,6 +205,17 @@ public class PatientInfo extends JFrame {
                 .priority("Bassa")
                 .build();
         patient.updateLog("Test 1");
+
+        final Doctor doctor = new DoctorImpl.Builder()
+                .name("D name")
+                .surname("D surname")
+                .codfis("5")
+                .sex("Femmina")
+                .specializ("Otorinolaringoiatra")
+                .age(30)
+                .build();
+        
+        patient.setDoctor(doctor);
         new PatientInfo(patient);
     }*/
 
