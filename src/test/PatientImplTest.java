@@ -1,0 +1,100 @@
+package test;
+
+import static org.junit.Assert.*;
+
+import org.junit.Before;
+import org.junit.Test;
+
+import model.Patient;
+import model.PatientImpl;
+
+public class PatientImplTest {
+    public Patient p;
+    @Before
+    public void setUp() throws Exception {
+         p = new PatientImpl.Builder()
+                .name("Mario")
+                .surname("Rossi")
+                .codfis("MRARSS137492789K")
+                .sex("Male")
+                .disease("mal di pancia")
+                .age(10)
+                .priority("High")
+                .build(); 
+    }
+
+    @Test
+    public final void testGetName() {
+        assertEquals("Mario", p.getName());
+    }
+
+    @Test
+    public final void testGetSurname() {
+        assertEquals("Rossi", p.getSurname());
+    }
+
+    @Test
+    public final void testGetCodfis() {
+        assertEquals("MRARSS137492789K", p.getCodfis());
+    }
+
+    @Test
+    public final void testGetSex() {
+        assertEquals("Male", p.getSex());
+    }
+
+    @Test
+    public final void testGetDisease() {
+        assertEquals("mal di pancia", p.getDisease());
+    }
+
+    @Test
+    public final void testGetLog() {
+        assertEquals("Log assente", p.getLog());
+    }
+
+    @Test
+    public final void testGetAge() {
+        assertEquals(10, p.getAge());
+    }
+
+    @Test
+    public final void testGetPriorityName() {
+        assertEquals("High", p.getPriorityName());
+    }
+
+    @Test
+    public final void testGetPriorityLevel() {
+        assertEquals(2, p.getPriorityLevel());
+    }
+
+    @Test
+    public final void testIsBeingOperated() {
+        assertEquals(false, p.isBeingOperated());
+    }
+
+    @Test
+    public final void testUpdateLog() {
+        String log = "test";
+        p.updateLog(log);
+        assertEquals(log, p.getLog());
+    }
+
+    @Test
+    public final void testSetDoctor() {
+        fail("da fare");
+        
+    }
+    @Test
+    public final void testGetDoctor() {
+       fail("da fare");
+    }
+
+   
+
+    @Test
+    public final void testEqualsObject() {
+        assertEquals(true, p.equals(p));
+    }
+
+}
