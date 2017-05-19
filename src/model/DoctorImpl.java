@@ -4,8 +4,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-import model.Enums.Sexes;
-import model.Enums.Specializations;
+import util.Enums.Sexes;
+import util.Enums.Specializations;
 
 /**
  * 

@@ -7,7 +7,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
-import model.Enums.WardTypes;
+import util.Enums.WardTypes;
 
 
 /**

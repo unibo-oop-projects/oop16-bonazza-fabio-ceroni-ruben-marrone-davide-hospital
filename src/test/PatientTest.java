@@ -6,9 +6,9 @@ import java.util.Arrays;
 
 import org.junit.Test;
 
-import model.Enums;
 import model.Patient;
 import model.PatientImpl;
+import util.Enums;
 
 public class PatientTest {
 

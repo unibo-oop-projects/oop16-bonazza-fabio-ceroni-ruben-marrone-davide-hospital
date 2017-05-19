@@ -2,8 +2,8 @@ package model;
 
 import java.io.Serializable;
 
-import model.Enums.Priorities;
-import model.Enums.Sexes;
+import util.Enums.Priorities;
+import util.Enums.Sexes;
 
 /**
  * 
