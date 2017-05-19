@@ -2,7 +2,9 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 /**
@@ -36,10 +38,19 @@ public class Enums {
          */
         PEDIATRICS("Pediatrics");
 
-        private final String nome;
+        private final String name;
 
-        WardTypes(final String nome) {
-            this.nome = nome;
+     // Reverse-lookup map for getting a day from an abbreviation
+        private static final Map<String, WardTypes> LOOKUP = new HashMap<String, WardTypes>();
+
+        static {
+            for (WardTypes w : WardTypes.values()) {
+                LOOKUP.put(w.getName(), w);
+            }
+        }
+
+        WardTypes(final String name) {
+            this.name = name;
         }
         /**
          * checks if ward is valid.
@@ -59,7 +70,7 @@ public class Enums {
         public static String[] getWardNames() {
             List<String>  arr = new ArrayList<>();
             for (WardTypes elem : WardTypes.values()) {
-                arr.add(elem.nome);
+                arr.add(elem.name);
             }
             return arr.toArray(new String[0]);
         }
@@ -67,8 +78,20 @@ public class Enums {
          * name getter.
          * @return nome
          */
-        public String getNome() {
-            return nome;
+        public String getName() {
+            return name;
+        }
+        /**
+         * returns a Ward name from its string value using a reverse lookup map.
+         * @param ward s
+         * @return priority
+         */
+        public static WardTypes getFromString(final String ward) {
+            final WardTypes wardtype = LOOKUP.get(ward);
+            if (wardtype == null) {
+                throw new IllegalArgumentException("Not a Ward: " + ward);
+            } 
+            return wardtype;
         }
     }
     /**
@@ -89,6 +112,15 @@ public class Enums {
         OTHER("Other");
 
         private final String sex;
+
+     // Reverse-lookup map for getting a day from an abbreviation
+        private static final Map<String, Sexes> LOOKUP = new HashMap<String, Sexes>();
+
+        static {
+            for (Sexes s : Sexes.values()) {
+                LOOKUP.put(s.getSex(), s);
+            }
+        }
         Sexes(final String sex) {
             this.sex = sex;
         }
@@ -121,6 +153,18 @@ public class Enums {
         public String getSex() {
             return sex;
         }
+        /**
+         * returns a Sex from its string value using a reverse lookup map.
+         * @param sex s
+         * @return priority
+         */
+        public static Sexes getFromString(final String sex) {
+            final Sexes sexx = LOOKUP.get(sex);
+            if (sexx == null) {
+                throw new IllegalArgumentException("Not a Sex: " + sex);
+            } 
+            return sexx;
+        }
     }
     /**
      * Priorities.
@@ -146,22 +190,25 @@ public class Enums {
         private final String prio;
         private final int level;
 
+        // Reverse-lookup map for getting a day from an abbreviation
+        private static final Map<String, Priorities> LOOKUP = new HashMap<String, Priorities>();
+
+        static {
+            for (Priorities p : Priorities.values()) {
+                LOOKUP.put(p.getPrio(), p);
+            }
+        }
+
         Priorities(final String prio, final int level) {
             this.prio = prio;
             this.level = level;
-        }
-        /**
-         * returns String of priority.
-         * @return String
-         */
-        public String toString() {
-            return this.prio;
         }
         /**
          * checks if priority is valid.
          * @param prio String
          * @return boolean
          */
+        //da levare mi sa
         public static boolean isValiPrio(final String prio) {
             return Arrays.stream(Priorities.values())
                     .map(Priorities::name)
@@ -192,6 +239,18 @@ public class Enums {
          */
         public int getLevel() {
             return level;
+        }
+        /**
+         * returns a Priority from its string value using a reverse lookup map.
+         * @param prio p
+         * @return priority
+         */
+        public static Priorities getFromString(final String prio) {
+            final Priorities priority = LOOKUP.get(prio);
+            if (priority == null) {
+                throw new IllegalArgumentException("Not a Priority: " + prio);
+            } 
+            return priority;
         }
     }
     /**
@@ -238,6 +297,15 @@ public class Enums {
 
         private final String spec;
 
+     // Reverse-lookup map for getting a day from an abbreviation
+        private static final Map<String, Specializations> LOOKUP = new HashMap<String, Specializations>();
+
+        static {
+            for (Specializations s : Specializations.values()) {
+                LOOKUP.put(s.getSpec(), s);
+            }
+        }
+
         Specializations(final String spec) {
             this.spec = spec;
         }
@@ -269,6 +337,18 @@ public class Enums {
          */
         public String getSpec() {
             return spec;
+        }
+        /**
+         * returns a Specialization from its string value using a reverse lookup map.
+         * @param spec s
+         * @return priority
+         */
+        public static Specializations getFromString(final String spec) {
+            final Specializations specializ = LOOKUP.get(spec);
+            if (specializ == null) {
+                throw new IllegalArgumentException("Not a Sex: " + spec);
+            } 
+            return specializ;
         }
     }
 }
