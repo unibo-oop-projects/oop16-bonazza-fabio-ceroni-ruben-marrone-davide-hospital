@@ -160,7 +160,7 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public void addOperatingRoom(OperatingRoom room) throws IllegalStateException {
+    public void addOperatingRoom(final OperatingRoom room) throws IllegalStateException {
       operatingRooms.forEach(or -> {
         if (or.getName().equals(room.getName())) {
             throw new IllegalStateException("OperatingRoom already exists");
@@ -168,9 +168,9 @@ public class Hospital implements Model, Serializable {
       });
       operatingRooms.add(room);
     }
-    
+
     @Override
-    public void removeOperatingRoom(OperatingRoom r) throws IllegalStateException{
+    public void removeOperatingRoom(final OperatingRoom r) throws IllegalStateException {
       if (!operatingRooms.contains(r)) {
         throw new IllegalStateException("OperatingRoom does not exist");
       }
@@ -191,7 +191,7 @@ public class Hospital implements Model, Serializable {
             }
         });
     }
-    
+
     @Override
     public void endSurgery(final OperatingRoom r) {
       if (!operatingRooms.contains(r)) {
