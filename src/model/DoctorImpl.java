@@ -4,6 +4,9 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+import model.Enums.Sexes;
+import model.Enums.Specializations;
+
 /**
  * 
  * A Doctor.
@@ -17,12 +20,12 @@ public final class DoctorImpl implements Doctor, Serializable {
     private final String name;
     private final String surname;
     private final String codfis;
-    private final String sex;
-    private final String specialization;
+    private final Sexes sex;
+    private final Specializations specialization;
     private final int age;
     private List<Patient> assignedPatients;
 
-    private DoctorImpl(final String name, final String surname, final String codfis, final String sex, final String specialization, final int age,
+    private DoctorImpl(final String name, final String surname, final String codfis, final Sexes sex, final Specializations specialization, final int age,
             final List<Patient> assignedPatients) {
         super();
         this.name = name;
@@ -42,8 +45,8 @@ public final class DoctorImpl implements Doctor, Serializable {
         private String name;
         private String surname;
         private String codfis;
-        private String sex;
-        private String specialization;
+        private Sexes sex;
+        private Specializations specialization;
         private int age;
         private List<Patient> assignedPatients = new ArrayList<>();
         /**
@@ -83,7 +86,7 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @return doctor
          */
         public Builder sex(final String s) {
-            this.sex = s;
+            this.sex = Sexes.getFromString(s);
             return this;
         }
         /**
@@ -102,7 +105,7 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @return doctor
          */
         public Builder specializ(final String sp) {
-            this.specialization = sp;
+            this.specialization = Specializations.getFromString(sp);
             return this;
         }
         /**
@@ -112,8 +115,7 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @throws IllegalStateException e
          */
         public Doctor build() throws IllegalStateException {
-            if (this.name == "" || this.surname == "" || this.codfis == ""
-                    || Enums.Sexes.isValidSex(sex) || Enums.Specializations.isValidSpec(specialization) || age < 0) {
+            if (this.name == "" || this.surname == "" || this.codfis == "" || age < 0) {
                     throw new IllegalArgumentException("Invalid Input");
             }
             return new DoctorImpl(this.name, this.surname, this.codfis, this.sex, this.specialization, this.age, this.assignedPatients);
@@ -133,11 +135,11 @@ public final class DoctorImpl implements Doctor, Serializable {
     }
     @Override
     public String getSex() {
-        return this.sex;
+        return this.sex.getSex();
     }
     @Override
     public String getSpecialization() {
-        return this.specialization;
+        return this.specialization.getSpec();
     }
     @Override
     public int getAge() {

@@ -49,10 +49,16 @@ public interface Patient {
     int getAge();
 
     /**
-     * priority getter.
+     * priority's name getter.
      * @return patient's priority
      */
-    String getPriority();
+    String getPriorityName();
+
+    /**
+     * priority level getter.
+     * @return patient's priority level
+     */
+    int getPriorityLevel();
 
     /**
      * doctor getter.

@@ -30,40 +30,40 @@ public class HospitalTest {
     Model m =new Hospital();
     //setup
     
-    Ward w = new WardImpl("Medicina",100);
+    Ward w = new WardImpl("Medicine",100);
     Doctor d = new DoctorImpl.Builder()
             .name("Carlo")
             .surname("Conti")
             .age(34)
             .codfis("fdfg")
-            .sex("Altro")
-            .specializ("Otorinolaringoiatra")
+            .sex("Other")
+            .specializ("Oncologist")
             .build();
     Doctor dp = new DoctorImpl.Builder()
             .name("cazzo")
             .surname("negro")
             .age(78)
             .codfis("ffghgfhdfg")
-            .sex("Altro")
-            .specializ("Otorinolaringoiatra")
+            .sex("Other")
+            .specializ("Oncologist")
             .build();
     Patient p = new PatientImpl.Builder()
             .name("mario")
             .surname("rossi")
             .codfis("MRARSS137492789K")
-            .sex("Maschio")
+            .sex("Male")
             .disease("mal di pancia")
             .age(10)
-            .priority("Alta")
+            .priority("High")
             .build();
     Patient pd = new PatientImpl.Builder()
             .name("dio")
             .surname("cane")
             .codfis("MsdfgsdfgS137492789K")
-            .sex("Altro")
+            .sex("Other")
             .disease("bestemmia acuta")
             .age(5453)
-            .priority("Emergenza")
+            .priority("Emergency")
             .build();
     
     @Test
@@ -86,9 +86,9 @@ public class HospitalTest {
         //m.removeWard(w);
         //m.removeWard(w);
         
-       // m.treatPatient(p, d, w);
+        m.treatPatient(p, d, w);
         //m.addPatient(p);
-       // m.treatPatient(pd, dp, w);
+        m.treatPatient(pd, dp, w);
        // m.getWaitingPatients();
         //m.getAllPatients();
         m.updatePatientLog(p, "sturata la minchia");
@@ -147,8 +147,8 @@ public class HospitalTest {
         */
 
 
-     /*   l = m.getAllPatients();
-        l.forEach(pt -> System.out.println(pt.getName() + ": " + pt.getLog()));*/
+        l = m.getAllPatients();
+        l.forEach(pt -> System.out.println(pt.getName() + ": " + pt.getPriorityLevel()));
     }
 
     //l= m.getAllPatients();

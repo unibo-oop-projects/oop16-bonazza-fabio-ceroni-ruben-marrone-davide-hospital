@@ -2,6 +2,9 @@ package model;
 
 import java.io.Serializable;
 
+import model.Enums.Priorities;
+import model.Enums.Sexes;
+
 /**
  * 
  * A patient to be cured.
@@ -15,16 +18,16 @@ public final class PatientImpl implements Patient, Serializable {
     private final String name;
     private final String surname;
     private final String codfis;
-    private final String sex;
+    private final Sexes sex;
     private final String disease;
     private String log;
     private final int age;
-    private final String priority;
+    private final Priorities priority;
     private boolean isoperated;
     private Doctor doctor;
 
-    private PatientImpl(final String name, final String surname, final String codfis, final String sex, final String disease,
-            final String log, final int age, final String priority, final boolean isoperated, final Doctor doctor) {
+    private PatientImpl(final String name, final String surname, final String codfis, final Sexes sex, final String disease,
+            final String log, final int age, final Priorities priority, final boolean isoperated, final Doctor doctor) {
         super();
         this.name = name;
         this.surname = surname;
@@ -44,11 +47,11 @@ public final class PatientImpl implements Patient, Serializable {
         private String name;
         private String surname;
         private String codfis;
-        private String sex;
+        private Sexes sex;
         private String disease;
         private String log = "";
         private int age;
-        private String priority;
+        private Priorities priority;
         private boolean isoperated = false; //falso a prescindere quando arriva
         private final Doctor doctor = null;
         /**
@@ -84,7 +87,7 @@ public final class PatientImpl implements Patient, Serializable {
          * @return patient
          */
         public Builder sex(final String s) {
-            this.sex = s;
+            this.sex = Sexes.getFromString(s);
             return this;
         }
         /**
@@ -119,8 +122,8 @@ public final class PatientImpl implements Patient, Serializable {
          * @param p priority
          * @return patient
          */
-        public Builder priority(final String p) { //decidere i livelli di priorit�
-            this.priority = p;
+        public Builder priority(final String p) {
+            this.priority = Priorities.getFromString(p);
             return this;
         }
         /**
@@ -129,8 +132,7 @@ public final class PatientImpl implements Patient, Serializable {
          * @throws IllegalStateException e
          */
         public Patient build() throws IllegalStateException {
-            if (this.name == "" || this.surname == "" || this.codfis == ""
-                    || Enums.Sexes.isValidSex(sex) || Enums.Priorities.isValiPrio(priority) || disease == "" || age < 0) { 
+            if (this.name == "" || this.surname == "" || this.codfis == "" || disease == "" || age < 0) { 
                     throw new IllegalArgumentException("Invalid Input");
             }
             return new PatientImpl(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated, 
@@ -151,7 +153,7 @@ public final class PatientImpl implements Patient, Serializable {
     }
     @Override
     public String getSex() {
-        return this.sex;
+        return this.sex.getSex();
     }
     @Override
     public String getDisease() {
@@ -170,8 +172,12 @@ public final class PatientImpl implements Patient, Serializable {
         return this.age;
     }
     @Override
-    public String getPriority() {
-        return this.priority;
+    public String getPriorityName() {
+        return this.priority.getPrio();
+    }
+    @Override
+    public int getPriorityLevel() {
+        return this.priority.getLevel();
     }
     @Override
     public boolean isBeingOperated() {
