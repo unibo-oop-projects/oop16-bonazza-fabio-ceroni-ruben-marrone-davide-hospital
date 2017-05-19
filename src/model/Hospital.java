@@ -6,6 +6,7 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 /**
  * Hospital Implementation.
  */
@@ -140,7 +141,9 @@ public class Hospital implements Model, Serializable {
         if (waitingRoom.isEmpty()) {
             throw new IllegalStateException("No Patients in the Waiting Room");
         }
-        return waitingRoom;
+        return waitingRoom.stream()
+                          .sorted((p1, p2) -> p2.getPriorityLevel() - p1.getPriorityLevel())
+                          .collect(Collectors.toList());
     }
 
     @Override

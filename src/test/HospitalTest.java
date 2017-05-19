@@ -48,8 +48,8 @@ public class HospitalTest {
             .specializ("Oncologist")
             .build();
     Patient p = new PatientImpl.Builder()
-            .name("mario")
-            .surname("rossi")
+            .name("a")
+            .surname("c")
             .codfis("MRARSS137492789K")
             .sex("Male")
             .disease("mal di pancia")
@@ -57,13 +57,31 @@ public class HospitalTest {
             .priority("High")
             .build();
     Patient pd = new PatientImpl.Builder()
-            .name("dio")
-            .surname("cane")
+            .name("b")
+            .surname("d")
             .codfis("MsdfgsdfgS137492789K")
             .sex("Other")
             .disease("bestemmia acuta")
             .age(5453)
             .priority("Emergency")
+            .build();
+    Patient pss = new PatientImpl.Builder()
+            .name("c")
+            .surname("b")
+            .codfis("MRARfSS137492789K")
+            .sex("Male")
+            .disease("mal di pancia")
+            .age(10)
+            .priority("Medium")
+            .build();
+    Patient ps = new PatientImpl.Builder()
+            .name("d")
+            .surname("a")
+            .codfis("MsdfgsdfgS13f7492789K")
+            .sex("Other")
+            .disease("bestemmia acuta")
+            .age(5453)
+            .priority("Low")
             .build();
     
     @Test
@@ -74,6 +92,10 @@ public class HospitalTest {
         //setup
         m.addPatient(p);
         m.addPatient(pd);
+        m.addPatient(ps);
+        m.addPatient(pss);
+        l=m.getWaitingPatients();
+        l.forEach(p -> System.out.println(p.getName()+" "+p.getSurname()));
         //m.removePatient(p);
         //m.getAllWards();
         //m.getAllDoctors();
