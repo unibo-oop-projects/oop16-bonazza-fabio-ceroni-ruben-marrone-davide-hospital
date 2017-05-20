@@ -115,7 +115,7 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @throws IllegalStateException e
          */
         public Doctor build() throws IllegalStateException {
-            if (this.name == "" || this.surname == "" || this.codfis == "" || age < 0) {
+            if (this.name.isEmpty() || this.surname.isEmpty() || this.codfis.isEmpty() || age < 0) {
                     throw new IllegalArgumentException("Invalid Input");
             }
             return new DoctorImpl(this.name, this.surname, this.codfis, this.sex, this.specialization, this.age, this.assignedPatients);
@@ -148,24 +148,24 @@ public final class DoctorImpl implements Doctor, Serializable {
     @Override
     public List<Patient> getAssignedPatients() throws IllegalStateException {
         if (assignedPatients.isEmpty()) {
-            throw new IllegalStateException("No assigned Patients");
+            return null;
         }
         return assignedPatients;
     }
 
     @Override
-    public void assignPatient(final Patient p) throws IllegalArgumentException { //check col codfis
+    public void assignPatient(final Patient p) throws IllegalStateException {
         this.assignedPatients.forEach(pt -> {
-            if (pt.getCodfis().equals(p.getCodfis())) {
-                throw new IllegalArgumentException("Patient already assigned");
+            if (pt.equals(p)) {
+                throw new IllegalStateException("Patient already assigned");
             }
         });
         this.assignedPatients.add(p);
     }
     @Override
-    public void dismissPatient(final Patient p) throws IllegalArgumentException {
+    public void dismissPatient(final Patient p) throws IllegalStateException {
         if (!this.assignedPatients.contains(p)) {
-            throw new IllegalArgumentException("Patient not assigned");
+            throw new IllegalStateException("Patient not assigned");
         }
         this.assignedPatients.remove(p);
     }
