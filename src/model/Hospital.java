@@ -28,18 +28,19 @@ public class Hospital implements Model, Serializable {
         this.waitingRoom = new ArrayList<>();
         this.doctors = new ArrayList<>();
         this.wards = new ArrayList<>();
+        this.operatingRooms = new ArrayList<>();
     }
 
     @Override
     public void addPatient(final Patient p) throws IllegalStateException {
         wards.forEach(wd -> {
             if (wd.getPatients().contains(p)) {
-                throw new IllegalStateException("Patient already exists");
+                throw new IllegalStateException("Patient already exists inside of the Hospital");
             }
         });
         waitingRoom.forEach(pt -> {
             if (pt.equals(p)) {
-                throw new IllegalStateException("Patient already exists");
+                throw new IllegalStateException("Patient already exists inside of the Waiting Room");
             }
         });
         waitingRoom.add(p);
@@ -50,17 +51,18 @@ public class Hospital implements Model, Serializable {
     public void removePatient(final Patient p) {
         if (waitingRoom.contains(p)) {
             waitingRoom.remove(p);
+        } else {
+            doctors.forEach(d -> {
+                if (d.getAssignedPatients().contains(p)) {
+                    d.dismissPatient(p);
+                }
+            });
+            wards.forEach(w -> {
+                if (w.getPatients().contains(p)) {
+                    w.removePatient(p);
+                }
+            });
         }
-        doctors.forEach(d -> {
-            if (d.getAssignedPatients().contains(p)) {
-                d.dismissPatient(p);
-            }
-        });
-        wards.forEach(w -> {
-            if (w.getPatients().contains(p)) {
-                w.removePatient(p);
-            }
-        });
     }
 
     @Override
@@ -75,11 +77,11 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void removeDoctor(final Doctor d) {
-        if (!d.getAssignedPatients().isEmpty()) {
-            throw new IllegalStateException("Doctor still has assigned patients");
-        }
         if (!doctors.contains(d)) {
             throw new IllegalStateException("Doctor does not exist");
+        }
+        if (!(d.getAssignedPatients() == null)) {
+            throw new IllegalStateException("Doctor still has assigned patients");
         }
         doctors.remove(d);
     }
