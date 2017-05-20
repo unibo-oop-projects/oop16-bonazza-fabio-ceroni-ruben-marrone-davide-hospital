@@ -31,7 +31,7 @@ public final class WardImpl implements Ward, Serializable {
      */
     public WardImpl(final String name, final int numRooms) throws IllegalArgumentException {
         super();
-        if (numRooms < 0) {
+        if (numRooms <= 0) {
             throw new IllegalArgumentException("Invalid Input");
         }
         this.name = WardTypes.getFromString(name);
@@ -69,7 +69,7 @@ public final class WardImpl implements Ward, Serializable {
         }
     }
     @Override
-    public void removePatient(final Patient p) throws IllegalArgumentException {
+    public void removePatient(final Patient p) throws IllegalStateException {
         if (!rooms.containsValue(p)) {
             throw new IllegalStateException("Patient isn't present");
         }

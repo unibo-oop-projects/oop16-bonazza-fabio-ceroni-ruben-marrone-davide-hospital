@@ -194,7 +194,7 @@ public class Enums {
         private static final Map<String, Priorities> LOOKUP = new HashMap<String, Priorities>();
 
         static {
-            for (Priorities p : Priorities.values()) {
+            for (final Priorities p : Priorities.values()) {
                 LOOKUP.put(p.getPrio(), p);
             }
         }
@@ -301,7 +301,7 @@ public class Enums {
         private static final Map<String, Specializations> LOOKUP = new HashMap<String, Specializations>();
 
         static {
-            for (Specializations s : Specializations.values()) {
+            for (final Specializations s : Specializations.values()) {
                 LOOKUP.put(s.getSpec(), s);
             }
         }
@@ -325,8 +325,8 @@ public class Enums {
          * @return array of strings
          */
         public static String[] getSpecNames() {
-            List<String>  arr = new ArrayList<>();
-            for (Specializations elem : Specializations.values()) {
+            final List<String>  arr = new ArrayList<>();
+            for (final Specializations elem : Specializations.values()) {
                 arr.add(elem.spec);
             }
             return arr.toArray(new String[0]);
