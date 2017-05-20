@@ -3,13 +3,29 @@ package test;
 import static org.junit.Assert.*;
 
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.ExpectedException;
 
+import model.Doctor;
+import model.DoctorImpl;
 import model.Patient;
 import model.PatientImpl;
-
+/**
+ * 
+ *
+ *
+ */
 public class PatientImplTest {
-    public Patient p;
+    /**
+     * 
+     */
+    
+    @Rule
+    public ExpectedException exception = ExpectedException.none();
+    
+    private Patient p;
+    private Doctor d;
     @Before
     public void setUp() throws Exception {
          p = new PatientImpl.Builder()
@@ -21,6 +37,14 @@ public class PatientImplTest {
                 .age(10)
                 .priority("High")
                 .build(); 
+         d = new DoctorImpl.Builder()
+                 .name("Carlo")
+                 .surname("Conti")
+                 .age(34)
+                 .codfis("fdfg")
+                 .sex("Other")
+                 .specializ("Oncologist")
+                 .build();
     }
 
     @Test
@@ -78,16 +102,22 @@ public class PatientImplTest {
         String log = "test";
         p.updateLog(log);
         assertEquals(log, p.getLog());
+        p.updateLog(log);
+        assertEquals(log + '\n'+ log, p.getLog());
     }
 
     @Test
     public final void testSetDoctor() {
-        fail("da fare");
-        
+        p.setDoctor(d);
+        assertEquals(d, p.getDoctor());
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Doctor already assigned");
+        p.setDoctor(d);
     }
     @Test
     public final void testGetDoctor() {
-       fail("da fare");
+        p.setDoctor(d);
+        assertEquals(d, p.getDoctor());
     }
 
    
