@@ -25,9 +25,10 @@ public final class PatientImpl implements Patient, Serializable {
     private final Priorities priority;
     private boolean isoperated;
     private Doctor doctor;
+    private Ward ward;
 
     private PatientImpl(final String name, final String surname, final String codfis, final Sexes sex, final String disease,
-            final String log, final int age, final Priorities priority, final boolean isoperated, final Doctor doctor) {
+            final String log, final int age, final Priorities priority, final boolean isoperated, final Doctor doctor, final Ward ward) {
         super();
         this.name = name;
         this.surname = surname;
@@ -39,6 +40,7 @@ public final class PatientImpl implements Patient, Serializable {
         this.priority = priority;
         this.isoperated = isoperated;
         this.doctor = doctor;
+        this.setWard(ward);
     }
     /**
      * builder class.
@@ -54,6 +56,7 @@ public final class PatientImpl implements Patient, Serializable {
         private Priorities priority;
         private boolean isoperated = false; //falso a prescindere quando arriva
         private final Doctor doctor = null;
+        private final Ward ward = null;
         /**
          * adds the name. 
          * @param n name
@@ -136,7 +139,7 @@ public final class PatientImpl implements Patient, Serializable {
                     throw new IllegalArgumentException("Invalid Input");
             }
             return new PatientImpl(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated, 
-                    this.doctor);
+                    this.doctor, this.ward);
         }
     }
     @Override
@@ -178,6 +181,10 @@ public final class PatientImpl implements Patient, Serializable {
     @Override
     public int getPriorityLevel() {
         return this.priority.getLevel();
+    }
+    @Override
+    public void setOperated(final boolean status) {
+        this.isoperated = status;
     }
     @Override
     public boolean isBeingOperated() {
@@ -229,5 +236,13 @@ public final class PatientImpl implements Patient, Serializable {
             return false;
         }
         return true;
+    }
+    @Override
+    public Ward getWard() {
+        return this.ward;
+    }
+    @Override
+    public void setWard(final Ward ward) {
+        this.ward = ward;
     }
 }
