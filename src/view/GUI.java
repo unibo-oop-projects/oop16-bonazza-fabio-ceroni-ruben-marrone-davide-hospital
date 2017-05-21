@@ -22,6 +22,7 @@ import javax.swing.JSeparator;
 import javax.swing.SwingConstants;
 
 import controller.ControllerImpl;
+import model.Doctor;
 
 /**
  * 
@@ -34,7 +35,7 @@ public class GUI extends JFrame implements ActionListener {
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
-    private JButton addPatient, addDoctor, load, save, waitPat;
+    private JButton addPatient, addDoctor, load, save, waitPat, doctors;
     private final int gridHeight = 8;
     private final int gridWidth = 1;
     /**
@@ -91,6 +92,27 @@ public class GUI extends JFrame implements ActionListener {
                 center.revalidate();
             }
         });
+        doctors = new JButton("Doctors list");
+        doctors.addActionListener(a -> {
+            center.removeAll();
+            center.repaint();
+            center.revalidate();
+            try {
+                controller.getDoctors().forEach(p -> {
+                    center.add(new JLabel("Name: " + p.getName()));
+                    center.add(new JLabel("Surname: " + p.getSurname()));
+                    JButton info = new JButton("View info");
+                    info.addActionListener(b -> new DoctorInfo(p));
+                    center.add(info);
+                    center.add(new JLabel(""));
+                    center.add(new JSeparator(SwingConstants.HORIZONTAL));
+                });
+                center.revalidate();
+            } catch (IllegalStateException e) {
+                JOptionPane.showMessageDialog(frame, "No doctors in the hospital");
+                center.revalidate();
+            }
+        });
 
 
         box.add(load);
@@ -99,6 +121,7 @@ public class GUI extends JFrame implements ActionListener {
         box.add(addPatient);
         box.add(addDoctor);
         box.add(waitPat);
+        box.add(doctors);
         
         frame.setVisible(true);
     }
@@ -168,6 +191,13 @@ public class GUI extends JFrame implements ActionListener {
     public static void createDoctor(final String name, final String surname, final String codFis, final String sex,
                                     final int age, final String specialization) {
         controller.createDoctor(name, surname, codFis, age, sex, specialization);
+    }
+    /**
+     * 
+     * @param doctor doctor.
+     */
+    public static void fireDoctor(final Doctor doctor) {
+        controller.fireDoctor(doctor);
     }
 
 

@@ -125,7 +125,7 @@ public class PatientInfo extends JFrame {
         disease.setFont(labelPriority.getFont().deriveFont(font));
         disease.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        priority = new JLabel(patient.getPriority());
+        priority = new JLabel(patient.getPriorityName());
         priority.setFont(labelPriority.getFont().deriveFont(font));
         priority.setAlignmentX(Component.LEFT_ALIGNMENT);
 
