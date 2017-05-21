@@ -38,19 +38,19 @@ public class Enums {
          */
         PEDIATRICS("Pediatrics");
 
-        private final String name;
+        private final String nome;
 
      // Reverse-lookup map for getting a day from an abbreviation
         private static final Map<String, WardTypes> LOOKUP = new HashMap<String, WardTypes>();
 
         static {
             for (WardTypes w : WardTypes.values()) {
-                LOOKUP.put(w.getName(), w);
+                LOOKUP.put(w.getNome(), w);
             }
         }
 
-        WardTypes(final String name) {
-            this.name = name;
+        WardTypes(final String nome) {
+            this.nome = nome;
         }
         /**
          * checks if ward is valid.
@@ -70,7 +70,7 @@ public class Enums {
         public static String[] getWardNames() {
             List<String>  arr = new ArrayList<>();
             for (WardTypes elem : WardTypes.values()) {
-                arr.add(elem.name);
+                arr.add(elem.nome);
             }
             return arr.toArray(new String[0]);
         }
@@ -78,8 +78,8 @@ public class Enums {
          * name getter.
          * @return nome
          */
-        public String getName() {
-            return name;
+        public String getNome() {
+            return this.nome;
         }
         /**
          * returns a Ward name from its string value using a reverse lookup map.
@@ -346,7 +346,7 @@ public class Enums {
         public static Specializations getFromString(final String spec) {
             final Specializations specializ = LOOKUP.get(spec);
             if (specializ == null) {
-                throw new IllegalArgumentException("Not a Sex: " + spec);
+                throw new IllegalArgumentException("Not a Specialization: " + spec);
             } 
             return specializ;
         }

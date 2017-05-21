@@ -105,5 +105,9 @@ public class WardImplTest {
     public final void testEqualsObject() {
         assertEquals(true, w.equals(w));
     }
+    @Test
+    public final void testToString() {
+        assertEquals("Medicine, Occupied Rooms : 0/100", w.toString());
+    }
 
 }

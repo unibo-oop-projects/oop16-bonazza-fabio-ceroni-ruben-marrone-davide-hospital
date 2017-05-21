@@ -197,4 +197,8 @@ public final class DoctorImpl implements Doctor, Serializable {
         }
         return true;
     }
+    @Override
+    public String toString() {
+        return this.name + " " + this.surname + ": " + this.getSpecialization() + ", Code: " + this.codfis;
+    }
 }

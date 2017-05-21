@@ -1,4 +1,5 @@
 package model;
+
 /**
  * 
  * Interface for Patient.
@@ -85,4 +86,19 @@ public interface Patient {
      */
     void setDoctor(Doctor d) throws IllegalStateException;
 
+    /**
+     * gets the patients ward.
+     * @return Ward w
+     */
+    Ward getWard();
+    /**
+     * sets the patients ward.
+     * @param ward w
+     */
+    void setWard(Ward ward);
+    /**
+     * sets operation status.
+     * @param status s
+     */
+    void setOperated(boolean status);
 }

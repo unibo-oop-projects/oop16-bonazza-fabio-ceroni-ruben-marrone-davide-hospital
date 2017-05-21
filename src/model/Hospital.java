@@ -114,6 +114,7 @@ public class Hospital implements Model, Serializable {
             throw new IllegalStateException("Illegal Doctor");
         }
         waitingRoom.remove(p);
+        p.setWard(w);
         p.setDoctor(d);
         wards.forEach(wd -> {
             if (wd.equals(w)) {
@@ -184,7 +185,7 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void startSurgery(final Patient p, final OperatingRoom r) {
-        if (!wards.contains(p)) {
+        if (!p.getWard().getPatients().contains(p)) {
             throw new IllegalStateException("Patient does not exist");
         }
         if (!operatingRooms.contains(r)) {

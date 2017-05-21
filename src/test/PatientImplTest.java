@@ -11,6 +11,8 @@ import model.Doctor;
 import model.DoctorImpl;
 import model.Patient;
 import model.PatientImpl;
+import model.Ward;
+import model.WardImpl;
 /**
  * 
  *
@@ -26,8 +28,10 @@ public class PatientImplTest {
     
     private Patient p;
     private Doctor d;
+    private Ward w;
     @Before
     public void setUp() throws Exception {
+        w = new WardImpl("Medicine",100);
          p = new PatientImpl.Builder()
                 .name("Mario")
                 .surname("Rossi")
@@ -91,10 +95,15 @@ public class PatientImplTest {
     public final void testGetPriorityLevel() {
         assertEquals(2, p.getPriorityLevel());
     }
-
+    
+    @Test
+    public final void testsetOperated() {
+        p.setOperated(true);
+        assertTrue(p.isBeingOperated());
+    }
     @Test
     public final void testIsBeingOperated() {
-        assertEquals(false, p.isBeingOperated());
+        assertFalse(p.isBeingOperated());
     }
 
     @Test
@@ -119,8 +128,15 @@ public class PatientImplTest {
         p.setDoctor(d);
         assertEquals(d, p.getDoctor());
     }
-
-   
+    @Test
+    public final void testSetWard() {
+        p.setWard(w);
+        assertEquals(w, p.getWard());
+    }
+    @Test
+    public final void testToString() {
+        assertEquals("Mario Rossi, Code: MRARSS137492789K", p.toString());
+    }
 
     @Test
     public final void testEqualsObject() {
