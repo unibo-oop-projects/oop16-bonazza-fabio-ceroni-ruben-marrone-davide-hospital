@@ -15,13 +15,13 @@ import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
 import javax.swing.SwingConstants;
 
 import controller.ControllerImpl;
-import model.Patient;
 
 /**
  * 
@@ -35,8 +35,6 @@ public class GUI extends JFrame implements ActionListener {
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
     private JButton addPatient, addDoctor, load, save, waitPat;
-    //private JLabel label;
-    private JScrollPane scroll;
     private final int gridHeight = 8;
     private final int gridWidth = 1;
     /**
@@ -62,10 +60,7 @@ public class GUI extends JFrame implements ActionListener {
         west.add(box);
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.PAGE_AXIS));
-        //frame.add(center, BorderLayout.CENTER);
-
-        //label = new JLabel("Scrollable label");
-        scroll = new JScrollPane(center);
+        JScrollPane scroll = new JScrollPane(center);
         frame.add(scroll, BorderLayout.CENTER);
 
         addPatient = new JButton("Add patient");
@@ -79,8 +74,8 @@ public class GUI extends JFrame implements ActionListener {
         save.addActionListener(this);
         waitPat = new JButton("Waiting room patients");
         waitPat.addActionListener(a -> {
+            center.removeAll();
             try {
-                center.removeAll();
                 controller.getWaitingPatients().forEach(p -> {
                     center.add(new JLabel("Name: " + p.getName()));
                     center.add(new JLabel("Surname: " + p.getSurname()));
@@ -92,8 +87,7 @@ public class GUI extends JFrame implements ActionListener {
                 });
                 center.revalidate();
             } catch (IllegalStateException e) {
-                center.add(new JLabel("No patients in waiting room"));
-                System.out.println("No patients in waiting room");
+                JOptionPane.showMessageDialog(frame, "No patients in waiting room");
                 center.revalidate();
             }
         });
@@ -105,8 +99,7 @@ public class GUI extends JFrame implements ActionListener {
         box.add(addPatient);
         box.add(addDoctor);
         box.add(waitPat);
-
-        frame.add(scroll);
+        
         frame.setVisible(true);
     }
 
