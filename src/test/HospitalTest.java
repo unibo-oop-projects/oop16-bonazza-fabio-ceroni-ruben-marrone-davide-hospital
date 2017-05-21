@@ -2,215 +2,330 @@ package test;
 
 import static org.junit.Assert.*;
 
-import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.swing.SingleSelectionModel;
-
 import org.junit.Before;
+import org.junit.Rule;
 import org.junit.Test;
+import org.junit.rules.ExpectedException;
+import org.junit.runner.RunWith;
 
 import model.Doctor;
 import model.DoctorImpl;
 import model.Hospital;
-import model.Model;
+import model.OperatingRoom;
+import model.OperatingRoomImpl;
 import model.Patient;
 import model.PatientImpl;
 import model.Ward;
 import model.WardImpl;
 
+
+
 public class HospitalTest {
+    
+    @Rule
+    public ExpectedException exception = ExpectedException.none();
+    
+    private List<Doctor> doctors;
+
+    
+    private List<OperatingRoom> operatingRooms;
+
+   
+    private long serialVersionUID;
+
+    
+    private List<Patient> waitingRoom;
+
+    
+    private List<Ward> wards;
+    
+    private Hospital hospital;
+    
+    private List<Patient> l = new ArrayList<Patient>();
+    private List<Patient> l2 = new ArrayList<Patient>();
+    private List<Doctor> ds = new ArrayList<>();
+    private List<Ward> ws = new ArrayList<>();
+    private List<OperatingRoom> os = new ArrayList<>();
+    private Patient p;
+    private Patient p2;
+    private Doctor d;
+    private Doctor d2;
+    private Ward w;
+    private Ward w2;
+    private OperatingRoom o;
+    
 
     @Before
     public void setUp() throws Exception {
-       
-        
+        hospital = new Hospital();
+        w = new WardImpl("Medicine",100);
+        w2 = new WardImpl("Ginecology", 36);
+        p = new PatientImpl.Builder()
+                .name("Mario")
+                .surname("Rossi")
+                .codfis("MRARSS137492789K")
+                .sex("Male")
+                .disease("mal di pancia")
+                .age(10)
+                .priority("High")
+                .build(); 
+        p2 = new PatientImpl.Builder()
+                .name("Mario")
+                .surname("Verdi")
+                .codfis("MRARSS137gfd492789K")
+                .sex("Female")
+                .disease("mal di pancino")
+                .age(10)
+                .priority("Low")
+                .build();
+         d = new DoctorImpl.Builder()
+                 .name("Carlo")
+                 .surname("Conti")
+                 .age(34)
+                 .codfis("fdfg")
+                 .sex("Other")
+                 .specializ("Oncologist")
+                 .build();
+         d2 = new DoctorImpl.Builder()
+                 .name("Gerry")
+                 .surname("Scotti")
+                 .age(34)
+                 .codfis("fdfgdf33g")
+                 .sex("Male")
+                 .specializ("Oncologist")
+                 .build();
+         hospital.addDoctor(d);
+         hospital.addPatient(p);
+         hospital.addWard(w);
+         o = new OperatingRoomImpl("test");
     }
-    Model m =new Hospital();
-    //setup
-    
-    Ward w = new WardImpl("Medicina",100);
-    Doctor d = new DoctorImpl.Builder()
-            .name("Carlo")
-            .surname("Conti")
-            .age(34)
-            .codfis("fdfg")
-            .sex("Altro")
-            .specializ("Otorinolaringoiatra")
-            .build();
-    Doctor dp = new DoctorImpl.Builder()
-            .name("cazzo")
-            .surname("negro")
-            .age(78)
-            .codfis("ffghgfhdfg")
-            .sex("Altro")
-            .specializ("Otorinolaringoiatra")
-            .build();
-    Patient p = new PatientImpl.Builder()
-            .name("mario")
-            .surname("rossi")
-            .codfis("MRARSS137492789K")
-            .sex("Maschio")
-            .disease("mal di pancia")
-            .age(10)
-            .priority("Alta")
-            .build();
-    Patient pd = new PatientImpl.Builder()
-            .name("dio")
-            .surname("cane")
-            .codfis("MsdfgsdfgS137492789K")
-            .sex("Altro")
-            .disease("bestemmia acuta")
-            .age(5453)
-            .priority("Emergenza")
-            .build();
-    
-    @Test
-    public void Test(){
-        List<Patient> l = new ArrayList<>();
-        List<Doctor> ds = new ArrayList<>();
-        List<Ward> ws = new ArrayList<>();
-        //setup
-        m.addPatient(p);
-        m.addPatient(pd);
-        //m.removePatient(p);
-        //m.getAllWards();
-        //m.getAllDoctors();
-        m.addDoctor(d);
-        m.addDoctor(dp);
-        //m.removeDoctor(d);
-        //m.removeDoctor(d);
-        
-        m.addWard(w);
-        //m.removeWard(w);
-        //m.removeWard(w);
-        
-       // m.treatPatient(p, d, w);
-        //m.addPatient(p);
-       // m.treatPatient(pd, dp, w);
-       // m.getWaitingPatients();
-        //m.getAllPatients();
-        m.updatePatientLog(p, "sturata la minchia");
-        m.updatePatientLog(pd, "spento il colon");
-        //m.removePatient(pd);
-        //l = m.getWaitingPatients();
-        //System.out.println(l.size());
-        
-        //m.addDoctor(d);
-        //ds = m.getAllDoctors();
-        //System.out.println(ds.size());
-        //m.removeDoctor(d);
-        //ds = m.getAllDoctors();
-        //ds.forEach(d -> d.getAssignedPatients().forEach(p -> System.out.println(p.getDoctor().getName()+": "+p.getName())));//ok tutto funge fino a qui
 
-        //ws = m.getAllWards();
-        //System.out.println(ws.size());  
-        //l = w.getPatients();
-      //  l = m.getAllPatients();
-        //l.forEach(p -> System.out.println(p.getLog()));
-      //  
-        //l = m.getAllPatients();
-        //p.updateLog("cazzo");
-        //System.out.println(p.getLog());
-        //l.forEach(pt -> System.out.println(pt.getName()+": "+pt.getLog()));
-        //m.removePatient(pd);
-       /* 
-            try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream("oks.dat"));) {
-                //out.writeObject(m);
-                m.serializeModel(out);
-            } catch (FileNotFoundException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-                System.out.println("diocane");
-            } catch (IOException e) {
-                // TODO Auto-generated catch block
-                e.printStackTrace();
-                System.out.println("porcamaDONNA");
+    @Test
+    public void testHospital() throws Exception {
+        // TODO
+        //throw new RuntimeException("not yet implemented");
+    }
+
+    @Test
+    public void testAddPatient() {
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Patient already exists inside of the Waiting Room");
+        hospital.addPatient(p);
+        hospital.treatPatient(p, d, w);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Patient already exists inside of the Hospital");
+        hospital.addPatient(p);
+        l = hospital.getWaitingPatients();
+        assertEquals(p, l.get(0));
+    }
+
+    @Test
+    public void testRemovePatient() {
+        hospital.addPatient(p2);
+        hospital.removePatient(p2);
+        l = hospital.getWaitingPatients();
+        assertEquals(p, l.get(0));
+        hospital.treatPatient(p, d, w);
+        hospital.removePatient(p);
+        ds = hospital.getAllDoctors();
+        ws = hospital.getAllWards();
+        assertEquals(null,ds.get(0).getAssignedPatients());
+        assertTrue(ws.get(0).getPatients().isEmpty());
+    }
+
+    @Test
+    public void testAddDoctor() {
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Doctor already exists");
+        hospital.addDoctor(d);
+        hospital.addDoctor(d2);
+        ds = hospital.getAllDoctors();
+        assertTrue(ds.contains(d2));
+    }
+
+    @Test
+    public void testRemoveDoctor() {
+        hospital.treatPatient(p, d, w);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Doctor still has assigned patients");
+        hospital.removeDoctor(d);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Doctor does not exist");
+        hospital.removeDoctor(d2);
+        hospital.removePatient(p);
+        hospital.removeDoctor(d);
+        ds = hospital.getAllDoctors();
+        assertFalse(ds.contains(d));
+    }
+
+    @Test
+    public void testAddWard() {
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Ward already exists");
+        hospital.addWard(w);
+        hospital.addWard(w2);
+        ws = hospital.getAllWards();
+        assertTrue(ws.contains(w2));
+    }
+
+    @Test
+    public void testRemoveWard() {
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Ward does not exist");
+        hospital.removeWard(w2);
+        hospital.removeWard(w);
+        ws = hospital.getAllWards();
+        assertFalse(ws.contains(w2));
+    }
+
+    @Test
+    public void testTreatPatient() {
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Illegal Ward");
+        hospital.treatPatient(p, d, w2);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Illegal Patient");
+        hospital.treatPatient(p2, d, w);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Illegal Doctor");
+        hospital.treatPatient(p, d2, w);
+        hospital.treatPatient(p, d, w);
+        l = hospital.getWaitingPatients();
+        assertFalse(l.contains(p));
+        l = hospital.getAllPatients();
+        l.forEach(pt -> {if (pt.equals(p)) {
+                assertEquals(d, pt.getDoctor());
             }
-      */
-        /*
-            try (ObjectInputStream in = new ObjectInputStream(new FileInputStream("oks.dat"))) {
-                m = m.deserializeModel(in);
-            } catch (FileNotFoundException d) {
-                // TODO Auto-generated catch block
-                d.printStackTrace();
-                System.out.println("diocane");
-            } catch (IOException d) {
-                // TODO Auto-generated catch block
-                d.printStackTrace();
-                System.out.println("porcamaDONNA");
-            } catch (ClassNotFoundException d) {
-                // TODO Auto-generated catch block
-                d.printStackTrace();
+        });
+        ws = hospital.getAllWards();
+        ws.forEach(wd -> {if (wd.equals(w)) {
+            assertTrue(wd.getPatients().contains(p));
             }
-        */
-
-
-     /*   l = m.getAllPatients();
-        l.forEach(pt -> System.out.println(pt.getName() + ": " + pt.getLog()));*/
-    }
-
-    //l= m.getAllPatients();
-    //System.out.println(l.size());
-    /*
-    @Test
-    public final void testAddPatient() {
-        m.addPatient(p);
-        
-    }
-    @Test
-    public void
-    @Test
-    public final void testAddWard() {
-        m.addWard(w);
-        System.out.println(m.toString());
+        });
+        ds = hospital.getAllDoctors();
+        ds.forEach(dc -> {if (dc.equals(d)) {
+            assertTrue(dc.getAssignedPatients().contains(p));
+            }
+        });
     }
 
     @Test
-    public final void testRemovePatient() {
-        fail("Not yet implemented"); // TODO
+    public void testGetAllPatients() {
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("No Patients in the Hospital");
+        hospital.getAllPatients();
+        hospital.treatPatient(p, d, w);
+        hospital.addWard(w2);
+        hospital.treatPatient(p2, d, w2);
+        l = hospital.getAllPatients();
+        assertTrue(l.contains(p));
+        assertTrue(l.contains(p2));
     }
 
     @Test
-    public final void testAddDoctor() {
-        m.addDoctor(d);
+    public void testGetWaitingPatients() {
+        hospital.removePatient(p);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("No Patients in the Waiting Room");
+        l = hospital.getWaitingPatients();
+        hospital.addPatient(p);
+        hospital.addPatient(p2);
+        assertTrue(l.get(0).getPriorityLevel() >= l.get(1).getPriorityLevel());
+        assertTrue(l.contains(p));
     }
 
     @Test
-    public final void testRemoveDoctor() {
-        fail("Not yet implemented"); // TODO
+    public void testGetAllDoctors() throws Exception {
+        hospital.removeDoctor(d);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("No Doctors in the Hospital");
+        hospital.getAllDoctors();
+        hospital.addDoctor(d);
+        ds = hospital.getAllDoctors();
+        assertTrue(ds.contains(d));
     }
 
     @Test
-    public final void testTreatPatient() {
-        m.treatPatient(p, d, w);
+    public void testGetAllWards() throws Exception {
+        hospital.removeWard(w);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("No Wards in the Hospital");
+        hospital.getAllWards();
+        hospital.addWard(w);
+        ws = hospital.getAllWards();
+        assertTrue(ws.contains(w));
     }
 
     @Test
-    public final void testGetAllPatients() {
-        List<Patient> l = m.getAllPatients();
-        l.forEach(p -> System.out.println(p.getAge()));
-        //System.out.println("diocane");
+    public void testAddOperatingRoom() {
+        hospital.addOperatingRoom(o);
+        os = hospital.getAllOperatingRooms();
+        assertTrue(os.contains(o));
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("OperatingRoom already exists");
+        hospital.addOperatingRoom(o);
     }
 
     @Test
-    public final void testGetAllDoctors() {
-        List<Doctor> l = m.getAllDoctors();
-        l.forEach(d -> System.out.println("cz"));
+    public void testRemoveOperatingRoom() {
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("OperatingRoom does not exist");
+        hospital.removeOperatingRoom(o);
+        hospital.addOperatingRoom(o);
+        hospital.removeOperatingRoom(o);
+        os = hospital.getAllOperatingRooms();
+        assertFalse(os.contains(o));
     }
 
     @Test
-    public final void testGetAllWards() {
-        m.getAllWards().forEach(wd -> System.out.println(wd.getName()));
-        
+    public void testStartSurgery() {
+        hospital.treatPatient(p, d, w);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("OperatingRoom does not exist");
+        hospital.startSurgery(p, o);
+        hospital.addOperatingRoom(o);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Patient does not exist");
+        hospital.startSurgery(p2, o);
+        os = hospital.getAllOperatingRooms();
+        assertEquals(p, os.get(0).getPatient());
+        assertEquals(d, os.get(0).getDoctor());
     }
 
     @Test
-    public final void testUpdatePatientLog() {
-        System.out.println(p.getLog());
-        //m.updatePatientLog(p, "cazzo");
-        System.out.println(p.getLog());
+    public void testEndSurgery() throws Exception {
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("OperatingRoom does not exist");
+        hospital.endSurgery(o);
+        hospital.addOperatingRoom(o);
+        hospital.treatPatient(p, d, w);
+        hospital.startSurgery(p, o);
+        hospital.endSurgery(o);
+        os = hospital.getAllOperatingRooms();
+        assertEquals(null, os.get(0).getPatient());
+        assertEquals(null, os.get(0).getDoctor());
     }
-    */
+
+    @Test
+    public void testGetAllOperatingRooms() {
+        hospital.addOperatingRoom(o);
+        os = hospital.getAllOperatingRooms();
+        assertTrue(os.contains(o));
+    }
+
+    @Test
+    public void testUpdatePatientLog() {
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Patient does not exist");
+        hospital.updatePatientLog(p2, "test");
+        hospital.updatePatientLog(p, "test");
+        l = hospital.getAllPatients();
+        assertEquals("test", l.get(0).getLog());
+    }
+
+    
+
 }

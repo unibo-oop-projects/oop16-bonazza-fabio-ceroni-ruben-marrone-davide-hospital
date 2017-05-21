@@ -7,6 +7,8 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
+import util.Enums.WardTypes;
+
 
 /**
  * 
@@ -18,7 +20,7 @@ public final class WardImpl implements Ward, Serializable {
      * 
      */
     private static final long serialVersionUID = 6537322559767491122L;
-    private final String name;
+    private final WardTypes name;
     private final int numRooms;
     private final Map<Integer, Patient> rooms = new  HashMap<>();
     /**
@@ -27,12 +29,12 @@ public final class WardImpl implements Ward, Serializable {
      * @param numRooms int
      * @throws IllegalArgumentException e
      */
-    public WardImpl(final String name, final int numRooms) throws IllegalArgumentException { //LEVARE BUILDER
+    public WardImpl(final String name, final int numRooms) throws IllegalArgumentException {
         super();
-        if (Enums.WardTypes.isValidWard(name) || numRooms < 0) {
+        if (numRooms <= 0) {
             throw new IllegalArgumentException("Invalid Input");
         }
-        this.name = name;
+        this.name = WardTypes.getFromString(name);
         this.numRooms = numRooms;
         for (int i = 0; i <= numRooms; i++) {
             rooms.put(i, null);
@@ -46,7 +48,7 @@ public final class WardImpl implements Ward, Serializable {
     }
     @Override
     public String getName() {
-        return this.name;
+        return this.name.getName();
 
     }
     @Override
@@ -67,7 +69,7 @@ public final class WardImpl implements Ward, Serializable {
         }
     }
     @Override
-    public void removePatient(final Patient p) throws IllegalArgumentException {
+    public void removePatient(final Patient p) throws IllegalStateException {
         if (!rooms.containsValue(p)) {
             throw new IllegalStateException("Patient isn't present");
         }

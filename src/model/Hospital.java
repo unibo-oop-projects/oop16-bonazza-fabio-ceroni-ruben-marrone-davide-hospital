@@ -6,6 +6,7 @@ import java.io.ObjectOutputStream;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 /**
  * Hospital Implementation.
  */
@@ -27,18 +28,19 @@ public class Hospital implements Model, Serializable {
         this.waitingRoom = new ArrayList<>();
         this.doctors = new ArrayList<>();
         this.wards = new ArrayList<>();
+        this.operatingRooms = new ArrayList<>();
     }
 
     @Override
     public void addPatient(final Patient p) throws IllegalStateException {
         wards.forEach(wd -> {
             if (wd.getPatients().contains(p)) {
-                throw new IllegalStateException("Patient already exists");
+                throw new IllegalStateException("Patient already exists inside of the Hospital");
             }
         });
         waitingRoom.forEach(pt -> {
             if (pt.equals(p)) {
-                throw new IllegalStateException("Patient already exists");
+                throw new IllegalStateException("Patient already exists inside of the Waiting Room");
             }
         });
         waitingRoom.add(p);
@@ -49,17 +51,18 @@ public class Hospital implements Model, Serializable {
     public void removePatient(final Patient p) {
         if (waitingRoom.contains(p)) {
             waitingRoom.remove(p);
+        } else {
+            doctors.forEach(d -> {
+                if (d.getAssignedPatients().contains(p)) {
+                    d.dismissPatient(p);
+                }
+            });
+            wards.forEach(w -> {
+                if (w.getPatients().contains(p)) {
+                    w.removePatient(p);
+                }
+            });
         }
-        doctors.forEach(d -> {
-            if (d.getAssignedPatients().contains(p)) {
-                d.dismissPatient(p);
-            }
-        });
-        wards.forEach(w -> {
-            if (w.getPatients().contains(p)) {
-                w.removePatient(p);
-            }
-        });
     }
 
     @Override
@@ -74,11 +77,11 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void removeDoctor(final Doctor d) {
-        if (!d.getAssignedPatients().isEmpty()) {
-            throw new IllegalStateException("Doctor still has assigned patients");
-        }
         if (!doctors.contains(d)) {
             throw new IllegalStateException("Doctor does not exist");
+        }
+        if (!(d.getAssignedPatients() == null)) {
+            throw new IllegalStateException("Doctor still has assigned patients");
         }
         doctors.remove(d);
     }
@@ -140,7 +143,9 @@ public class Hospital implements Model, Serializable {
         if (waitingRoom.isEmpty()) {
             throw new IllegalStateException("No Patients in the Waiting Room");
         }
-        return waitingRoom;
+        return waitingRoom.stream()
+                          .sorted((p1, p2) -> p2.getPriorityLevel() - p1.getPriorityLevel())
+                          .collect(Collectors.toList());
     }
 
     @Override
@@ -160,7 +165,7 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public void addOperatingRoom(OperatingRoom room) throws IllegalStateException {
+    public void addOperatingRoom(final OperatingRoom room) throws IllegalStateException {
       operatingRooms.forEach(or -> {
         if (or.getName().equals(room.getName())) {
             throw new IllegalStateException("OperatingRoom already exists");
@@ -168,9 +173,9 @@ public class Hospital implements Model, Serializable {
       });
       operatingRooms.add(room);
     }
-    
+
     @Override
-    public void removeOperatingRoom(OperatingRoom r) throws IllegalStateException{
+    public void removeOperatingRoom(final OperatingRoom r) throws IllegalStateException {
       if (!operatingRooms.contains(r)) {
         throw new IllegalStateException("OperatingRoom does not exist");
       }
@@ -191,7 +196,7 @@ public class Hospital implements Model, Serializable {
             }
         });
     }
-    
+
     @Override
     public void endSurgery(final OperatingRoom r) {
       if (!operatingRooms.contains(r)) {
