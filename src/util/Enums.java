@@ -346,7 +346,7 @@ public class Enums {
         public static Specializations getFromString(final String spec) {
             final Specializations specializ = LOOKUP.get(spec);
             if (specializ == null) {
-                throw new IllegalArgumentException("Not a Sex: " + spec);
+                throw new IllegalArgumentException("Not a Specialization: " + spec);
             } 
             return specializ;
         }
