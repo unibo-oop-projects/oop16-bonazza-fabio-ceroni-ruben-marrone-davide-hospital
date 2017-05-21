@@ -7,9 +7,6 @@ import model.*;
 
 /**
  * Controller interface.
- * 
- * @author Davide Marrone
- *
  */
 
 public interface Controller {
@@ -122,6 +119,7 @@ public interface Controller {
   /**
    * uses the Model method to return the List of Patients in the Wards.
    * 
+   * @return list of patients
    * @throws IllegalStateException e
    */
   List<Patient> getPatients() throws IllegalStateException;
@@ -129,6 +127,7 @@ public interface Controller {
   /**
    * uses the Model method to return the List of Patients in the waiting room.
    * 
+   * @return list of waiting patients
    * @throws IllegalStateException e
    */
   List<Patient> getWaitingPatients() throws IllegalStateException;
@@ -136,9 +135,18 @@ public interface Controller {
   /**
    * uses the Model method to return the List of all Doctors.
    * 
+   * @return list of doctors
    * @throws IllegalStateException e
    */
   List<Doctor> getDoctors() throws IllegalStateException;
+  
+  /**
+   * uses the model method to return a list of the wards in the hospital.
+   * 
+   * @return list of wards
+   * @throws IllegalStateException e
+   */
+  List<Ward> getWards() throws IllegalStateException;
 
   /**
    * uses the Model method to start a surgery operation.
@@ -163,6 +171,7 @@ public interface Controller {
   /**
    * uses the Model method to return the List of all Operating Rooms.
    * 
+   * @return list of operating rooms
    * @throws IllegalStateException e
    */
   List<OperatingRoom> getOperatingRooms() throws IllegalStateException;
