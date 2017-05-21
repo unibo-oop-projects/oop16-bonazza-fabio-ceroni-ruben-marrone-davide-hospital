@@ -238,6 +238,10 @@ public final class PatientImpl implements Patient, Serializable {
         return true;
     }
     @Override
+    public String toString() {
+        return this.name + " " + this.surname + ", Code: " + this.codfis;
+    }
+    @Override
     public Ward getWard() {
         return this.ward;
     }

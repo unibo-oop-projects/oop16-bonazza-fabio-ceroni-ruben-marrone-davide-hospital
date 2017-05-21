@@ -111,5 +111,9 @@ public class DoctorImplTest {
     public final void testEqualsObject() {
         assertEquals(true, d.equals(d));
     }
+    @Test
+    public final void testToString() {
+        assertEquals("Carlo Conti: Oncologist, Code: fdfg", d.toString());
+    }
 
 }

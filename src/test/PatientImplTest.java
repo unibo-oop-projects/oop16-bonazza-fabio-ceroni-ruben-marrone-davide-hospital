@@ -129,11 +129,14 @@ public class PatientImplTest {
         assertEquals(d, p.getDoctor());
     }
     @Test
-    public final void testSetWard () {
+    public final void testSetWard() {
         p.setWard(w);
         assertEquals(w, p.getWard());
     }
-   
+    @Test
+    public final void testToString() {
+        assertEquals("Mario Rossi, Code: MRARSS137492789K", p.toString());
+    }
 
     @Test
     public final void testEqualsObject() {

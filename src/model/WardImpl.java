@@ -48,7 +48,7 @@ public final class WardImpl implements Ward, Serializable {
     }
     @Override
     public String getName() {
-        return this.name.getName();
+        return this.name.getNome();
 
     }
     @Override
@@ -111,5 +111,9 @@ public final class WardImpl implements Ward, Serializable {
             return false;
         }
         return true;
+    }
+    @Override
+    public String toString() {
+        return this.getName() + ", Occupied Rooms : " + this.getOccupiedRooms().size() + "/" + this.numRooms;
     }
 }
