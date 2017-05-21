@@ -185,7 +185,7 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void startSurgery(final Patient p, final OperatingRoom r) {
-        if (p.getWard().getPatients().contains(p)) {
+        if (!p.getWard().getPatients().contains(p)) {
             throw new IllegalStateException("Patient does not exist");
         }
         if (!operatingRooms.contains(r)) {
