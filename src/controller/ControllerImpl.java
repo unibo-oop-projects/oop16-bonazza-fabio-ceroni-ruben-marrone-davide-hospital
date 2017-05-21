@@ -18,7 +18,8 @@ public final class ControllerImpl implements Controller {
 
   @Override
   public void createPatient(final String name,final String surname,final String codFis,
-      final String sex,final String disease,final int age,final String priority) {
+      final String sex,final String disease,final int age,final String priority) 
+          throws IllegalStateException {
     final Patient patient = new PatientImpl.Builder()
         .name(name)
         .surname(surname)
@@ -33,13 +34,13 @@ public final class ControllerImpl implements Controller {
   }
 
   @Override
-  public void dismissPatient(final Patient patient) {    
+  public void dismissPatient(final Patient patient) throws IllegalStateException {    
     hosp.removePatient(patient);
   }
 
   @Override
   public void createDoctor(final String name,final String surname,final String codFis,
-      final int age,final String sex,final String specialization) {    
+      final int age,final String sex,final String specialization) throws IllegalStateException {    
     final Doctor doctor = new DoctorImpl.Builder()
         .name(name)
         .surname(surname)
@@ -53,64 +54,69 @@ public final class ControllerImpl implements Controller {
   }
 
   @Override
-  public void fireDoctor(final Doctor doctor) {
+  public void fireDoctor(final Doctor doctor) throws IllegalStateException {
     hosp.removeDoctor(doctor);    
   }
 
   @Override
-  public void createWard(final String name, final int numRooms) {
+  public void createWard(final String name, final int numRooms) throws IllegalStateException {
     final Ward ward = new WardImpl(name, numRooms);
     hosp.addWard(ward);
   }
 
   @Override
-  public void createOperatingRoom(final String name) {
+  public void createOperatingRoom(final String name) throws IllegalStateException {
     final OperatingRoom room = new OperatingRoomImpl(name);
     hosp.addOperatingRoom(room);
   }
   
   @Override
-  public void deleteOperatingRoom(final OperatingRoom room) {
+  public void deleteOperatingRoom(final OperatingRoom room) throws IllegalStateException {
     hosp.removeOperatingRoom(room);
   }
   
   @Override
-  public void assignPatient(final Patient patient,final Doctor doctor,final Ward ward) {
+  public void assignPatient(final Patient patient,final Doctor doctor,final Ward ward) throws IllegalStateException {
     hosp.treatPatient(patient, doctor , ward);    
   }
 
   @Override
-  public List<Patient> getPatients() {    
+  public List<Patient> getPatients() throws IllegalStateException {    
     return hosp.getAllPatients();
   }
 
   @Override
-  public List<Patient> getWaitingPatients() {
+  public List<Patient> getWaitingPatients() throws IllegalStateException {
     return hosp.getWaitingPatients();
   }
 
   @Override
-  public List<Doctor> getDoctors() {    
+  public List<Doctor> getDoctors() throws IllegalStateException {    
     return hosp.getAllDoctors();
   }
 
   @Override
-  public void startOperation(final Patient patient,final OperatingRoom room) {
+  public List<Ward> getWards() throws IllegalStateException {
+    return hosp.getAllWards();
+  }
+
+  @Override
+  public void startOperation(final Patient patient,final OperatingRoom room) throws IllegalStateException {
     hosp.startSurgery(patient, room);    
   }
 
   @Override
-  public void endOperation(final OperatingRoom room) {
+  public void endOperation(final OperatingRoom room) throws IllegalStateException {
     hosp.endSurgery(room);    
   }
 
   @Override
-  public List<OperatingRoom> getOperatingRooms() {    
+  public List<OperatingRoom> getOperatingRooms() throws IllegalStateException {    
     return hosp.getAllOperatingRooms();    
   }
 
   @Override
-  public void updateLog(final Patient patient,final String log) {
+  public void updateLog(final Patient patient,final String log) throws IllegalStateException {
     hosp.updatePatientLog(patient, log);    
   }
 
