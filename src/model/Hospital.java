@@ -114,6 +114,7 @@ public class Hospital implements Model, Serializable {
             throw new IllegalStateException("Illegal Doctor");
         }
         waitingRoom.remove(p);
+        p.setWard(w);
         p.setDoctor(d);
         wards.forEach(wd -> {
             if (wd.equals(w)) {
