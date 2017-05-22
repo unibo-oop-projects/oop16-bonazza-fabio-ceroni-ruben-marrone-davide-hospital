@@ -30,6 +30,7 @@ public class OperatingRoomImpl implements OperatingRoom, Serializable {
   public void addPatient(final Patient patient) throws IllegalStateException{
 
     if (this.patient == null) {
+      patient.setOperated(true);
       this.patient = patient;
       this.doctor = this.patient.getDoctor();
     } else {
@@ -44,6 +45,7 @@ public class OperatingRoomImpl implements OperatingRoom, Serializable {
     if (this.patient == null) {
       throw new IllegalStateException("Room is empty.");
     } else {
+      this.patient.setOperated(false);
       this.patient = null;
       this.doctor = null;
     }
