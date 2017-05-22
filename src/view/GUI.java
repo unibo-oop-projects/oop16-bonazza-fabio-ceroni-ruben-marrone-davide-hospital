@@ -222,6 +222,15 @@ public class GUI extends JFrame implements ActionListener {
         controller.createPatient(name, surname, codFis, sex, disease, age, priority);
     }
     /**
+     * uses the Model method to dismiss a Patient.
+     * 
+     * @param patient
+     *          the Patient to dismiss
+     */
+    public static void dismissPatient(final Patient patient) {
+        controller.dismissPatient(patient);
+    }
+    /**
      * 
      * @param name nome.
      * @param surname cognome.

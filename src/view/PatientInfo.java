@@ -162,6 +162,10 @@ public class PatientInfo extends JFrame {
         treatPatient.addActionListener(a -> {
             new TreatPatient(patient);
         });
+        JButton dismiss = new JButton("Dismiss patient");
+        dismiss.addActionListener(a -> {
+            GUI.dismissPatient(patient);
+        });
 
         //adding all labels with infos
         west.add(labelName);
