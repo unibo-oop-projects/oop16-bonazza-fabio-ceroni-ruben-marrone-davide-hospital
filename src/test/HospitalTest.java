@@ -293,6 +293,7 @@ public class HospitalTest {
         os = hospital.getAllOperatingRooms();
         assertEquals(p, os.get(0).getPatient());
         assertEquals(d, os.get(0).getDoctor());
+        assertTrue(p.isBeingOperated());
     }
 
     @Test
@@ -307,6 +308,7 @@ public class HospitalTest {
         os = hospital.getAllOperatingRooms();
         assertEquals(null, os.get(0).getPatient());
         assertEquals(null, os.get(0).getDoctor());
+        assertFalse(p.isBeingOperated());
     }
 
     @Test
