@@ -45,10 +45,11 @@ public class PatientInfo extends JFrame {
     public PatientInfo(final Patient patient, final boolean waiting) {
         frame = new JFrame();
         frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        frame.setSize(width / 2, height / 2);
+        frame.setSize(width / 3, height / 2);
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
         frame.setTitle("Patient's information");
+        frame.setMinimumSize(frame.getSize());
 
         JPanel west = new JPanel();
         west.setLayout(new BoxLayout(west, BoxLayout.PAGE_AXIS));

@@ -39,6 +39,7 @@ public class GUI extends JFrame implements ActionListener {
      */
     private static final long serialVersionUID = 737862318607157490L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    private Dimension minSize;
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
     private JButton addPatient, addDoctor, load, save;
@@ -66,6 +67,7 @@ public class GUI extends JFrame implements ActionListener {
         frame.setLocationByPlatform(true);
         frame.setTitle("Main view");
         frame.setLayout(new BorderLayout());
+        frame.setMinimumSize(frame.getSize());
 
         box = new JPanel();
         box.setLayout(new GridLayout(gridHeight, gridWidth));
@@ -106,11 +108,15 @@ public class GUI extends JFrame implements ActionListener {
         box.add(doctors);
         box.add(hosPat);
         box.add(opRooms);
+        for (String elem : Enums.WardTypes.getWardNames()) {
+            controller.createWard(elem, wardRooms);
+        }
+        /*
         controller.createWard(Enums.WardTypes.MEDICINE.getNome(), wardRooms);
         controller.createWard(Enums.WardTypes.GINECOLOGY.getNome(), wardRooms);
         controller.createWard(Enums.WardTypes.CARDIOLOGY.getNome(), wardRooms);
         controller.createWard(Enums.WardTypes.ORTOPEDICS.getNome(), wardRooms);
-        controller.createWard(Enums.WardTypes.PEDIATRICS.getNome(), wardRooms);
+        controller.createWard(Enums.WardTypes.PEDIATRICS.getNome(), wardRooms);*/
         controller.createOperatingRoom("Sala 1");
         controller.createOperatingRoom("Sala 2");
 
@@ -179,7 +185,7 @@ public class GUI extends JFrame implements ActionListener {
             controller.getWaitingPatients().forEach(p -> {
                 center.add(new JLabel("Name: " + p.getName()));
                 center.add(new JLabel("Surname: " + p.getSurname()));
-                center.add(new JLabel("Prioriry: " + p.getPriorityName()));
+                center.add(new JLabel("Priority: " + p.getPriorityName()));
                 JButton info = new JButton("View info");
                 info.addActionListener(b -> new PatientInfo(p, true));
                 center.add(info);
@@ -190,7 +196,7 @@ public class GUI extends JFrame implements ActionListener {
         } catch (IllegalStateException e) {
             center.removeAll();
             center.repaint();
-            center.add(new JLabel("No patients in waiting room"));
+            center.add(new JLabel(e.getMessage()));
             center.revalidate();
         }
     }
@@ -223,7 +229,7 @@ public class GUI extends JFrame implements ActionListener {
         } catch (IllegalStateException e) {
             center.removeAll();
             center.repaint();
-            center.add(new JLabel("No doctors in waiting room"));
+            center.add(new JLabel(e.getMessage()));
             center.revalidate();
         }
     }
@@ -261,7 +267,7 @@ public class GUI extends JFrame implements ActionListener {
         } catch (IllegalStateException e) {
             center.removeAll();
             center.repaint();
-            center.add(new JLabel("No patients in hospital"));
+            center.add(new JLabel(e.getMessage()));
             center.revalidate();
         }
     }
@@ -304,7 +310,7 @@ public class GUI extends JFrame implements ActionListener {
         } catch (IllegalStateException e) {
             center.removeAll();
             center.repaint();
-            center.add(new JLabel("No patients in hospital"));
+            center.add(new JLabel(e.getMessage()));
             center.revalidate();
         }
     }

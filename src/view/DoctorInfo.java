@@ -34,10 +34,11 @@ public class DoctorInfo extends JFrame {
     public DoctorInfo(final Doctor doctor) {
         JFrame frame = new JFrame();
         frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        frame.setSize(width / 2, height / 2);
+        frame.setSize(width / 3, height / 4);
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
         frame.setTitle("Doctor's information");
+        frame.setMinimumSize(frame.getSize());
 
         JPanel west = new JPanel();
         west.setLayout(new BoxLayout(west, BoxLayout.PAGE_AXIS));
