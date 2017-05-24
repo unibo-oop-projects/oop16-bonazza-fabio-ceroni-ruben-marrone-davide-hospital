@@ -42,7 +42,7 @@ public class GUI extends JFrame implements ActionListener {
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
     private JButton addPatient, addDoctor, load, save;
-    private static JButton waitPat, doctors, hosPat;
+    private static JButton waitPat, doctors, hosPat, opRooms;
     private static JFrame frame;
     private static JPanel box, west, center;
     private JScrollPane scroll;
@@ -87,12 +87,14 @@ public class GUI extends JFrame implements ActionListener {
         save = new JButton("Save");
         save.addActionListener(this);
         JSeparator sep2 = new JSeparator();
-        waitPat = new JButton("Waiting room patients");
+        waitPat = new JButton("List waiting patients");
         waitPat.addActionListener(this);
-        doctors = new JButton("Doctors list");
+        doctors = new JButton("List doctors");
         doctors.addActionListener(this);
-        hosPat = new JButton("Hospital patients");
+        hosPat = new JButton("List hospital patients");
         hosPat.addActionListener(this);
+        opRooms = new JButton("List operating rooms");
+        opRooms.addActionListener(this);
 
         box.add(load);
         box.add(save);
@@ -103,6 +105,7 @@ public class GUI extends JFrame implements ActionListener {
         box.add(waitPat);
         box.add(doctors);
         box.add(hosPat);
+        box.add(opRooms);
         controller.createWard(Enums.WardTypes.MEDICINE.getNome(), wardRooms);
         controller.createWard(Enums.WardTypes.GINECOLOGY.getNome(), wardRooms);
         controller.createWard(Enums.WardTypes.CARDIOLOGY.getNome(), wardRooms);
@@ -158,6 +161,8 @@ public class GUI extends JFrame implements ActionListener {
             this.refreshDoc();
         } else if (event.getSource() == hosPat) {
             this.refreshHosPat();
+        } else if (event.getSource() == opRooms) {
+            this.refreshOpRooms();
         }
     }
 
@@ -174,6 +179,7 @@ public class GUI extends JFrame implements ActionListener {
             controller.getWaitingPatients().forEach(p -> {
                 center.add(new JLabel("Name: " + p.getName()));
                 center.add(new JLabel("Surname: " + p.getSurname()));
+                center.add(new JLabel("Prioriry: " + p.getPriorityName()));
                 JButton info = new JButton("View info");
                 info.addActionListener(b -> new PatientInfo(p, true));
                 center.add(info);
@@ -266,6 +272,49 @@ public class GUI extends JFrame implements ActionListener {
         hosPat.doClick();
     }
     /**
+     * Private method to refresh operating rooms list.
+     */
+    private void refreshOpRooms() {
+        center.removeAll();
+        center.repaint();
+        try {
+            JLabel t = new JLabel("Operating rooms list:");
+            t.setFont(t.getFont().deriveFont(font2));
+            center.add(t);
+            center.add(new JSeparator(SwingConstants.HORIZONTAL));
+            controller.getOperatingRooms().forEach(r -> {
+                JLabel l = new JLabel("Name: " + r.getName());
+                l.setFont(l.getFont().deriveFont(font / 2));
+                center.add(l);
+                if (r.getPatient() != null) {
+                    center.add(new JLabel("Current patient: " + r.getPatient().getName() + " " + r.getPatient().getSurname()));
+                    center.add(new JLabel("Current doctor: " + r.getDoctor().getName() + " " + r.getDoctor().getSurname()));
+                    JButton remove = new JButton("Free room");
+                    remove.addActionListener(a -> {
+                        controller.endOperation(r);
+                        this.refreshOpRooms();
+                    });
+                    center.add(remove);
+                } else {
+                    center.add(new JLabel("Available for use"));
+                }
+                center.add(new JSeparator(SwingConstants.HORIZONTAL));
+            });
+            center.revalidate();
+        } catch (IllegalStateException e) {
+            center.removeAll();
+            center.repaint();
+            center.add(new JLabel("No patients in hospital"));
+            center.revalidate();
+        }
+    }
+    /**
+     * Public method to refresh operating rooms list.
+     */
+    public static void refreshOperatingRooms() {
+        opRooms.doClick();
+    }
+    /**
      *
      * @param name        name.
      * @param surname     surname.
@@ -335,6 +384,14 @@ public class GUI extends JFrame implements ActionListener {
      */
     public static List<OperatingRoom> getOperatingRooms() {
         return controller.getOperatingRooms();
+    }
+    /**
+     * 
+     * @return returns a list of all free operating rooms.
+     * @throws IllegalStateException exception if no operatong rooms are present.
+     */
+    public static List<OperatingRoom> getFreeOperatingRooms() {
+        return controller.getfreeOperatingRooms();
     }
     /**
      * 

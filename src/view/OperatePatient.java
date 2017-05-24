@@ -4,12 +4,12 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Toolkit;
-import java.util.ArrayList;
-import java.util.List;
+import java.awt.event.WindowEvent;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
@@ -28,7 +28,7 @@ public class OperatePatient extends JFrame {
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
-    private List<OperatingRoom> lista = new ArrayList<>();
+    private final Float font = 15.0f;
 
     /**
      * 
@@ -46,34 +46,35 @@ public class OperatePatient extends JFrame {
         canvas.setLayout(new FlowLayout());
         frame.add(canvas);
 
+        JLabel label = new JLabel("Selezionare sala operatoria: ");
+        label.setFont(label.getFont().deriveFont(font));
+        canvas.add(label);
+
         JComboBox<OperatingRoom> rooms = new JComboBox<OperatingRoom>();
+        canvas.add(rooms);
         try {
-            GUI.getOperatingRooms().forEach(a -> {
-                lista.add(a);
+            GUI.getFreeOperatingRooms().forEach(r -> {
+                rooms.addItem(r);
             });
-            lista.forEach(a -> {
-                if (a.getPatient() == null) {
-                    rooms.addItem(a);
-                }
-            });
-            if (!lista.isEmpty()) {
-                canvas.add(rooms);
-                frame.setVisible(true);
-            } else {
-                JOptionPane.showMessageDialog(frame, "No operating rooms available at the moment");
-                frame.dispose();
-            }
         } catch (IllegalStateException e) {
-            JOptionPane.showMessageDialog(frame, "No operating rooms in the hospital");
-            frame.dispose();
+            frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
+            JOptionPane.showMessageDialog(frame, "eccezione in operate");
         }
+
         JButton confirm = new JButton("Confirm");
         confirm.addActionListener(a -> {
-            GUI.startOperation(patient, (OperatingRoom) rooms.getSelectedItem());
-            PatientInfo.close();
-            frame.dispose();
+            try {
+                GUI.startOperation(patient, (OperatingRoom) rooms.getSelectedItem());
+                PatientInfo.refreshData();
+                frame.dispose();
+            } catch (IllegalStateException e) {
+                JOptionPane.showMessageDialog(frame, e.getMessage());
+                frame.dispose();
+            }
         });
         canvas.add(confirm);
+        frame.pack();
+        frame.setVisible(true);
     }
 
 }

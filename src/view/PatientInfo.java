@@ -31,7 +31,9 @@ public class PatientInfo extends JFrame {
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
 
+    private static JLabel operated;
     private static JFrame frame;
+    private static JPanel center;
     private final Float font = 20.0f;
     private final int columns = 30;
     private final int rows = 5;
@@ -51,7 +53,7 @@ public class PatientInfo extends JFrame {
         JPanel west = new JPanel();
         west.setLayout(new BoxLayout(west, BoxLayout.PAGE_AXIS));
         frame.add(west, BorderLayout.WEST);
-        JPanel center = new JPanel();
+        center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.PAGE_AXIS));
         frame.add(center, BorderLayout.CENTER);
         JPanel east = new JPanel();
@@ -137,7 +139,7 @@ public class PatientInfo extends JFrame {
         }
         doctor.setFont(doctor.getFont().deriveFont(font));
 
-        JLabel operated = new JLabel();
+        operated = new JLabel();
         if (patient.isBeingOperated()) {
             operated.setText("Yes");
         } else {
@@ -194,7 +196,12 @@ public class PatientInfo extends JFrame {
         } else {
             JButton operate = new JButton("Assign operating room");
             operate.addActionListener(a -> {
-                new OperatePatient(patient);
+                try {
+                    GUI.getFreeOperatingRooms();
+                    new OperatePatient(patient);
+                } catch (IllegalStateException e) {
+                    JOptionPane.showMessageDialog(frame, e.getMessage());
+                }
             });
             east.add(operate);
         }
@@ -233,5 +240,17 @@ public class PatientInfo extends JFrame {
      */
     public static void close() {
         frame.dispose();
+    }
+    /**
+     * Public method to change label "is being operated".
+     */
+    public static void refreshData() {
+        if (operated.getText().equals("Yes")) {
+            operated.setText("No");
+        } else {
+            operated.setText("Yes");
+        }
+        center.repaint();
+        center.revalidate();
     }
 }
