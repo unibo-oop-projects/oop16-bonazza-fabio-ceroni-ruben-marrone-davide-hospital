@@ -11,8 +11,6 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.JSeparator;
-import javax.swing.SwingConstants;
 
 import model.Doctor;
 
@@ -39,20 +37,19 @@ public class DoctorInfo extends JFrame {
         frame.setSize(width / 2, height / 2);
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
-        frame.setTitle("Patient's information");
+        frame.setTitle("Doctor's information");
 
         JPanel west = new JPanel();
         west.setLayout(new BoxLayout(west, BoxLayout.PAGE_AXIS));
         frame.add(west, BorderLayout.WEST);
+
         JPanel center = new JPanel();
         center.setLayout(new BoxLayout(center, BoxLayout.PAGE_AXIS));
         frame.add(center, BorderLayout.CENTER);
+
         JPanel east = new JPanel();
         east.setLayout(new BoxLayout(east, BoxLayout.PAGE_AXIS));
         frame.add(east, BorderLayout.EAST);
-        JPanel south = new JPanel();
-        south.setLayout(new BoxLayout(south, BoxLayout.PAGE_AXIS));
-        frame.add(south, BorderLayout.SOUTH);
 
         //Labels for the doctor's info
         JLabel labelName = new JLabel("Name: ");
@@ -111,26 +108,21 @@ public class DoctorInfo extends JFrame {
                 GUI.fireDoctor(doctor);
                 JOptionPane.showMessageDialog(frame, "Doctor fired");
                 frame.dispose();
+                GUI.refreshDoctors();
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(frame, "Doctor still has patients");
             }
         });
 
-        if (doctor.getAssignedPatients() != null) {
-            doctor.getAssignedPatients().forEach(p -> {
-                south.add(new JLabel("Assigned patients:"));
-                south.add(new JSeparator(SwingConstants.HORIZONTAL));
-                south.add(new JLabel("Name: " + p.getName()));
-                south.add(new JLabel("Surname: " + p.getSurname()));
-                /*JButton info = new JButton("View info");
-                info.addActionListener(b -> new DoctorInfo(p));
-                center.add(info);*/
-                south.add(new JLabel(""));
-                south.add(new JSeparator(SwingConstants.HORIZONTAL));
-            });
-        } else {
-            south.add(new JLabel("No patients assigned yet"));
-        }
+        JButton viewPat = new JButton("View patients");
+        viewPat.addActionListener(a -> {
+            if (doctor.getAssignedPatients() != null) {
+                new PatientList(doctor);
+            } else {
+                JOptionPane.showMessageDialog(frame, "No patients assigned");
+            }
+        });
+        east.add(viewPat);
         east.add(fireDoctor);
 
         //adding all labels with infos
@@ -146,7 +138,7 @@ public class DoctorInfo extends JFrame {
         center.add(age);
         center.add(sex);
         center.add(spec);
-        south.add(new JSeparator(SwingConstants.HORIZONTAL));
+        //south.add(new JSeparator(SwingConstants.HORIZONTAL));
 
         frame.setVisible(true);
     }

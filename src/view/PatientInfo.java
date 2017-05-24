@@ -37,8 +37,8 @@ public class PatientInfo extends JFrame {
     private final int rows = 5;
     /**
      * 
-     * @param patient paziente.
-     * @param waiting if the patient in in waiting room or already in the hospital.
+     * @param patient   patient..
+     * @param waiting   if the patient in in waiting room or already in the hospital.
      */
     public PatientInfo(final Patient patient, final boolean waiting) {
         frame = new JFrame();
@@ -146,8 +146,6 @@ public class PatientInfo extends JFrame {
         operated.setFont(operated.getFont().deriveFont(font));
         operated.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        //JSeparator sep = new JSeparator();
-
         JLabel patientLog = new JLabel("Patient's Log");
         patientLog.setFont(labelPriority.getFont().deriveFont(font));
         JTextArea log = new JTextArea();
@@ -176,6 +174,7 @@ public class PatientInfo extends JFrame {
         JButton dismiss = new JButton("Dismiss patient");
         dismiss.addActionListener(a -> {
             GUI.dismissPatient(patient);
+            GUI.refreshWaiting();
             frame.dispose();
         });
         if (waiting) {
@@ -215,7 +214,6 @@ public class PatientInfo extends JFrame {
         center.add(priority);
         center.add(doctor);
         center.add(operated);
-        //south.add(log);
         south.add(new JSeparator(SwingConstants.HORIZONTAL));
         south.add(patientLog);
         south.add(scrollPane);
@@ -225,7 +223,6 @@ public class PatientInfo extends JFrame {
         east.add(dismiss);
 
         frame.setVisible(true);
-        //frame.pack();
     }
     /**
      * method for remotely closing this window.
@@ -233,31 +230,4 @@ public class PatientInfo extends JFrame {
     public static void close() {
         frame.dispose();
     }
-/*
-    public static void main(final  String[] args) {
-       //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<to be removed
-        final Patient patient = new PatientImpl.Builder()
-                .name("")
-                .surname("A cognome")
-                .codfis("2")
-                .sex("Maschio")
-                .disease("")
-                .age(20)
-                .priority("PROVA")
-                .build();
-        patient.updateLog("Test 1");
-
-        final Doctor doctor = new DoctorImpl.Builder()
-                .name("D name")
-                .surname("D surname")
-                .codfis("5")
-                .sex("Femmina")
-                .specializ("Otorinolaringoiatra")
-                .age(30)
-                .build();
-
-        patient.setDoctor(doctor);
-        new PatientInfo(patient);
-    }*/
-
 }

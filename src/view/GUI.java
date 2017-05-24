@@ -16,7 +16,6 @@ import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
@@ -41,15 +40,16 @@ public class GUI extends JFrame implements ActionListener {
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
-    private JButton addPatient, addDoctor, load, save, waitPat, doctors, hosPat;
+    private JButton addPatient, addDoctor, load, save;
+    private static JButton waitPat, doctors, hosPat;
     private static JFrame frame;
     private static JPanel box, west, center;
     private JScrollPane scroll;
     private final int gridHeight = 10;
     private final int gridWidth = 1;
     private final Float font = 25.0f;
-    private final int cardRooms = 20;
-    private final int medRooms = 30;
+    private final Float font2 = 15.0f;
+    private final int wardRooms = 20;
     /**
      * Controller.
      */
@@ -102,8 +102,11 @@ public class GUI extends JFrame implements ActionListener {
         box.add(waitPat);
         box.add(doctors);
         box.add(hosPat);
-        controller.createWard(Enums.WardTypes.CARDIOLOGY.getNome(), cardRooms);
-        controller.createWard(Enums.WardTypes.MEDICINE.getNome(), medRooms);
+        controller.createWard(Enums.WardTypes.MEDICINE.getNome(), wardRooms);
+        controller.createWard(Enums.WardTypes.GINECOLOGY.getNome(), wardRooms);
+        controller.createWard(Enums.WardTypes.CARDIOLOGY.getNome(), wardRooms);
+        controller.createWard(Enums.WardTypes.ORTOPEDICS.getNome(), wardRooms);
+        controller.createWard(Enums.WardTypes.PEDIATRICS.getNome(), wardRooms);
         controller.createOperatingRoom("Sala 1");
         controller.createOperatingRoom("Sala 2");
 
@@ -150,68 +153,117 @@ public class GUI extends JFrame implements ActionListener {
             }
             System.out.println(fc.getSelectedFile().toString());
         } else if (event.getSource() == waitPat) {
-            center.removeAll();
-            center.repaint();
-            try {
-                controller.getWaitingPatients().forEach(p -> {
-                    center.add(new JLabel("Name: " + p.getName()));
-                    center.add(new JLabel("Surname: " + p.getSurname()));
-                    JButton info = new JButton("View info");
-                    info.addActionListener(b -> new PatientInfo(p, true));
-                    center.add(info);
-                    center.add(new JLabel(""));
-                    center.add(new JSeparator(SwingConstants.HORIZONTAL));
-                });
-                center.revalidate();
-            } catch (IllegalStateException e) {
-                JOptionPane.showMessageDialog(frame, "No patients in waiting room");
-                center.revalidate();
-            }
+            this.refreshWait();
         } else if (event.getSource() == doctors) {
+            this.refreshDoc();
+        } else if (event.getSource() == hosPat) {
+            this.refreshHosPat();
+        }
+    }
+
+    /**
+     * Private method used to refresh waiting patients list on main GUI.
+     */
+    private void refreshWait() {
+        center.removeAll();
+        center.repaint();
+        try {
+            JLabel l = new JLabel("Waiting room patients list:");
+            l.setFont(l.getFont().deriveFont(font2));
+            center.add(l);
+            controller.getWaitingPatients().forEach(p -> {
+                center.add(new JLabel("Name: " + p.getName()));
+                center.add(new JLabel("Surname: " + p.getSurname()));
+                JButton info = new JButton("View info");
+                info.addActionListener(b -> new PatientInfo(p, true));
+                center.add(info);
+                center.add(new JLabel(""));
+                center.add(new JSeparator(SwingConstants.HORIZONTAL));
+            });
+            center.revalidate();
+        } catch (IllegalStateException e) {
             center.removeAll();
             center.repaint();
-            try {
-                controller.getDoctors().forEach(p -> {
+            center.add(new JLabel("No patients in waiting room"));
+            center.revalidate();
+        }
+    }
+    /**
+     * Public method to refresh waiting patients list on main GUI.
+     */
+    public static void refreshWaiting() {
+        waitPat.doClick();
+    }
+    /**
+     * Private method to refresh doctors list.
+     */
+    private void refreshDoc() {
+        center.removeAll();
+        center.repaint();
+        try {
+            JLabel l = new JLabel("Doctors list:");
+            l.setFont(l.getFont().deriveFont(font2));
+            center.add(l);
+            controller.getDoctors().forEach(p -> {
+                center.add(new JLabel("Name: " + p.getName()));
+                center.add(new JLabel("Surname: " + p.getSurname()));
+                JButton info = new JButton("View info");
+                info.addActionListener(b -> new DoctorInfo(p));
+                center.add(info);
+                center.add(new JLabel(""));
+                center.add(new JSeparator(SwingConstants.HORIZONTAL));
+            });
+            center.revalidate();
+        } catch (IllegalStateException e) {
+            center.removeAll();
+            center.repaint();
+            center.add(new JLabel("No doctors in waiting room"));
+            center.revalidate();
+        }
+    }
+    /**
+     * Public method to refresh doctors list.
+     */
+    public static void refreshDoctors() {
+        doctors.doClick();
+    }
+    /**
+     * Private method to refresh hospital patients list.
+     */
+    private void refreshHosPat() {
+        center.removeAll();
+        center.repaint();
+        try {
+            controller.getWards().forEach(w -> {
+                center.add(new JLabel());
+                center.add(new JSeparator(SwingConstants.HORIZONTAL));
+                JLabel l = new JLabel("-- " + w.getName() + " --");
+                l.setFont(l.getFont().deriveFont(font));
+                center.add(l);
+                center.add(new JSeparator(SwingConstants.HORIZONTAL));
+                w.getPatients().forEach(p -> {
                     center.add(new JLabel("Name: " + p.getName()));
                     center.add(new JLabel("Surname: " + p.getSurname()));
                     JButton info = new JButton("View info");
-                    info.addActionListener(b -> new DoctorInfo(p));
+                    info.addActionListener(b -> new PatientInfo(p, false));
                     center.add(info);
                     center.add(new JLabel(""));
                     center.add(new JSeparator(SwingConstants.HORIZONTAL));
                 });
-                center.revalidate();
-            } catch (IllegalStateException e) {
-                JOptionPane.showMessageDialog(frame, "No doctors in the hospital");
-                center.revalidate();
-            }
-        } else if (event.getSource() == hosPat) {
+            });
+            center.revalidate();
+        } catch (IllegalStateException e) {
             center.removeAll();
             center.repaint();
-            try {
-                controller.getWards().forEach(w -> {
-                    center.add(new JLabel());
-                    center.add(new JSeparator(SwingConstants.HORIZONTAL));
-                    JLabel l = new JLabel("-- " + w.getName() + " --");
-                    l.setFont(l.getFont().deriveFont(font));
-                    center.add(l);
-                    center.add(new JSeparator(SwingConstants.HORIZONTAL));
-                    w.getPatients().forEach(p -> {
-                        center.add(new JLabel("Name: " + p.getName()));
-                        center.add(new JLabel("Surname: " + p.getSurname()));
-                        JButton info = new JButton("View info");
-                        info.addActionListener(b -> new PatientInfo(p, false));
-                        center.add(info);
-                        center.add(new JLabel(""));
-                        center.add(new JSeparator(SwingConstants.HORIZONTAL));
-                    });
-                });
-                center.revalidate();
-            } catch (IllegalStateException e) {
-                JOptionPane.showMessageDialog(frame, "No wards in the hospital");
-                center.revalidate();
-            }
+            center.add(new JLabel("No patients in hospital"));
+            center.revalidate();
         }
+    }
+    /**
+     * Public methos to refresh hospital patients list.
+     */
+    public static void refreshHospitalPatients() {
+        hosPat.doClick();
     }
     /**
      * 
@@ -304,30 +356,5 @@ public class GUI extends JFrame implements ActionListener {
     public static void assignPatient(final Patient patient, final Doctor doctor, final Ward ward) throws IllegalStateException {
         controller.assignPatient(patient, doctor, ward);
     }
-    /**
-     * Method used to refresh list on main GUI.
-     */
-    public static void refreshCenter() {
-        center.removeAll();
-        center.repaint();
-        try {
-            controller.getWaitingPatients().forEach(p -> {
-                center.add(new JLabel("Name: " + p.getName()));
-                center.add(new JLabel("Surname: " + p.getSurname()));
-                JButton info = new JButton("View info");
-                info.addActionListener(b -> new PatientInfo(p, true));
-                center.add(info);
-                center.add(new JLabel(""));
-                center.add(new JSeparator(SwingConstants.HORIZONTAL));
-            });
-            center.revalidate();
-        } catch (IllegalStateException e) {
-            JOptionPane.showMessageDialog(frame, "No patients in waiting room");
-            center.revalidate();
-        }
-    }
-
-
-
 }
 

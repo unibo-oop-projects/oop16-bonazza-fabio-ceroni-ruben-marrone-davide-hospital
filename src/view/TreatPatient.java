@@ -54,7 +54,7 @@ public class TreatPatient extends JFrame {
         JButton confirm = new JButton("Confirm");
         confirm.addActionListener(a -> {
             GUI.assignPatient(patient, (Doctor) doctor.getSelectedItem(), (Ward) ward.getSelectedItem());
-            GUI.refreshCenter();
+            GUI.refreshWaiting();
             frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
             PatientInfo.close();
         });

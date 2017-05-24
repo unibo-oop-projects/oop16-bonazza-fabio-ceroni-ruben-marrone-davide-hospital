@@ -102,6 +102,7 @@ public class AddDoctorGUI extends JFrame {
             GUI.createDoctor(name, surname, codFis, sex, age, specialization);
             JOptionPane.showMessageDialog(frame, "Doctor added correctly");
             frame.dispose();
+            GUI.refreshDoctors();
         });
 
         //adding componets to respective panels
