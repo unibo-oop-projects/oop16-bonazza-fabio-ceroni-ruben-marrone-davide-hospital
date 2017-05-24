@@ -18,9 +18,10 @@ public interface Model {
     void addPatient(Patient p) throws IllegalStateException;
     /**
      * Removes a Patient from the hospital.
+     * @throws IllegalStateException e
      * @param p Patient to remove
      */
-    void removePatient(Patient p);
+    void removePatient(Patient p) throws IllegalStateException;
     /**
      * Adds a new Doctor to the hospital.
      * @throws IllegalStateException e

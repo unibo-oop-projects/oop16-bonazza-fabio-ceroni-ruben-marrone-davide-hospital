@@ -49,6 +49,11 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void removePatient(final Patient p) {
+        operatingRooms.forEach(or -> { 
+            if (or.getPatient().equals(p)) {
+            throw new IllegalStateException("Patient is still in surgery");
+            }
+        });
         if (waitingRoom.contains(p)) {
             waitingRoom.remove(p);
         } else {
@@ -66,7 +71,7 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public void addDoctor(final Doctor d) {
+    public void addDoctor(final Doctor d) throws IllegalStateException {
         doctors.forEach(dc -> {
             if (dc.equals(d)) {
                 throw new IllegalStateException("Doctor already exists");
@@ -76,7 +81,7 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public void removeDoctor(final Doctor d) {
+    public void removeDoctor(final Doctor d) throws IllegalStateException {
         if (d.getAssignedPatients() != null) {
             throw new IllegalStateException("Doctor still has assigned patients");
         }
@@ -127,7 +132,7 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public List<Patient> getAllPatients() {
+    public List<Patient> getAllPatients() throws IllegalStateException {
         final List<Patient> l = new ArrayList<>();
         wards.forEach(wd -> l.addAll(wd.getPatients()));
         if (l.isEmpty()) {
@@ -137,7 +142,7 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public List<Patient> getWaitingPatients() {
+    public List<Patient> getWaitingPatients() throws IllegalStateException {
         if (waitingRoom.isEmpty()) {
             throw new IllegalStateException("No Patients in the Waiting Room");
         }
@@ -147,7 +152,7 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public List<Doctor> getAllDoctors() {
+    public List<Doctor> getAllDoctors() throws IllegalStateException {
         if (doctors.isEmpty()) {
             throw new IllegalStateException("No Doctors in the Hospital");
         }
@@ -155,7 +160,7 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public List<Ward> getAllWards() {
+    public List<Ward> getAllWards() throws IllegalStateException {
         if (wards.isEmpty()) {
             throw new IllegalStateException("No Wards in the Hospital");
         }
@@ -231,7 +236,7 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public void updatePatientLog(final Patient p, final String log) {
+    public void updatePatientLog(final Patient p, final String log) throws IllegalStateException  {
         wards.forEach(w -> {
             if (!w.getPatients().contains(p)) {
                 throw new IllegalStateException("Patient does not exist");

@@ -61,7 +61,7 @@ public final class WardImpl implements Ward, Serializable {
         if (rooms.size() == numRooms) {
             throw new IllegalStateException("Ward is full");
         }
-        for (Entry<Integer, Patient> elem : rooms.entrySet()) {
+        for (final Entry<Integer, Patient> elem : rooms.entrySet()) {
             if (elem.getValue() == null) { //se � libera inserisco
                 elem.setValue(p);
                 break; //non mi convince molto
@@ -73,7 +73,7 @@ public final class WardImpl implements Ward, Serializable {
         if (!rooms.containsValue(p)) {
             throw new IllegalStateException("Patient isn't present");
         }
-        for (Entry<Integer, Patient> elem : rooms.entrySet()) {
+        for (final Entry<Integer, Patient> elem : rooms.entrySet()) {
             if (elem.getValue() != null && elem.getValue().equals(p)) {
                 elem.setValue(null);
             }
@@ -102,7 +102,7 @@ public final class WardImpl implements Ward, Serializable {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        WardImpl other = (WardImpl) obj;
+        final WardImpl other = (WardImpl) obj;
         if (name == null) {
             if (other.name != null) {
                 return false;
