@@ -181,7 +181,7 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public void startSurgery(final Patient p, final OperatingRoom r) {
+    public void startSurgery(final Patient p, final OperatingRoom r) throws IllegalStateException {
         if (!p.getWard().getPatients().contains(p)) {
             throw new IllegalStateException("Patient does not exist");
         }
@@ -196,9 +196,9 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public void endSurgery(final OperatingRoom r) {
+    public void endSurgery(final OperatingRoom r) throws IllegalStateException {
       if (!operatingRooms.contains(r)) {
-        throw new IllegalStateException("OperatingRoom does not exist");
+          throw new IllegalStateException("OperatingRoom does not exist");
       }
       operatingRooms.forEach(or -> {
           if (or.getName().equals(r.getName())) {
@@ -209,8 +209,25 @@ public class Hospital implements Model, Serializable {
 
 
     @Override
-    public List<OperatingRoom> getAllOperatingRooms() {
+    public List<OperatingRoom> getAllOperatingRooms() throws IllegalStateException {
+        if (operatingRooms.isEmpty()) {
+            throw new IllegalStateException("There are no OperatingRoom");
+        }
         return operatingRooms;
+    }
+
+    @Override
+    public List<OperatingRoom> getFreeOperatingRooms() throws IllegalStateException {
+        final List<OperatingRoom> list = new ArrayList<>();
+        operatingRooms.forEach(or -> {
+            if (or.getPatient() == null) {
+                list.add(or);
+            }
+        });
+        if (list.isEmpty()) {
+            throw new IllegalStateException("There are no free OperatingRoom");
+        }
+        return list;
     }
 
     @Override

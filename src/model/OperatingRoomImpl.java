@@ -27,7 +27,7 @@ public class OperatingRoomImpl implements OperatingRoom, Serializable {
   }
 
   @Override
-  public void addPatient(final Patient patient) throws IllegalStateException{
+  public void addPatient(final Patient patient) throws IllegalStateException {
 
     if (this.patient == null) {
       patient.setOperated(true);
@@ -51,7 +51,7 @@ public class OperatingRoomImpl implements OperatingRoom, Serializable {
     }
 
   }
-  
+
   @Override
   public String getName() {
     return this.name;
@@ -65,6 +65,11 @@ public class OperatingRoomImpl implements OperatingRoom, Serializable {
   @Override
   public Doctor getDoctor() {
     return this.doctor;
+  }
+
+  @Override
+  public String toString() {
+    return this.name;
   }
 
 }
