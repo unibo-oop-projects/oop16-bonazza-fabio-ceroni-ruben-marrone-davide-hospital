@@ -9,8 +9,6 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.ExpectedException;
-import org.junit.runner.RunWith;
-
 import model.Doctor;
 import model.DoctorImpl;
 import model.Hospital;
@@ -22,47 +20,43 @@ import model.Ward;
 import model.WardImpl;
 
 
-
+/**
+ * 
+ * class to test the model.
+ *
+ */
 public class HospitalTest {
-    
+    /**
+     * 
+     */
     @Rule
     public ExpectedException exception = ExpectedException.none();
-    
-    private List<Doctor> doctors;
 
-    
-    private List<OperatingRoom> operatingRooms;
-
-   
-    private long serialVersionUID;
-
-    
-    private List<Patient> waitingRoom;
-
-    
-    private List<Ward> wards;
-    
     private Hospital hospital;
-    
+
     private List<Patient> l = new ArrayList<Patient>();
-    private List<Patient> l2 = new ArrayList<Patient>();
     private List<Doctor> ds = new ArrayList<>();
     private List<Ward> ws = new ArrayList<>();
     private List<OperatingRoom> os = new ArrayList<>();
     private Patient p;
     private Patient p2;
+    private Patient p3;
     private Doctor d;
     private Doctor d2;
     private Ward w;
     private Ward w2;
+    private Ward w3;
     private OperatingRoom o;
-    
 
+    /**
+     * 
+     * @throws Exception
+     */
     @Before
-    public void setUp() throws Exception {
+    public void setUp() {
         hospital = new Hospital();
-        w = new WardImpl("Medicine",100);
-        w2 = new WardImpl("Ginecology", 36);
+        w = new WardImpl("Medicine", 3);
+        w2 = new WardImpl("Ginecology", 3);
         p = new PatientImpl.Builder()
                 .name("Mario")
                 .surname("Rossi")
@@ -81,10 +75,19 @@ public class HospitalTest {
                 .age(10)
                 .priority("Low")
                 .build();
+        p3 = new PatientImpl.Builder()
+                .name("Mario")
+                .surname("Verdi")
+                .codfis("MRARSS137gfdsfd492789K")
+                .sex("Female")
+                .disease("mal di pancino")
+                .age(10)
+                .priority("Low")
+                .build();
          d = new DoctorImpl.Builder()
                  .name("Carlo")
                  .surname("Conti")
-                 .age(34)
+                 .age(3)
                  .codfis("fdfg")
                  .sex("Other")
                  .specializ("Oncologist")
@@ -92,7 +95,7 @@ public class HospitalTest {
          d2 = new DoctorImpl.Builder()
                  .name("Gerry")
                  .surname("Scotti")
-                 .age(34)
+                 .age(3)
                  .codfis("fdfgdf33g")
                  .sex("Male")
                  .specializ("Oncologist")
@@ -102,13 +105,24 @@ public class HospitalTest {
          hospital.addWard(w);
          o = new OperatingRoomImpl("test");
     }
-
+    /**
+     * 
+     */
     @Test
-    public void testHospital() throws Exception {
-        // TODO
-        //throw new RuntimeException("not yet implemented");
+    public void testRobe() {
+        w3 = new WardImpl("Ortopedics", 2);
+        hospital.addWard(w3);
+        hospital.addPatient(p2);
+        hospital.addPatient(p3);
+        hospital.treatPatient(p, d, w3);
+        hospital.treatPatient(p2, d, w3);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Ward is full");
+        hospital.treatPatient(p3, d, w3);
     }
-
+    /**
+     * 
+     */
     @Test
     public void testAddPatient() {
         exception.expect(IllegalStateException.class);
@@ -121,13 +135,15 @@ public class HospitalTest {
         l = hospital.getWaitingPatients();
         assertEquals(p, l.get(0));
     }
-
+    /**
+     * 
+     */
     @Test
     public void testRemovePatient() {
         hospital.addPatient(p2);
         hospital.removePatient(p2);
         l = hospital.getWaitingPatients();
-        assertEquals(p, l.get(0));
+        assertFalse(l.contains(p2));
         hospital.treatPatient(p, d, w);
         hospital.addOperatingRoom(o);
         hospital.startSurgery(p, o);
@@ -138,10 +154,12 @@ public class HospitalTest {
         hospital.removePatient(p);
         ds = hospital.getAllDoctors();
         ws = hospital.getAllWards();
-        assertEquals(null,ds.get(0).getAssignedPatients());
+        assertEquals(null, ds.get(0).getAssignedPatients());
         assertTrue(ws.get(0).getPatients().isEmpty());
     }
-
+    /**
+     * 
+     */
     @Test
     public void testAddDoctor() {
         exception.expect(IllegalStateException.class);
@@ -151,7 +169,9 @@ public class HospitalTest {
         ds = hospital.getAllDoctors();
         assertTrue(ds.contains(d2));
     }
-
+    /**
+     * 
+     */
     @Test
     public void testRemoveDoctor() {
         hospital.treatPatient(p, d, w);
@@ -166,8 +186,9 @@ public class HospitalTest {
         ds = hospital.getAllDoctors();
         assertFalse(ds.contains(d));
     }
-
-    @Test
+    /**
+     *     @Test
+     */
     public void testAddWard() {
         exception.expect(IllegalStateException.class);
         exception.expectMessage("Ward already exists");
@@ -176,7 +197,9 @@ public class HospitalTest {
         ws = hospital.getAllWards();
         assertTrue(ws.contains(w2));
     }
-
+    /**
+     * 
+     */
     @Test
     public void testRemoveWard() {
         exception.expect(IllegalStateException.class);
@@ -186,7 +209,9 @@ public class HospitalTest {
         ws = hospital.getAllWards();
         assertFalse(ws.contains(w2));
     }
-
+    /**
+     * 
+     */
     @Test
     public void testTreatPatient() {
         exception.expect(IllegalStateException.class);
@@ -202,22 +227,27 @@ public class HospitalTest {
         l = hospital.getWaitingPatients();
         assertFalse(l.contains(p));
         l = hospital.getAllPatients();
-        l.forEach(pt -> {if (pt.equals(p)) {
+        l.forEach(pt -> {
+            if (pt.equals(p)) {
                 assertEquals(d, pt.getDoctor());
             }
         });
         ws = hospital.getAllWards();
-        ws.forEach(wd -> {if (wd.equals(w)) {
+        ws.forEach(wd -> {
+            if (wd.equals(w)) {
             assertTrue(wd.getPatients().contains(p));
             }
         });
         ds = hospital.getAllDoctors();
-        ds.forEach(dc -> {if (dc.equals(d)) {
+        ds.forEach(dc -> {
+            if (dc.equals(d)) {
             assertTrue(dc.getAssignedPatients().contains(p));
             }
         });
     }
-
+    /**
+     * 
+     */
     @Test
     public void testGetAllPatients() {
         exception.expect(IllegalStateException.class);
@@ -230,7 +260,9 @@ public class HospitalTest {
         assertTrue(l.contains(p));
         assertTrue(l.contains(p2));
     }
-
+    /**
+     * 
+     */
     @Test
     public void testGetWaitingPatients() {
         hospital.removePatient(p);
@@ -242,9 +274,11 @@ public class HospitalTest {
         assertTrue(l.get(0).getPriorityLevel() >= l.get(1).getPriorityLevel());
         assertTrue(l.contains(p));
     }
-
+    /**
+     * 
+     */
     @Test
-    public void testGetAllDoctors() throws Exception {
+    public void testGetAllDoctors() {
         hospital.removeDoctor(d);
         exception.expect(IllegalStateException.class);
         exception.expectMessage("No Doctors in the Hospital");
@@ -253,9 +287,11 @@ public class HospitalTest {
         ds = hospital.getAllDoctors();
         assertTrue(ds.contains(d));
     }
-
+    /**
+     * 
+     */
     @Test
-    public void testGetAllWards() throws Exception {
+    public void testGetAllWards() {
         hospital.removeWard(w);
         exception.expect(IllegalStateException.class);
         exception.expectMessage("No Wards in the Hospital");
@@ -264,7 +300,9 @@ public class HospitalTest {
         ws = hospital.getAllWards();
         assertTrue(ws.contains(w));
     }
-
+    /**
+     * 
+     */
     @Test
     public void testAddOperatingRoom() {
         hospital.addOperatingRoom(o);
@@ -274,7 +312,9 @@ public class HospitalTest {
         exception.expectMessage("OperatingRoom already exists");
         hospital.addOperatingRoom(o);
     }
-
+    /**
+     * 
+     */
     @Test
     public void testRemoveOperatingRoom() {
         exception.expect(IllegalStateException.class);
@@ -285,7 +325,9 @@ public class HospitalTest {
         os = hospital.getAllOperatingRooms();
         assertFalse(os.contains(o));
     }
-
+    /**
+     * 
+     */
     @Test
     public void testStartSurgery() {
         hospital.treatPatient(p, d, w);
@@ -301,9 +343,11 @@ public class HospitalTest {
         assertEquals(d, os.get(0).getDoctor());
         assertTrue(p.isBeingOperated());
     }
-
+    /**
+     * 
+     */
     @Test
-    public void testEndSurgery() throws Exception {
+    public void testEndSurgery() {
         exception.expect(IllegalStateException.class);
         exception.expectMessage("OperatingRoom does not exist");
         hospital.endSurgery(o);
@@ -316,14 +360,18 @@ public class HospitalTest {
         assertEquals(null, os.get(0).getDoctor());
         assertFalse(p.isBeingOperated());
     }
-
+    /**
+     * 
+     */
     @Test
     public void testGetAllOperatingRooms() {
         hospital.addOperatingRoom(o);
         os = hospital.getAllOperatingRooms();
         assertTrue(os.contains(o));
     }
-
+    /**
+     * 
+     */
     @Test
     public void testUpdatePatientLog() {
         exception.expect(IllegalStateException.class);
@@ -333,7 +381,4 @@ public class HospitalTest {
         l = hospital.getAllPatients();
         assertEquals("test", l.get(0).getLog());
     }
-
-    
-
 }

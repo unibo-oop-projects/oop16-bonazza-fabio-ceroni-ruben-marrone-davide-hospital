@@ -50,7 +50,7 @@ public class Hospital implements Model, Serializable {
     @Override
     public void removePatient(final Patient p) {
         operatingRooms.forEach(or -> { 
-            if (or.getPatient().equals(p)) {
+            if (p.equals(or.getPatient())) {
             throw new IllegalStateException("Patient is still in surgery");
             }
         });
@@ -82,7 +82,7 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void removeDoctor(final Doctor d) throws IllegalStateException {
-        if (d.getAssignedPatients() != null) {
+        if (!d.getAssignedPatients().isEmpty()) {
             throw new IllegalStateException("Doctor still has assigned patients");
         }
         doctors.remove(d);

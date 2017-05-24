@@ -147,9 +147,6 @@ public final class DoctorImpl implements Doctor, Serializable {
     }
     @Override
     public List<Patient> getAssignedPatients() {
-        if (assignedPatients.isEmpty()) {
-            return null;
-        }
         return assignedPatients;
     }
 

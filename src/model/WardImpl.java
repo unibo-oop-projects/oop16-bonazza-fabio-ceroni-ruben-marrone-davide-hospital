@@ -58,7 +58,7 @@ public final class WardImpl implements Ward, Serializable {
 
     @Override
     public void enterPatient(final Patient p) throws IllegalStateException {
-        if (rooms.size() == numRooms) {
+        if (this.getOccupiedRooms().size() == numRooms) {
             throw new IllegalStateException("Ward is full");
         }
         for (final Entry<Integer, Patient> elem : rooms.entrySet()) {
