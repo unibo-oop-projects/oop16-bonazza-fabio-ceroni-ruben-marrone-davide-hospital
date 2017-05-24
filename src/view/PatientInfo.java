@@ -9,6 +9,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
@@ -25,20 +26,22 @@ public class PatientInfo extends JFrame {
     /**
      * 
      */
-    private static final long serialVersionUID = -4492719116961904672L;
+    private static final long serialVersionUID = 1931346120164612219L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
 
+    private static JFrame frame;
     private final Float font = 20.0f;
     private final int columns = 30;
     private final int rows = 5;
     /**
      * 
      * @param patient paziente.
+     * @param waiting if the patient in in waiting room or already in the hospital.
      */
-    public PatientInfo(final Patient patient) {
-        JFrame frame = new JFrame();
+    public PatientInfo(final Patient patient, final boolean waiting) {
+        frame = new JFrame();
         frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         frame.setSize(width / 2, height / 2);
         frame.setLocationByPlatform(true);
@@ -91,45 +94,57 @@ public class PatientInfo extends JFrame {
         labelDoctor.setFont(labelPriority.getFont().deriveFont(font));
         labelDoctor.setAlignmentX(Component.RIGHT_ALIGNMENT);
 
+        JLabel labelOperated = new JLabel("Is being operated: ");
+        labelOperated.setFont(labelOperated.getFont().deriveFont(font));
+        labelOperated.setAlignmentX(Component.RIGHT_ALIGNMENT);
+
         //Actual patient's infos, next to their respective labels
         JLabel name = new JLabel(patient.getName());
-        name.setFont(labelPriority.getFont().deriveFont(font));
+        name.setFont(name.getFont().deriveFont(font));
         name.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel surname = new JLabel(patient.getSurname());
-        surname.setFont(labelPriority.getFont().deriveFont(font));
+        surname.setFont(surname.getFont().deriveFont(font));
         surname.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel codFis = new JLabel(patient.getCodfis());
-        codFis.setFont(labelPriority.getFont().deriveFont(font));
+        codFis.setFont(codFis.getFont().deriveFont(font));
         codFis.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         Integer num = patient.getAge();
         JLabel age = new JLabel(num.toString());
-        age.setFont(labelPriority.getFont().deriveFont(font));
+        age.setFont(age.getFont().deriveFont(font));
         age.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel sex = new JLabel(patient.getSex());
-        sex.setFont(labelPriority.getFont().deriveFont(font));
+        sex.setFont(sex.getFont().deriveFont(font));
         sex.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel disease = new JLabel(patient.getDisease());
-        disease.setFont(labelPriority.getFont().deriveFont(font));
+        disease.setFont(disease.getFont().deriveFont(font));
         disease.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel priority = new JLabel(patient.getPriorityName());
-        priority.setFont(labelPriority.getFont().deriveFont(font));
+        priority.setFont(priority.getFont().deriveFont(font));
         priority.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         JLabel doctor = new JLabel();
-        doctor.setFont(labelPriority.getFont().deriveFont(font));
         doctor.setAlignmentX(Component.LEFT_ALIGNMENT);
         if (patient.getDoctor() == null) {
             doctor.setText("None");
         } else {
             doctor = new JLabel(patient.getDoctor().getName() + " " + patient.getDoctor().getSurname());
-            doctor.setFont(labelPriority.getFont().deriveFont(font));
         }
+        doctor.setFont(doctor.getFont().deriveFont(font));
+
+        JLabel operated = new JLabel();
+        if (patient.isBeingOperated()) {
+            operated.setText("Yes");
+        } else {
+            operated.setText("No");
+        }
+        operated.setFont(operated.getFont().deriveFont(font));
+        operated.setAlignmentX(Component.LEFT_ALIGNMENT);
 
         //JSeparator sep = new JSeparator();
 
@@ -158,14 +173,28 @@ public class PatientInfo extends JFrame {
                 logUpdate.setText(null);
             }
         });
-        JButton treatPatient = new JButton("Treat patient");
-        treatPatient.addActionListener(a -> {
-            new TreatPatient(patient);
-        });
         JButton dismiss = new JButton("Dismiss patient");
         dismiss.addActionListener(a -> {
             GUI.dismissPatient(patient);
+            frame.dispose();
         });
+        if (waiting) {
+            JButton treatPatient = new JButton("Treat patient");
+            treatPatient.addActionListener(a -> {
+                try {
+                    new TreatPatient(patient);
+                } catch (IllegalStateException e) {
+                    JOptionPane.showMessageDialog(frame, "No doctors in the hospital");
+                }
+            });
+            east.add(treatPatient);
+        } else {
+            JButton operate = new JButton("Assign operating room");
+            operate.addActionListener(a -> {
+                new OperatePatient(patient);
+            });
+            east.add(operate);
+        }
 
         //adding all labels with infos
         west.add(labelName);
@@ -176,6 +205,7 @@ public class PatientInfo extends JFrame {
         west.add(labelDisease);
         west.add(labelPriority);
         west.add(labelDoctor);
+        west.add(labelOperated);
         center.add(name);
         center.add(surname);
         center.add(codFis);
@@ -184,6 +214,7 @@ public class PatientInfo extends JFrame {
         center.add(disease);
         center.add(priority);
         center.add(doctor);
+        center.add(operated);
         //south.add(log);
         south.add(new JSeparator(SwingConstants.HORIZONTAL));
         south.add(patientLog);
@@ -191,10 +222,16 @@ public class PatientInfo extends JFrame {
         south.add(patientUpdate);
         south.add(scrollPane2);
         east.add(updateLog);
-        east.add(treatPatient);
+        east.add(dismiss);
 
         frame.setVisible(true);
         //frame.pack();
+    }
+    /**
+     * method for remotely closing this window.
+     */
+    public static void close() {
+        frame.dispose();
     }
 /*
     public static void main(final  String[] args) {

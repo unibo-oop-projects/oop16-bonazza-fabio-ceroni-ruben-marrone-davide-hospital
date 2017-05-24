@@ -24,7 +24,7 @@ public class DoctorInfo extends JFrame {
     /**
      * 
      */
-    private static final long serialVersionUID = -4492719116961904672L;
+    private static final long serialVersionUID = -5523009296715416759L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
@@ -111,10 +111,26 @@ public class DoctorInfo extends JFrame {
                 GUI.fireDoctor(doctor);
                 JOptionPane.showMessageDialog(frame, "Doctor fired");
                 frame.dispose();
-            } catch (IllegalStateException e) {
+            } catch (Exception e) {
                 JOptionPane.showMessageDialog(frame, "Doctor still has patients");
             }
         });
+
+        if (doctor.getAssignedPatients() != null) {
+            doctor.getAssignedPatients().forEach(p -> {
+                south.add(new JLabel("Assigned patients:"));
+                south.add(new JSeparator(SwingConstants.HORIZONTAL));
+                south.add(new JLabel("Name: " + p.getName()));
+                south.add(new JLabel("Surname: " + p.getSurname()));
+                /*JButton info = new JButton("View info");
+                info.addActionListener(b -> new DoctorInfo(p));
+                center.add(info);*/
+                south.add(new JLabel(""));
+                south.add(new JSeparator(SwingConstants.HORIZONTAL));
+            });
+        } else {
+            south.add(new JLabel("No patients assigned yet"));
+        }
         east.add(fireDoctor);
 
         //adding all labels with infos

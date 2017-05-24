@@ -23,7 +23,10 @@ import util.Enums;
  */
 public class AddPatientGUI extends JFrame {
 
-    private static final long serialVersionUID = -1950120880146044222L;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -6704660468332147609L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
@@ -94,15 +97,20 @@ public class AddPatientGUI extends JFrame {
         //confirm button
         JButton confirm = new JButton("Confirm");
         confirm.addActionListener(a -> {
-            name = textName.getText();
-            surname = textSurname.getText();
-            codFis = textCodFis.getText();
-            sex = textSex.getSelectedItem().toString();
-            disease = textDisease.getText();
-            age = Integer.parseInt(textAge.getText());
-            priority = textPriority.getSelectedItem().toString();
-            GUI.createPatient(name, surname, codFis, sex, disease, age, priority);
-            JOptionPane.showMessageDialog(frame, "Patient added correctly");
+            try {
+                name = textName.getText();
+                surname = textSurname.getText();
+                codFis = textCodFis.getText();
+                sex = textSex.getSelectedItem().toString();
+                disease = textDisease.getText();
+                age = Integer.parseInt(textAge.getText());
+                priority = textPriority.getSelectedItem().toString();
+                GUI.createPatient(name, surname, codFis, sex, disease, age, priority);
+                JOptionPane.showMessageDialog(frame, "Patient added correctly");
+                frame.dispose();
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(frame, "Invalid input");
+            }
         });
 
         //adding componets to respective panels

@@ -56,6 +56,7 @@ public class TreatPatient extends JFrame {
             GUI.assignPatient(patient, (Doctor) doctor.getSelectedItem(), (Ward) ward.getSelectedItem());
             GUI.refreshCenter();
             frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
+            PatientInfo.close();
         });
 
         canvas.add(doctor);

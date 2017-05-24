@@ -23,7 +23,10 @@ import util.Enums;
  */
 public class AddDoctorGUI extends JFrame {
 
-    private static final long serialVersionUID = 2111765077594313816L;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 9087562114216384944L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
@@ -98,6 +101,7 @@ public class AddDoctorGUI extends JFrame {
             age = Integer.parseInt(textAge.getText());
             GUI.createDoctor(name, surname, codFis, sex, age, specialization);
             JOptionPane.showMessageDialog(frame, "Doctor added correctly");
+            frame.dispose();
         });
 
         //adding componets to respective panels

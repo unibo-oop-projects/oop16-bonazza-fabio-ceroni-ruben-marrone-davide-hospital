@@ -24,6 +24,7 @@ import javax.swing.SwingConstants;
 
 import controller.ControllerImpl;
 import model.Doctor;
+import model.OperatingRoom;
 import model.Patient;
 import model.Ward;
 import util.Enums;
@@ -33,9 +34,10 @@ import util.Enums;
  *
  */
 public class GUI extends JFrame implements ActionListener {
-
-
-    private static final long serialVersionUID = 1L;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 737862318607157490L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
@@ -102,6 +104,8 @@ public class GUI extends JFrame implements ActionListener {
         box.add(hosPat);
         controller.createWard(Enums.WardTypes.CARDIOLOGY.getNome(), cardRooms);
         controller.createWard(Enums.WardTypes.MEDICINE.getNome(), medRooms);
+        controller.createOperatingRoom("Sala 1");
+        controller.createOperatingRoom("Sala 2");
 
         frame.setVisible(true);
     }
@@ -141,6 +145,8 @@ public class GUI extends JFrame implements ActionListener {
                 controller.save(fc.getSelectedFile().toString());
             } catch (IOException e) {
                 System.out.println("IO Exception");
+            } catch (Exception e) {
+                System.out.println("Saving cancelled");
             }
             System.out.println(fc.getSelectedFile().toString());
         } else if (event.getSource() == waitPat) {
@@ -151,7 +157,7 @@ public class GUI extends JFrame implements ActionListener {
                     center.add(new JLabel("Name: " + p.getName()));
                     center.add(new JLabel("Surname: " + p.getSurname()));
                     JButton info = new JButton("View info");
-                    info.addActionListener(b -> new PatientInfo(p));
+                    info.addActionListener(b -> new PatientInfo(p, true));
                     center.add(info);
                     center.add(new JLabel(""));
                     center.add(new JSeparator(SwingConstants.HORIZONTAL));
@@ -194,12 +200,13 @@ public class GUI extends JFrame implements ActionListener {
                         center.add(new JLabel("Name: " + p.getName()));
                         center.add(new JLabel("Surname: " + p.getSurname()));
                         JButton info = new JButton("View info");
-                        info.addActionListener(b -> new PatientInfo(p));
+                        info.addActionListener(b -> new PatientInfo(p, false));
                         center.add(info);
                         center.add(new JLabel(""));
                         center.add(new JSeparator(SwingConstants.HORIZONTAL));
                     });
                 });
+                center.revalidate();
             } catch (IllegalStateException e) {
                 JOptionPane.showMessageDialog(frame, "No wards in the hospital");
                 center.revalidate();
@@ -270,6 +277,22 @@ public class GUI extends JFrame implements ActionListener {
         return controller.getWards();
     }
     /**
+     * 
+     * @return returns a list of all operating rooms.
+     * @throws IllegalStateException exception if no operatong rooms are present.
+     */
+    public static List<OperatingRoom> getOperatingRooms() {
+        return controller.getOperatingRooms();
+    }
+    /**
+     * 
+     * @param patient   patient who starts surgery.
+     * @param room      romm in which he's being operatoed
+     */
+    public static void startOperation(final Patient patient, final OperatingRoom room) {
+        controller.startOperation(patient, room);
+    }
+    /**
      * @param patient
      *    the Patient to assign
      * @param doctor
@@ -292,7 +315,7 @@ public class GUI extends JFrame implements ActionListener {
                 center.add(new JLabel("Name: " + p.getName()));
                 center.add(new JLabel("Surname: " + p.getSurname()));
                 JButton info = new JButton("View info");
-                info.addActionListener(b -> new PatientInfo(p));
+                info.addActionListener(b -> new PatientInfo(p, true));
                 center.add(info);
                 center.add(new JLabel(""));
                 center.add(new JSeparator(SwingConstants.HORIZONTAL));
