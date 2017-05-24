@@ -77,7 +77,7 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void removeDoctor(final Doctor d) {
-        if (!(d.getAssignedPatients().isEmpty())) {
+        if (!(d.getAssignedPatients() == null)) {
             throw new IllegalStateException("Doctor still has assigned patients");
         }
         doctors.remove(d);
