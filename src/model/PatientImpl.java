@@ -134,7 +134,7 @@ public final class PatientImpl implements Patient, Serializable {
          * @return Patient
          * @throws IllegalStateException e
          */
-        public Patient build() throws IllegalStateException {
+        public Patient build() throws IllegalArgumentException {
             if (this.name.isEmpty() || this.surname.isEmpty() || this.codfis.isEmpty() || disease.isEmpty() || age < 0) { 
                     throw new IllegalArgumentException("Invalid Input");
             }
