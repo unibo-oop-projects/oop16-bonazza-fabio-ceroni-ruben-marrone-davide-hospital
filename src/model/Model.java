@@ -100,10 +100,18 @@ public interface Model {
      */
     void endSurgery(OperatingRoom r) throws IllegalStateException;
     /** 
-     * returns a list of all operating rooms and their status.
+     * returns a list of all operating rooms.
+     * @throws IllegalStateException e
      * @return list of operatingrooms
      */
-    List<OperatingRoom> getAllOperatingRooms();
+    List<OperatingRoom> getAllOperatingRooms() throws IllegalStateException;
+    /** 
+     * returns a list of all free operating rooms.
+     * @throws IllegalStateException e
+     * @return list of free operatingrooms
+     */
+    List<OperatingRoom> getFreeOperatingRooms() throws IllegalStateException;
+
     /**
      * updates a patient's log.
      * @throws IllegalStateException e
@@ -131,4 +139,5 @@ public interface Model {
      * @throws IOException e
      */
     Hospital deserializeModel(ObjectInputStream in) throws ClassNotFoundException, IOException;
+
 }
