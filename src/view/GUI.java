@@ -1,6 +1,7 @@
 package view;
 
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
@@ -39,7 +40,6 @@ public class GUI extends JFrame implements ActionListener {
      */
     private static final long serialVersionUID = 737862318607157490L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
-    private Dimension minSize;
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
     private JButton addPatient, addDoctor, load, save;
@@ -52,6 +52,8 @@ public class GUI extends JFrame implements ActionListener {
     private final Float font = 25.0f;
     private final Float font2 = 15.0f;
     private final int wardRooms = 20;
+    private final Color orange = new Color(180, 80, 220);
+    private final Color green = new Color(30, 140, 30);
     /**
      * Controller.
      */
@@ -182,10 +184,21 @@ public class GUI extends JFrame implements ActionListener {
             JLabel l = new JLabel("Waiting room patients list:");
             l.setFont(l.getFont().deriveFont(font2));
             center.add(l);
+            center.add(new JSeparator(SwingConstants.HORIZONTAL));
             controller.getWaitingPatients().forEach(p -> {
                 center.add(new JLabel("Name: " + p.getName()));
                 center.add(new JLabel("Surname: " + p.getSurname()));
-                center.add(new JLabel("Priority: " + p.getPriorityName()));
+                JLabel prio = new JLabel("Priority: " + p.getPriorityName());
+                prio.setOpaque(true);
+                //prio.setBackground(Color.BLACK);
+                center.add(prio);
+                if (p.getPriorityLevel() == 3) {
+                    prio.setForeground(Color.RED);
+                } else if (p.getPriorityLevel() == 2) {
+                    prio.setForeground(orange);
+                } else if (p.getPriorityLevel() == 1) {
+                    prio.setForeground(green);
+                }
                 JButton info = new JButton("View info");
                 info.addActionListener(b -> new PatientInfo(p, true));
                 center.add(info);
@@ -216,6 +229,7 @@ public class GUI extends JFrame implements ActionListener {
             JLabel l = new JLabel("Doctors list:");
             l.setFont(l.getFont().deriveFont(font2));
             center.add(l);
+            center.add(new JSeparator(SwingConstants.HORIZONTAL));
             controller.getDoctors().forEach(p -> {
                 center.add(new JLabel("Name: " + p.getName()));
                 center.add(new JLabel("Surname: " + p.getSurname()));
@@ -287,6 +301,7 @@ public class GUI extends JFrame implements ActionListener {
             JLabel t = new JLabel("Operating rooms list:");
             t.setFont(t.getFont().deriveFont(font2));
             center.add(t);
+            center.add(new JSeparator(SwingConstants.HORIZONTAL));
             center.add(new JSeparator(SwingConstants.HORIZONTAL));
             controller.getOperatingRooms().forEach(r -> {
                 JLabel l = new JLabel("Name: " + r.getName());

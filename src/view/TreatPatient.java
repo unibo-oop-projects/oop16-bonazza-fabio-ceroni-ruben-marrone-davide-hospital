@@ -9,6 +9,7 @@ import java.awt.event.WindowEvent;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 import model.Doctor;
@@ -53,10 +54,14 @@ public class TreatPatient extends JFrame {
         });
         JButton confirm = new JButton("Confirm");
         confirm.addActionListener(a -> {
-            GUI.assignPatient(patient, (Doctor) doctor.getSelectedItem(), (Ward) ward.getSelectedItem());
-            GUI.refreshWaiting();
-            frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
-            PatientInfo.close();
+            try {
+                GUI.assignPatient(patient, (Doctor) doctor.getSelectedItem(), (Ward) ward.getSelectedItem());
+                GUI.refreshWaiting();
+                frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
+                PatientInfo.close();
+            } catch (IllegalStateException e) {
+                JOptionPane.showMessageDialog(frame, e.getMessage());
+            }
         });
 
         canvas.add(doctor);

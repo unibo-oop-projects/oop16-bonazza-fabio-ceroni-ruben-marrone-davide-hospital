@@ -117,7 +117,7 @@ public class DoctorInfo extends JFrame {
 
         JButton viewPat = new JButton("View patients");
         viewPat.addActionListener(a -> {
-            if (doctor.getAssignedPatients() != null) {
+            if (!doctor.getAssignedPatients().isEmpty()) {
                 new PatientList(doctor);
             } else {
                 JOptionPane.showMessageDialog(frame, "No patients assigned");
