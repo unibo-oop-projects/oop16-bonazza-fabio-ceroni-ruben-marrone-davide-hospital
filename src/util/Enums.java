@@ -40,7 +40,7 @@ public class Enums {
 
         private final String nome;
 
-     // Reverse-lookup map for getting a day from an abbreviation
+        // Reverse-lookup map
         private static final Map<String, WardTypes> LOOKUP = new HashMap<String, WardTypes>();
 
         static {
@@ -52,17 +52,7 @@ public class Enums {
         WardTypes(final String nome) {
             this.nome = nome;
         }
-        /**
-         * checks if ward is valid.
-         * @param ward String
-         * @return boolean
-         */
-        public static boolean isValidWard(final String ward) {
-            return Arrays.stream(WardTypes.values())
-                    .map(WardTypes::name)
-                    .collect(Collectors.toSet())
-                    .contains(ward);
-        }
+        
         /**
          * returns all elements of the enum in string form.
          * @return array of strings
@@ -113,7 +103,7 @@ public class Enums {
 
         private final String sex;
 
-     // Reverse-lookup map for getting a day from an abbreviation
+        // Reverse-lookup map
         private static final Map<String, Sexes> LOOKUP = new HashMap<String, Sexes>();
 
         static {
@@ -124,17 +114,7 @@ public class Enums {
         Sexes(final String sex) {
             this.sex = sex;
         }
-        /**
-         * checks if sex is valid.
-         * @param sex String
-         * @return boolean
-         */
-        public static boolean isValidSex(final String sex) {
-            return Arrays.stream(Sexes.values())
-                    .map(Sexes::name)
-                    .collect(Collectors.toSet())
-                    .contains(sex);
-        }
+        
         /**
          * returns all elements of the enum in string form.
          * @return array of strings
@@ -190,7 +170,7 @@ public class Enums {
         private final String prio;
         private final int level;
 
-        // Reverse-lookup map for getting a day from an abbreviation
+        // Reverse-lookup map
         private static final Map<String, Priorities> LOOKUP = new HashMap<String, Priorities>();
 
         static {
@@ -208,13 +188,7 @@ public class Enums {
          * @param prio String
          * @return boolean
          */
-        //da levare mi sa
-        public static boolean isValiPrio(final String prio) {
-            return Arrays.stream(Priorities.values())
-                    .map(Priorities::name)
-                    .collect(Collectors.toSet())
-                    .contains(prio);
-        }
+        
         /**
          * returns all elements of the enum in string form.
          * @return array of strings
@@ -297,7 +271,7 @@ public class Enums {
 
         private final String spec;
 
-     // Reverse-lookup map for getting a day from an abbreviation
+        // Reverse-lookup map
         private static final Map<String, Specializations> LOOKUP = new HashMap<String, Specializations>();
 
         static {
@@ -309,17 +283,7 @@ public class Enums {
         Specializations(final String spec) {
             this.spec = spec;
         }
-        /**
-         * checks if spec is valid.
-         * @param spec String
-         * @return boolean
-         */
-        public static boolean isValidSpec(final String spec) {
-            return Arrays.stream(Specializations.values())
-                    .map(Specializations::name)
-                    .collect(Collectors.toSet())
-                    .contains(spec);
-        }
+        
         /**
          * returns all elements of the enum in string form.
          * @return array of strings
