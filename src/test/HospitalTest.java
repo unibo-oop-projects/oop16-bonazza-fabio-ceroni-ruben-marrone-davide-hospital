@@ -127,7 +127,7 @@ public class HospitalTest {
         hospital.addPatient(p2);
         hospital.removePatient(p2);
         l = hospital.getWaitingPatients();
-        assertEquals(p, l.get(0));
+        assertFalse(l.contains(p2));
         hospital.treatPatient(p, d, w);
         hospital.addOperatingRoom(o);
         hospital.startSurgery(p, o);
