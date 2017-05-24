@@ -33,6 +33,7 @@ public class WardImplTest {
     @Before
     public void setUp() throws Exception {
         w = new WardImpl("Medicine",100);
+        
         p = new PatientImpl.Builder()
                 .name("Mario")
                 .surname("Rossi")
@@ -51,6 +52,7 @@ public class WardImplTest {
                  .specializ("Oncologist")
                  .build();
     }
+    
 
     @Test
     public final void testWardImpl() {
