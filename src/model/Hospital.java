@@ -115,7 +115,6 @@ public class Hospital implements Model, Serializable {
         if (!doctors.contains(d)) {
             throw new IllegalStateException("Illegal Doctor");
         }
-        waitingRoom.remove(p);
         p.setWard(w);
         p.setDoctor(d);
         wards.forEach(wd -> {
@@ -129,6 +128,7 @@ public class Hospital implements Model, Serializable {
             }
 
         });
+        waitingRoom.remove(p);
     }
 
     @Override
