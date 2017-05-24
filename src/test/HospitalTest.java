@@ -129,6 +129,12 @@ public class HospitalTest {
         l = hospital.getWaitingPatients();
         assertEquals(p, l.get(0));
         hospital.treatPatient(p, d, w);
+        hospital.addOperatingRoom(o);
+        hospital.startSurgery(p, o);
+        exception.expect(IllegalStateException.class);
+        exception.expectMessage("Patient is still in surgery");
+        hospital.removePatient(p);
+        hospital.endSurgery(o);
         hospital.removePatient(p);
         ds = hospital.getAllDoctors();
         ws = hospital.getAllWards();
