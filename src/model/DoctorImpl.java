@@ -146,7 +146,7 @@ public final class DoctorImpl implements Doctor, Serializable {
         return this.age;
     }
     @Override
-    public List<Patient> getAssignedPatients() throws IllegalStateException {
+    public List<Patient> getAssignedPatients() {
         if (assignedPatients.isEmpty()) {
             return null;
         }
