@@ -139,5 +139,5 @@ public interface Model {
      * @throws IOException e
      */
     Hospital deserializeModel(ObjectInputStream in) throws ClassNotFoundException, IOException;
-    
+
 }

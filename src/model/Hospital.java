@@ -16,10 +16,10 @@ public class Hospital implements Model, Serializable {
      * 
      */
     private static final long serialVersionUID = -7863786660617651848L;
-    private List<Patient> waitingRoom;
-    private List<Doctor> doctors;
-    private List<Ward> wards;
-    private List<OperatingRoom> operatingRooms;
+    private final List<Patient> waitingRoom;
+    private final List<Doctor> doctors;
+    private final List<Ward> wards;
+    private final List<OperatingRoom> operatingRooms;
     /**
      * default constructor.
      */
@@ -77,7 +77,7 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public void removeDoctor(final Doctor d) {
-        if (!(d.getAssignedPatients() == null)) {
+        if (d.getAssignedPatients() != null) {
             throw new IllegalStateException("Doctor still has assigned patients");
         }
         doctors.remove(d);
@@ -100,7 +100,7 @@ public class Hospital implements Model, Serializable {
     }
 
     @Override
-    public void treatPatient(final Patient p, final Doctor d, final Ward w) {
+    public void treatPatient(final Patient p, final Doctor d, final Ward w) throws IllegalStateException {
         if (!wards.contains(w)) {
             throw new IllegalStateException("Illegal Ward");
         }
@@ -128,7 +128,7 @@ public class Hospital implements Model, Serializable {
 
     @Override
     public List<Patient> getAllPatients() {
-        List<Patient> l = new ArrayList<>();
+        final List<Patient> l = new ArrayList<>();
         wards.forEach(wd -> l.addAll(wd.getPatients()));
         if (l.isEmpty()) {
             throw new IllegalStateException("No Patients in the Hospital");
