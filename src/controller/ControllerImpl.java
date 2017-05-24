@@ -14,12 +14,12 @@ import model.*;
  */
 public final class ControllerImpl implements Controller {
   
-  Hospital hosp = new Hospital();
+  private Hospital hosp = new Hospital();
 
   @Override
   public void createPatient(final String name,final String surname,final String codFis,
       final String sex,final String disease,final int age,final String priority) 
-          throws IllegalStateException {
+          throws IllegalArgumentException, IllegalStateException {
     final Patient patient = new PatientImpl.Builder()
         .name(name)
         .surname(surname)
@@ -40,7 +40,7 @@ public final class ControllerImpl implements Controller {
 
   @Override
   public void createDoctor(final String name,final String surname,final String codFis,
-      final int age,final String sex,final String specialization) throws IllegalStateException {    
+      final int age,final String sex,final String specialization) throws IllegalArgumentException, IllegalStateException {    
     final Doctor doctor = new DoctorImpl.Builder()
         .name(name)
         .surname(surname)
@@ -113,6 +113,11 @@ public final class ControllerImpl implements Controller {
   @Override
   public List<OperatingRoom> getOperatingRooms() throws IllegalStateException {    
     return hosp.getAllOperatingRooms();    
+  }
+
+  @Override
+  public List<OperatingRoom> getfreeOperatingRooms() throws IllegalStateException {
+    return hosp.getFreeOperatingRooms();
   }
 
   @Override
