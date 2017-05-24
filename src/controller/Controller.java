@@ -32,7 +32,7 @@ public interface Controller {
    * @throws IllegalStateException e
    */
   void createPatient(String name, String surname, String codFis,
-      String sex, String disease, int age, String priority) throws IllegalStateException;
+      String sex, String disease, int age, String priority) throws IllegalArgumentException, IllegalStateException;
 
   /**
    * uses the Model method to dismiss a Patient.
@@ -61,7 +61,7 @@ public interface Controller {
    * @throws IllegalStateException e
    */
   void createDoctor(String name, String surname, String codFis, int age, 
-      String sex, String specialization) throws IllegalStateException;
+      String sex, String specialization) throws IllegalArgumentException, IllegalStateException;
 
   /**
    * uses the Model method to fire a Patient.
@@ -175,6 +175,14 @@ public interface Controller {
    * @throws IllegalStateException e
    */
   List<OperatingRoom> getOperatingRooms() throws IllegalStateException;
+  
+  /**
+   * uses the Model method to return the List of all free Operating Rooms.
+   * 
+   * @return list of operating rooms
+   * @throws IllegalStateException e
+   */
+  List<OperatingRoom> getfreeOperatingRooms() throws IllegalStateException;
   
   /**
    * uses the Model method to update a Patient's log.
