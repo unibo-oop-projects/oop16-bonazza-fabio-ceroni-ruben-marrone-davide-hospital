@@ -23,7 +23,7 @@ public final class DoctorImpl implements Doctor, Serializable {
     private final Sexes sex;
     private final Specializations specialization;
     private final int age;
-    private List<Patient> assignedPatients;
+    private final List<Patient> assignedPatients;
 
     private DoctorImpl(final String name, final String surname, final String codfis, final Sexes sex, final Specializations specialization, final int age,
             final List<Patient> assignedPatients) {
@@ -42,13 +42,13 @@ public final class DoctorImpl implements Doctor, Serializable {
      *
      */
     public static class Builder {
-        private String name;
-        private String surname;
-        private String codfis;
-        private Sexes sex;
-        private Specializations specialization;
-        private int age;
-        private List<Patient> assignedPatients = new ArrayList<>();
+        private String name1;
+        private String surname1;
+        private String codfis1;
+        private Sexes sex1;
+        private Specializations specialization1;
+        private int age1;
+        private final List<Patient> assignedPatients1 = new ArrayList<>();
         /**
          * adds the name.
          * 
@@ -56,7 +56,7 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @return doctor
          */
         public Builder name(final String n) {
-            this.name = n;
+            this.name1 = n;
             return this;
         }
         /**
@@ -66,7 +66,7 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @return doctor
          */
         public Builder surname(final String c) {
-            this.surname = c;
+            this.surname1 = c;
             return this;
         }
         /**
@@ -76,7 +76,7 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @return doctor
          */
         public Builder codfis(final String cf) {
-            this.codfis = cf;
+            this.codfis1 = cf;
             return this;
         }
         /**
@@ -86,7 +86,7 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @return doctor
          */
         public Builder sex(final String s) {
-            this.sex = Sexes.getFromString(s);
+            this.sex1 = Sexes.getFromString(s);
             return this;
         }
         /**
@@ -96,7 +96,7 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @return doctor
          */
         public Builder age(final int a) {
-            this.age = a;
+            this.age1 = a;
             return this;
         }
         /**
@@ -105,7 +105,7 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @return doctor
          */
         public Builder specializ(final String sp) {
-            this.specialization = Specializations.getFromString(sp);
+            this.specialization1 = Specializations.getFromString(sp);
             return this;
         }
         /**
@@ -115,10 +115,10 @@ public final class DoctorImpl implements Doctor, Serializable {
          * @throws IllegalStateException e
          */
         public Doctor build() throws IllegalStateException {
-            if (this.name.isEmpty() || this.surname.isEmpty() || this.codfis.isEmpty() || age < 0) {
+            if (this.name1.isEmpty() || this.surname1.isEmpty() || this.codfis1.isEmpty() || age1 < 0) {
                     throw new IllegalArgumentException("Invalid Input");
             }
-            return new DoctorImpl(this.name, this.surname, this.codfis, this.sex, this.specialization, this.age, this.assignedPatients);
+            return new DoctorImpl(this.name1, this.surname1, this.codfis1, this.sex1, this.specialization1, this.age1, this.assignedPatients1); //NOPMD
         }
     }
     @Override
@@ -187,7 +187,7 @@ public final class DoctorImpl implements Doctor, Serializable {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        DoctorImpl other = (DoctorImpl) obj;
+        final DoctorImpl other = (DoctorImpl) obj;
         if (codfis == null) {
             if (other.codfis != null) {
                 return false;

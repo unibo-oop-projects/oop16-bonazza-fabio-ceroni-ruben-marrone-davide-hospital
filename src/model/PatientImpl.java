@@ -46,24 +46,24 @@ public final class PatientImpl implements Patient, Serializable {
      * builder class.
      */
     public static class Builder {
-        private String name;
-        private String surname;
-        private String codfis;
-        private Sexes sex;
-        private String disease;
-        private String log = "";
-        private int age;
-        private Priorities priority;
-        private boolean isoperated = false; //falso a prescindere quando arriva
-        private final Doctor doctor = null;
-        private final Ward ward = null;
+        private String name1;
+        private String surname1;
+        private String codfis1;
+        private Sexes sex1;
+        private String disease1;
+        private String log1 = "";
+        private int age1;
+        private Priorities priority1;
+        private final boolean isoperated1 = false; //falso a prescindere quando arriva
+        private final Doctor doctor1 = null;
+        private final Ward ward1 = null;
         /**
          * adds the name. 
          * @param n name
          * @return patient
          */
         public Builder name(final String n) {
-            this.name = n;
+            this.name1 = n;
             return this;
         }
         /**
@@ -72,7 +72,7 @@ public final class PatientImpl implements Patient, Serializable {
          * @return patient
          */
         public Builder surname(final String c) {
-            this.surname = c;
+            this.surname1 = c;
             return this;
         }
         /**
@@ -81,7 +81,7 @@ public final class PatientImpl implements Patient, Serializable {
          * @return patient
          */
         public Builder codfis(final String cf) {
-            this.codfis = cf;
+            this.codfis1 = cf;
             return this;
         }
         /**
@@ -90,7 +90,7 @@ public final class PatientImpl implements Patient, Serializable {
          * @return patient
          */
         public Builder sex(final String s) {
-            this.sex = Sexes.getFromString(s);
+            this.sex1 = Sexes.getFromString(s);
             return this;
         }
         /**
@@ -99,7 +99,7 @@ public final class PatientImpl implements Patient, Serializable {
          * @return patient
          */
         public Builder disease(final String d) {
-            this.disease = d;
+            this.disease1 = d;
             return this;
         }
         /**
@@ -108,7 +108,7 @@ public final class PatientImpl implements Patient, Serializable {
          * @return patient
          */
         public Builder log(final String l) {
-            this.log = l;
+            this.log1 = l;
             return this;
         }
         /**
@@ -117,7 +117,7 @@ public final class PatientImpl implements Patient, Serializable {
          * @return patient
          */
         public Builder age(final int a) {
-            this.age = a;
+            this.age1 = a;
             return this;
         }
         /**
@@ -126,20 +126,20 @@ public final class PatientImpl implements Patient, Serializable {
          * @return patient
          */
         public Builder priority(final String p) {
-            this.priority = Priorities.getFromString(p);
+            this.priority1 = Priorities.getFromString(p);
             return this;
         }
         /**
          * Builds the patient.
          * @return Patient
-         * @throws IllegalStateException e
+         * @throws IllegalArgumentException e
          */
         public Patient build() throws IllegalArgumentException {
-            if (this.name.isEmpty() || this.surname.isEmpty() || this.codfis.isEmpty() || disease.isEmpty() || age < 0) { 
+            if (this.name1.isEmpty() || this.surname1.isEmpty() || this.codfis1.isEmpty() || disease1.isEmpty() || age1 < 0) { 
                     throw new IllegalArgumentException("Invalid Input");
             }
-            return new PatientImpl(this.name, this.surname, this.codfis, this.sex, this.disease, this.log, this.age, this.priority, this.isoperated, 
-                    this.doctor, this.ward);
+            return new PatientImpl(this.name1, this.surname1, this.codfis1, this.sex1, this.disease1, this.log1, this.age1, this.priority1, this.isoperated1, //NOPMD
+                    this.doctor1, this.ward1);
         }
     }
     @Override
@@ -227,7 +227,7 @@ public final class PatientImpl implements Patient, Serializable {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        PatientImpl other = (PatientImpl) obj;
+        final PatientImpl other = (PatientImpl) obj;
         if (codfis == null) {
             if (other.codfis != null) {
                 return false;
