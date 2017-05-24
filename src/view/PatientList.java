@@ -36,7 +36,7 @@ public class PatientList extends JFrame {
     public PatientList(final Doctor doctor) {
         JFrame frame = new JFrame();
         frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        frame.setSize(width / 2, height / 2);
+        frame.setSize(width / 4, height / 3);
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
         frame.setTitle("Doctor's information");

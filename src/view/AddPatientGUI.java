@@ -109,8 +109,10 @@ public class AddPatientGUI extends JFrame {
                 JOptionPane.showMessageDialog(frame, "Patient added correctly");
                 frame.dispose();
                 GUI.refreshWaiting();
-            } catch (Exception e) {
-                JOptionPane.showMessageDialog(frame, "Invalid input");
+            } catch (IllegalArgumentException e) {
+                JOptionPane.showMessageDialog(frame, "Dati errati");
+            } catch (IllegalStateException e) {
+                JOptionPane.showMessageDialog(frame, e.getMessage());
             }
         });
 

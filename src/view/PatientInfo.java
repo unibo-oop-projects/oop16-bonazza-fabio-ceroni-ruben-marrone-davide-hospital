@@ -173,9 +173,13 @@ public class PatientInfo extends JFrame {
         });
         JButton dismiss = new JButton("Dismiss patient");
         dismiss.addActionListener(a -> {
-            GUI.dismissPatient(patient);
-            GUI.refreshWaiting();
-            frame.dispose();
+            try {
+                GUI.dismissPatient(patient);
+                GUI.refreshWaiting();
+                frame.dispose();
+            } catch (IllegalStateException e) {
+                JOptionPane.showMessageDialog(frame, "Patient is being currently operated");
+            }
         });
         if (waiting) {
             JButton treatPatient = new JButton("Treat patient");

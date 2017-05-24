@@ -16,6 +16,7 @@ import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
@@ -133,13 +134,13 @@ public class GUI extends JFrame implements ActionListener {
             try {
                 controller.load(fc.getSelectedFile().toString()); //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<    exceptions to be handled
             } catch (FileNotFoundException e) {
-               System.out.println("File not found");
+                JOptionPane.showMessageDialog(frame, "File not found");
             } catch (ClassNotFoundException e) {
-                System.out.println("Class not found");
+                JOptionPane.showMessageDialog(frame, "Class not found");
             } catch (IOException e) {
-                System.out.println("IO Exception");
-            } catch (Exception e) {
-               System.out.println("Other Exceptions");
+                JOptionPane.showMessageDialog(frame, "I/O Error");
+            } catch (NullPointerException e) {
+                //Filechooser was closed with no file selected.
             }
         } else if (event.getSource() == save) {
             JFileChooser fc = new JFileChooser();
@@ -148,10 +149,9 @@ public class GUI extends JFrame implements ActionListener {
                 controller.save(fc.getSelectedFile().toString());
             } catch (IOException e) {
                 System.out.println("IO Exception");
-            } catch (Exception e) {
-                System.out.println("Saving cancelled");
+            } catch (NullPointerException e) {
+                //saving aborted
             }
-            System.out.println(fc.getSelectedFile().toString());
         } else if (event.getSource() == waitPat) {
             this.refreshWait();
         } else if (event.getSource() == doctors) {
@@ -266,27 +266,27 @@ public class GUI extends JFrame implements ActionListener {
         hosPat.doClick();
     }
     /**
-     * 
-     * @param name nome.
-     * @param surname cognome.
-     * @param codFis codice fiscale.
-     * @param sex sesso.
-     * @param disease malattia.
-     * @param age età.
-     * @param priority priorità.
-     * @throws IllegalStateException exception.
+     *
+     * @param name        name.
+     * @param surname     surname.
+     * @param codFis      fiscal number.
+     * @param sex         sex.
+     * @param disease     disease.
+     * @param age         age.
+     * @param priority    priorità.
+     * @throws IllegalStateException      if patient already exists.
+     * @throws IllegalArgumentException   if arguments are invalid.
      */
     public static void createPatient(final String name, final String surname, final String codFis, final String sex,
-                                     final String disease, final int age, final String priority) throws IllegalStateException {
+                                     final String disease, final int age, final String priority) throws IllegalStateException, IllegalArgumentException {
         controller.createPatient(name, surname, codFis, sex, disease, age, priority);
     }
-    /**
-     * uses the Model method to dismiss a Patient.
+    /**.
      * 
-     * @param patient
-     *          the Patient to dismiss
+     * @param patient   the patient to dismiss.
+     * @throws IllegalStateException    exception is thrown if patient is being operated, meaning he can't be removed.
      */
-    public static void dismissPatient(final Patient patient) {
+    public static void dismissPatient(final Patient patient) throws IllegalStateException {
         controller.dismissPatient(patient);
     }
     /**
