@@ -35,7 +35,7 @@ public class OperatingRoomImpl implements OperatingRoom, Serializable {
 
       if (patient.isBeingOperated()) {
           throw new IllegalStateException("Patient is already being operated.");
-      } else if (patient.getDoctor().inSurgery()) {
+      } else if (patient.getDoctor().isInSurgery()) {
           throw new IllegalStateException("Doctor is already operating.");
       } else if (this.patient != null) {
           throw new IllegalStateException("Room is not empty.");
