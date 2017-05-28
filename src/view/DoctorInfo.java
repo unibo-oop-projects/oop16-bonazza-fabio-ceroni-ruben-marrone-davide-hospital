@@ -111,7 +111,7 @@ public class DoctorInfo extends JFrame {
                 frame.dispose();
                 GUI.refreshDoctors();
             } catch (Exception e) {
-                JOptionPane.showMessageDialog(frame, "Doctor still has patients");
+                JOptionPane.showMessageDialog(frame, e.getMessage());
             }
         });
 
@@ -139,7 +139,6 @@ public class DoctorInfo extends JFrame {
         center.add(age);
         center.add(sex);
         center.add(spec);
-        //south.add(new JSeparator(SwingConstants.HORIZONTAL));
 
         frame.setVisible(true);
     }

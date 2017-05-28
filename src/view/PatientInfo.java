@@ -181,7 +181,7 @@ public class PatientInfo extends JFrame {
                 GUI.refreshWaiting();
                 frame.dispose();
             } catch (IllegalStateException e) {
-                JOptionPane.showMessageDialog(frame, "Patient is being currently operated");
+                JOptionPane.showMessageDialog(frame, e.getMessage());
             }
         });
         if (waiting) {

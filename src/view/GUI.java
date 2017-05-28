@@ -28,7 +28,6 @@ import model.Doctor;
 import model.OperatingRoom;
 import model.Patient;
 import model.Ward;
-import util.Enums;
 
 /**
  * 
@@ -51,18 +50,17 @@ public class GUI extends JFrame implements ActionListener {
     private final int gridWidth = 1;
     private final Float font = 25.0f;
     private final Float font2 = 15.0f;
-    private final int wardRooms = 20;
+    //private final int wardRooms = 20;
     private final Color orange = new Color(180, 80, 220);
     private final Color green = new Color(30, 140, 30);
-    /**
-     * Controller.
-     */
-    private static ControllerImpl controller = new ControllerImpl();
 
-    /**
-     * Costruttore.
-     */
-    public GUI() {
+    private static ControllerImpl controller;
+/**
+ * 
+ * @param c the controller of the application.
+ */
+    public GUI(final ControllerImpl c) {
+        controller = c;
         frame = new JFrame();
         frame.setDefaultCloseOperation(EXIT_ON_CLOSE);
         frame.setSize(width / 2, height / 2);
@@ -110,32 +108,21 @@ public class GUI extends JFrame implements ActionListener {
         box.add(doctors);
         box.add(hosPat);
         box.add(opRooms);
+        //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<to be removed
+        /*
         for (String elem : Enums.WardTypes.getWardNames()) {
             controller.createWard(elem, wardRooms);
         }
-        /*
-        controller.createWard(Enums.WardTypes.MEDICINE.getNome(), wardRooms);
-        controller.createWard(Enums.WardTypes.GINECOLOGY.getNome(), wardRooms);
-        controller.createWard(Enums.WardTypes.CARDIOLOGY.getNome(), wardRooms);
-        controller.createWard(Enums.WardTypes.ORTOPEDICS.getNome(), wardRooms);
-        controller.createWard(Enums.WardTypes.PEDIATRICS.getNome(), wardRooms);*/
         controller.createOperatingRoom("Sala 1");
-        controller.createOperatingRoom("Sala 2");
+        controller.createOperatingRoom("Sala 2");*/
 
         frame.setVisible(true);
     }
-
-    /**
-     * 
-     * @param args parametro.
-     */
+    /*
     public static void main(final  String[] args) {
         new GUI();
-    }
+    }*/
 
-    /* (non-Javadoc)
-     * @see view.GUI#actionPerformed(java.awt.event.ActionEvent)
-     */
     @Override
     public void actionPerformed(final ActionEvent event) {
         if (event.getSource() == addPatient) {
@@ -370,22 +357,23 @@ public class GUI extends JFrame implements ActionListener {
     }
     /**
      * 
-     * @param name nome.
-     * @param surname cognome.
-     * @param codFis codice fiscale.
-     * @param sex sesso.
-     * @param age età.
-     * @param specialization specializzazione.
-     * @throws IllegalStateException exception.
+     * @param name name.
+     * @param surname surname.
+     * @param codFis fiscal number.
+     * @param sex sex.
+     * @param age age.
+     * @param specialization specialization.
+     * @throws IllegalStateException doctor already exists.
+     * @throws IllegalArgumentException input is not correct.
      */
     public static void createDoctor(final String name, final String surname, final String codFis, final String sex,
-                                    final int age, final String specialization) throws IllegalStateException {
+                                    final int age, final String specialization) throws IllegalStateException, IllegalArgumentException {
         controller.createDoctor(name, surname, codFis, age, sex, specialization);
     }
     /**
      * 
      * @param doctor doctor.
-     * @throws IllegalStateException exception.
+     * @throws IllegalStateException if the doctor still has assigned patients.
      */
     public static void fireDoctor(final Doctor doctor) throws IllegalStateException {
         controller.fireDoctor(doctor);
@@ -401,7 +389,7 @@ public class GUI extends JFrame implements ActionListener {
     }
     /**
      * 
-     * @return wards.
+     * @return list of all wards.
      * @throws IllegalStateException exception
      */
     public static List<Ward> getWards() throws IllegalStateException {
@@ -409,16 +397,8 @@ public class GUI extends JFrame implements ActionListener {
     }
     /**
      * 
-     * @return returns a list of all operating rooms.
-     * @throws IllegalStateException exception if no operatong rooms are present.
-     */
-    public static List<OperatingRoom> getOperatingRooms() {
-        return controller.getOperatingRooms();
-    }
-    /**
-     * 
      * @return returns a list of all free operating rooms.
-     * @throws IllegalStateException exception if no operatong rooms are present.
+     * @throws IllegalStateException if there are no free operating rooms.
      */
     public static List<OperatingRoom> getFreeOperatingRooms() {
         return controller.getfreeOperatingRooms();
@@ -427,18 +407,16 @@ public class GUI extends JFrame implements ActionListener {
      * 
      * @param patient   patient who starts surgery.
      * @param room      romm in which he's being operatoed
+     * @throws IllegalStateException if patient or room don't exist.
      */
-    public static void startOperation(final Patient patient, final OperatingRoom room) {
+    public static void startOperation(final Patient patient, final OperatingRoom room) throws IllegalStateException {
         controller.startOperation(patient, room);
     }
     /**
-     * @param patient
-     *    the Patient to assign
-     * @param doctor
-     *    the Doctor to whom the Patient is assigned
-     * @param ward
-     *    the Ward in which the Patient will be placed
-     * @throws IllegalStateException e
+     * @param patient the Patient to assign
+     * @param doctor  the Doctor to whom the Patient is assigned
+     * @param ward    the Ward in which the Patient will be placed
+     * @throws IllegalStateException if arguments are not valid.
      */
     public static void assignPatient(final Patient patient, final Doctor doctor, final Ward ward) throws IllegalStateException {
         controller.assignPatient(patient, doctor, ward);

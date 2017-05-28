@@ -39,7 +39,8 @@ public class PatientList extends JFrame {
         frame.setSize(width / 4, height / 3);
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
-        frame.setTitle("Doctor's information");
+        frame.setTitle("Doctor's patients");
+        frame.setMinimumSize(frame.getSize());
 
         JPanel canvas = new JPanel();
         canvas.setLayout(new BoxLayout(canvas, BoxLayout.PAGE_AXIS));

@@ -45,6 +45,7 @@ public class AddPatientGUI extends JFrame {
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
         frame.setTitle("Insert patient info");
+        frame.setMinimumSize(frame.getSize());
 
         //Panels
         JPanel canvas = new JPanel();
@@ -109,8 +110,10 @@ public class AddPatientGUI extends JFrame {
                 JOptionPane.showMessageDialog(frame, "Patient added correctly");
                 frame.dispose();
                 GUI.refreshWaiting();
+            } catch (NumberFormatException e) {
+                    JOptionPane.showMessageDialog(frame, "Invalid age");
             } catch (IllegalArgumentException e) {
-                JOptionPane.showMessageDialog(frame, "Dati errati");
+                JOptionPane.showMessageDialog(frame, e.getMessage());
             } catch (IllegalStateException e) {
                 JOptionPane.showMessageDialog(frame, e.getMessage());
             }

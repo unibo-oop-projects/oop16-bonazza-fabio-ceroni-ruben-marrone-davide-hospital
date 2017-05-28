@@ -46,6 +46,7 @@ public class AddDoctorGUI extends JFrame {
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
         frame.setTitle("Insert doctor info");
+        frame.setMinimumSize(frame.getSize());
 
         //Panels
         JPanel canvas = new JPanel();
@@ -93,16 +94,24 @@ public class AddDoctorGUI extends JFrame {
         //confirm button
         JButton confirm = new JButton("Confirm");
         confirm.addActionListener(a -> {
-            name = textName.getText();
-            surname = textSurname.getText();
-            codFis = textCodFis.getText();
-            sex = textSex.getSelectedItem().toString();
-            specialization = textSpecialization.getSelectedItem().toString();
-            age = Integer.parseInt(textAge.getText());
-            GUI.createDoctor(name, surname, codFis, sex, age, specialization);
-            JOptionPane.showMessageDialog(frame, "Doctor added correctly");
-            frame.dispose();
-            GUI.refreshDoctors();
+            try {
+                name = textName.getText();
+                surname = textSurname.getText();
+                codFis = textCodFis.getText();
+                sex = textSex.getSelectedItem().toString();
+                specialization = textSpecialization.getSelectedItem().toString();
+                age = Integer.parseInt(textAge.getText());
+                GUI.createDoctor(name, surname, codFis, sex, age, specialization);
+                JOptionPane.showMessageDialog(frame, "Doctor added correctly");
+                frame.dispose();
+                GUI.refreshDoctors();
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(frame, "Invalid age");
+            } catch (IllegalStateException e) {
+                JOptionPane.showMessageDialog(frame, e.getMessage());
+            } catch (IllegalArgumentException e) {
+                JOptionPane.showMessageDialog(frame, e.getMessage());
+            }
         });
 
         //adding componets to respective panels

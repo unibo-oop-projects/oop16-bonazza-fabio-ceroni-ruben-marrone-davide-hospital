@@ -41,6 +41,7 @@ public class OperatePatient extends JFrame {
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
         frame.setTitle("Assign patient to an operating room");
+        frame.setMinimumSize(frame.getSize());
 
         JPanel canvas = new JPanel();
         canvas.setLayout(new FlowLayout());
@@ -57,15 +58,16 @@ public class OperatePatient extends JFrame {
                 rooms.addItem(r);
             });
         } catch (IllegalStateException e) {
+            //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
             frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
-            JOptionPane.showMessageDialog(frame, "eccezione in operate");
+            JOptionPane.showMessageDialog(frame, e.getMessage());
         }
 
         JButton confirm = new JButton("Confirm");
         confirm.addActionListener(a -> {
             try {
                 GUI.startOperation(patient, (OperatingRoom) rooms.getSelectedItem());
-                PatientInfo.refreshData();
+                PatientInfo.refreshData(); //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                 frame.dispose();
             } catch (IllegalStateException e) {
                 JOptionPane.showMessageDialog(frame, e.getMessage());
