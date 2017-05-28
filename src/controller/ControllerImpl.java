@@ -28,17 +28,17 @@ public final class ControllerImpl implements Controller {
     public void createPatient(final String name,final String surname,final String codFis,
         final String sex,final String disease,final int age,final String priority) 
             throws IllegalArgumentException, IllegalStateException {
-      final Patient patient = new PatientImpl.Builder()
-          .name(name)
-          .surname(surname)
-          .codfis(codFis)
-          .sex(sex)
-          .disease(disease)
-          .age(age)
-          .priority(priority)
-          .build();
-      
-      hosp.addPatient(patient);
+        final Patient patient = new PatientImpl.Builder()
+            .name(name)
+            .surname(surname)
+            .codfis(codFis)
+            .sex(sex)
+            .disease(disease)
+            .age(age)
+            .priority(priority)
+            .build();
+        
+        hosp.addPatient(patient);
     }
   
     @Override
