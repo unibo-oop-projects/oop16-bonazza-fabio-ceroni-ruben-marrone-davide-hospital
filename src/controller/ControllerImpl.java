@@ -13,13 +13,17 @@ import model.*;
  *  Controller implementation.
  */
 public final class ControllerImpl implements Controller {
-  
-    private Model hosp;
+
+    private static final Controller SINGLETON = new ControllerImpl();
+    private Model hosp = new Hospital();
     
-    public ControllerImpl(final Model model) {
-        this.hosp = model;
+    private ControllerImpl() {
     }
-  
+
+    public static Controller getController() {
+        return SINGLETON;
+    }
+
     @Override
     public void createPatient(final String name,final String surname,final String codFis,
         final String sex,final String disease,final int age,final String priority) 
