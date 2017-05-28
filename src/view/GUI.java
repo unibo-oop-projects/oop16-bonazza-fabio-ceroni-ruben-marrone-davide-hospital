@@ -23,7 +23,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
 import javax.swing.SwingConstants;
 
-import controller.ControllerImpl;
+import controller.Controller;
 import model.Doctor;
 import model.OperatingRoom;
 import model.Patient;
@@ -54,12 +54,12 @@ public class GUI extends JFrame implements ActionListener {
     private final Color orange = new Color(180, 80, 220);
     private final Color green = new Color(30, 140, 30);
 
-    private static ControllerImpl controller;
+    private static Controller controller;
 /**
  * 
  * @param c the controller of the application.
  */
-    public GUI(final ControllerImpl c) {
+    public GUI(final Controller c) {
         controller = c;
         frame = new JFrame();
         frame.setDefaultCloseOperation(EXIT_ON_CLOSE);
