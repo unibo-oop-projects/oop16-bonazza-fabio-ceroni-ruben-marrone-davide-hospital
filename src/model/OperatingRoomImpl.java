@@ -22,7 +22,7 @@ public class OperatingRoomImpl implements OperatingRoom, Serializable {
   public OperatingRoomImpl(final String name) throws IllegalArgumentException {
 
       if (name.isEmpty()) {
-        throw new IllegalArgumentException("Name cannot be empty");
+          throw new IllegalArgumentException("Name cannot be empty");
       }
       this.name = name;
       this.patient = null;
@@ -33,16 +33,18 @@ public class OperatingRoomImpl implements OperatingRoom, Serializable {
   @Override
   public void addPatient(final Patient patient) throws IllegalStateException {
 
-      if (this.patient == null && !patient.isBeingOperated()) {
+      if (patient.isBeingOperated()) {
+          throw new IllegalStateException("Patient is already being operated.");
+      } else if (patient.getDoctor().inSurgery()) {
+          throw new IllegalStateException("Doctor is already operating.");
+      } else if (this.patient != null) {
+          throw new IllegalStateException("Room is not empty.");
+      } else {
           patient.setOperated(true);
+          patient.getDoctor().setSurgery(true);
           this.patient = patient;
           this.doctor = this.patient.getDoctor();
-      } else if (patient.isBeingOperated()) {
-          throw new IllegalStateException("Patient is already being operated.");
-      } else {
-          throw new IllegalStateException("Room is not empty.");
       }
-
   }
 
   @Override
@@ -52,6 +54,7 @@ public class OperatingRoomImpl implements OperatingRoom, Serializable {
           throw new IllegalStateException("Room is empty.");
       } else {
           this.patient.setOperated(false);
+          this.doctor.setSurgery(false);
           this.patient = null;
           this.doctor = null;
       }
