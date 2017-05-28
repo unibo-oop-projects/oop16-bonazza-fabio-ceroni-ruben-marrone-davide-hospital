@@ -97,7 +97,7 @@ public class PatientInfo extends JFrame {
         labelDoctor.setFont(labelPriority.getFont().deriveFont(font));
         labelDoctor.setAlignmentX(Component.RIGHT_ALIGNMENT);
 
-        JLabel labelOperated = new JLabel("Is being operated: ");
+        JLabel labelOperated = new JLabel("Under surgery: ");
         labelOperated.setFont(labelOperated.getFont().deriveFont(font));
         labelOperated.setAlignmentX(Component.RIGHT_ALIGNMENT);
 

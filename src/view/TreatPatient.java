@@ -56,7 +56,7 @@ public class TreatPatient extends JFrame {
         confirm.addActionListener(a -> {
             try {
                 GUI.assignPatient(patient, (Doctor) doctor.getSelectedItem(), (Ward) ward.getSelectedItem());
-                GUI.refreshWaiting();
+                GUI.refreshHospitalPatients();
                 frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
                 PatientInfo.close();
             } catch (IllegalStateException e) {
