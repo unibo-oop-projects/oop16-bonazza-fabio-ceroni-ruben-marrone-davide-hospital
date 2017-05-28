@@ -133,6 +133,9 @@ public class GUI extends JFrame implements ActionListener {
         new GUI();
     }
 
+    /* (non-Javadoc)
+     * @see view.GUI#actionPerformed(java.awt.event.ActionEvent)
+     */
     @Override
     public void actionPerformed(final ActionEvent event) {
         if (event.getSource() == addPatient) {
@@ -144,6 +147,7 @@ public class GUI extends JFrame implements ActionListener {
             fc.showOpenDialog(this);
             try {
                 controller.load(fc.getSelectedFile().toString()); //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<    exceptions to be handled
+                this.refreshWait();
             } catch (FileNotFoundException e) {
                 JOptionPane.showMessageDialog(frame, "File not found");
             } catch (ClassNotFoundException e) {
@@ -263,13 +267,14 @@ public class GUI extends JFrame implements ActionListener {
             controller.getWards().forEach(w -> {
                 center.add(new JLabel());
                 center.add(new JSeparator(SwingConstants.HORIZONTAL));
-                JLabel l = new JLabel("-- " + w.getName() + " --");
+                JLabel l = new JLabel(w.toString());
                 l.setFont(l.getFont().deriveFont(font));
                 center.add(l);
                 center.add(new JSeparator(SwingConstants.HORIZONTAL));
-                w.getPatients().forEach(p -> {
+                w.getOccupiedRooms().forEach((n, p) -> {
                     center.add(new JLabel("Name: " + p.getName()));
                     center.add(new JLabel("Surname: " + p.getSurname()));
+                    center.add(new JLabel("Room: " + n.toString()));
                     JButton info = new JButton("View info");
                     info.addActionListener(b -> new PatientInfo(p, false));
                     center.add(info);
@@ -316,6 +321,10 @@ public class GUI extends JFrame implements ActionListener {
                         this.refreshOpRooms();
                     });
                     center.add(remove);
+                    JButton info = new JButton("View patient's info");
+                    info.addActionListener(a -> {
+                        new PatientInfo(r.getPatient(), false);
+                    });
                 } else {
                     center.add(new JLabel("Available for use"));
                 }

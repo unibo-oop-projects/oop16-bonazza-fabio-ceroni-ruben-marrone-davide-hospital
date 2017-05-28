@@ -22,6 +22,7 @@ public class DoctorImplTest {
     
     private Patient p;
     private Doctor d;
+    private Doctor d2;
     private List<Patient> l = new ArrayList<>();
     @Before
     public void setUp() throws Exception {
@@ -39,6 +40,14 @@ public class DoctorImplTest {
                  .surname("Conti")
                  .age(34)
                  .codfis("fdfg")
+                 .sex("Other")
+                 .specializ("Oncologist")
+                 .build();
+         d2 = new DoctorImpl.Builder()
+                 .name("Carlo")
+                 .surname("Conti")
+                 .age(34)
+                 .codfis("fdffg")
                  .sex("Other")
                  .specializ("Oncologist")
                  .build();
@@ -81,7 +90,8 @@ public class DoctorImplTest {
         /*exception.expect(IllegalStateException.class);
         exception.expectMessage("No assigned Patients");*/
         l = d.getAssignedPatients();
-        assertEquals(null, l);
+        List<Patient> l2 = new ArrayList<>();
+        assertEquals(l2, l);
         d.assignPatient(p);
         l = d.getAssignedPatients();
         assertTrue(l.contains(p));
@@ -106,10 +116,17 @@ public class DoctorImplTest {
         l = d.getAssignedPatients();
         assertTrue(l.contains(p));
     }
+    @Test
+    public final void testSurgery() {
+        assertFalse(d.isInSurgery());
+        d.setSurgery(true);
+        assertTrue(d.isInSurgery());
+    }
 
     @Test
     public final void testEqualsObject() {
-        assertEquals(true, d.equals(d));
+        assertTrue(d.equals(d));
+        assertFalse(d.equals(d2));
     }
     @Test
     public final void testToString() {

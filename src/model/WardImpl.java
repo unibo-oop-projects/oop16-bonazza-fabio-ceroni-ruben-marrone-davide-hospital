@@ -65,14 +65,6 @@ public final class WardImpl implements Ward, Serializable {
             .filter(r -> r.getValue() == null)
             .limit(1)
             .forEach(r -> r.setValue(p));
-        /*
-        for (final Entry<Integer, Patient> elem : rooms.entrySet()) {
-            if (elem.getValue() == null) { //se � libera inserisco
-                elem.setValue(p);
-                break; //non mi convince molto
-            }
-        }
-        */
     }
     @Override
     public void removePatient(final Patient p) throws IllegalStateException {
