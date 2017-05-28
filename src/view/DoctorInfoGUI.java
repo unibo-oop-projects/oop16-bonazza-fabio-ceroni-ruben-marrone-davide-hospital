@@ -78,10 +78,10 @@ public class DoctorInfoGUI extends JFrame {
         JButton fireDoctor = fac.createButton("Fire Doctor");
         fireDoctor.addActionListener(a -> {
             try {
-                GUI.fireDoctor(doctor);
+                MainGUI.fireDoctor(doctor);
                 JOptionPane.showMessageDialog(frame, "Doctor fired");
                 frame.dispose();
-                GUI.refreshDoctors();
+                MainGUI.refreshDoctors();
             } catch (Exception e) {
                 JOptionPane.showMessageDialog(frame, e.getMessage());
             }

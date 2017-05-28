@@ -7,7 +7,7 @@ import controller.ControllerImpl;
 import model.Hospital;
 import model.Model;
 import util.Enums;
-import view.GUI;
+import view.MainGUI;
 
 /**
  * 
@@ -36,6 +36,6 @@ public final class Application {
     public static void main(final String[] args) {
         final Controller c = ControllerImpl.getController();
         initialize(c);
-        new GUI(c);
+        new MainGUI(c);
     }
 }

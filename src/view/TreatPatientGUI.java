@@ -44,18 +44,18 @@ public class TreatPatientGUI extends JFrame {
         frame.add(canvas);
 
         JComboBox<Doctor> doctor = new JComboBox<Doctor>();
-        GUI.getDoctors().forEach(d -> {
+        MainGUI.getDoctors().forEach(d -> {
             doctor.addItem(d);
         });
         JComboBox<Ward> ward = new JComboBox<Ward>();
-        GUI.getWards().forEach(w -> {
+        MainGUI.getWards().forEach(w -> {
             ward.addItem(w);
         });
         JButton confirm = fac.createButton("Confirm");
         confirm.addActionListener(a -> {
             try {
-                GUI.assignPatient(patient, (Doctor) doctor.getSelectedItem(), (Ward) ward.getSelectedItem());
-                GUI.refreshHospitalPatients();
+                MainGUI.assignPatient(patient, (Doctor) doctor.getSelectedItem(), (Ward) ward.getSelectedItem());
+                MainGUI.refreshHospitalPatients();
                 frame.dispose();
                 //frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
                 PatientInfoGUI.close();

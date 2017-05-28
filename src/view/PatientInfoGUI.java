@@ -130,8 +130,8 @@ public class PatientInfoGUI extends JFrame {
         JButton dismiss = fac.createButton("Dismiss patient");
         dismiss.addActionListener(a -> {
             try {
-                GUI.dismissPatient(patient);
-                GUI.refreshWaiting();
+                MainGUI.dismissPatient(patient);
+                MainGUI.refreshWaiting();
                 frame.dispose();
             } catch (IllegalStateException e) {
                 JOptionPane.showMessageDialog(frame, e.getMessage());
@@ -151,7 +151,7 @@ public class PatientInfoGUI extends JFrame {
             JButton operate = fac.createButton("Assign operating room");
             operate.addActionListener(a -> {
                 try {
-                    GUI.getFreeOperatingRooms();
+                    MainGUI.getFreeOperatingRooms();
                     new OperatePatientGUI(patient);
                 } catch (IllegalStateException e) {
                     JOptionPane.showMessageDialog(frame, e.getMessage());

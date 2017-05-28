@@ -97,10 +97,10 @@ public class AddPatientGUI extends JFrame {
                 disease = textDisease.getText();
                 age = Integer.parseInt(textAge.getText());
                 priority = textPriority.getSelectedItem().toString();
-                GUI.createPatient(name, surname, codFis, sex, disease, age, priority);
+                MainGUI.createPatient(name, surname, codFis, sex, disease, age, priority);
                 JOptionPane.showMessageDialog(frame, "Patient added correctly");
                 frame.dispose();
-                GUI.refreshWaiting();
+                MainGUI.refreshWaiting();
             } catch (NumberFormatException e) {
                     JOptionPane.showMessageDialog(frame, "Invalid age");
             } catch (IllegalArgumentException e) {

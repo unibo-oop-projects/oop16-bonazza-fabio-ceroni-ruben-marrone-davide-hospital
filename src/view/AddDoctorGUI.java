@@ -91,10 +91,10 @@ public class AddDoctorGUI extends JFrame {
                 sex = textSex.getSelectedItem().toString();
                 age = Integer.parseInt(textAge.getText());
                 spec = textSpec.getSelectedItem().toString();
-                GUI.createDoctor(name, surname, codFis, sex, age, spec);
+                MainGUI.createDoctor(name, surname, codFis, sex, age, spec);
                 JOptionPane.showMessageDialog(frame, "Doctor added correctly");
                 frame.dispose();
-                GUI.refreshWaiting();
+                MainGUI.refreshWaiting();
             } catch (NumberFormatException e) {
                     JOptionPane.showMessageDialog(frame, "Invalid age");
             } catch (IllegalArgumentException e) {

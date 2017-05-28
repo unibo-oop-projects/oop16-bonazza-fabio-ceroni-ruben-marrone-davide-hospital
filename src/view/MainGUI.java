@@ -29,7 +29,7 @@ import model.Ward;
  * Main Gui, which opens all the others and gets called by Application.
  *
  */
-public class GUI extends JFrame implements ActionListener {
+public class MainGUI extends JFrame implements ActionListener, MainGUIInterface {
     /**
      * serialVersionUID to allow to save and load files.
      */
@@ -53,7 +53,7 @@ public class GUI extends JFrame implements ActionListener {
 /**
  * @param c the controller of the application.
  */
-    public GUI(final Controller c) {
+    public MainGUI(final Controller c) {
         controller = c;
         frame = new JFrame();
         frame.setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -99,6 +99,9 @@ public class GUI extends JFrame implements ActionListener {
         panel.add(opRooms);
         frame.setVisible(true);
     }
+    /* (non-Javadoc)
+     * @see view.MainGUIInterface#actionPerformed(java.awt.event.ActionEvent)
+     */
     @Override
     public void actionPerformed(final ActionEvent event) {
         if (event.getSource() == addPatient) {

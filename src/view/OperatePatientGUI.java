@@ -51,7 +51,7 @@ public class OperatePatientGUI extends JFrame {
         JComboBox<OperatingRoom> rooms = new JComboBox<OperatingRoom>();
         canvas.add(rooms);
         try {
-            GUI.getFreeOperatingRooms().forEach(r -> {
+            MainGUI.getFreeOperatingRooms().forEach(r -> {
                 rooms.addItem(r);
             });
         } catch (IllegalStateException e) {
@@ -63,7 +63,7 @@ public class OperatePatientGUI extends JFrame {
         JButton confirm = fac.createButton("Confirm");
         confirm.addActionListener(a -> {
             try {
-                GUI.startOperation(patient, (OperatingRoom) rooms.getSelectedItem());
+                MainGUI.startOperation(patient, (OperatingRoom) rooms.getSelectedItem());
                 PatientInfoGUI.refreshData(); //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                 frame.dispose();
                 PatientInfoGUI.close();
