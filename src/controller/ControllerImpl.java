@@ -14,13 +14,13 @@ import model.*;
  */
 public final class ControllerImpl implements Controller {
 
-    private static final Controller SINGLETON = new ControllerImpl();
+    private static final ControllerImpl SINGLETON = new ControllerImpl();
     private Model hosp = new Hospital();
     
     private ControllerImpl() {
     }
 
-    public static Controller getController() {
+    public static ControllerImpl getController() {
         return SINGLETON;
     }
 
