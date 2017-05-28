@@ -61,27 +61,36 @@ public final class WardImpl implements Ward, Serializable {
         if (this.getOccupiedRooms().size() == numRooms) {
             throw new IllegalStateException("Ward is full");
         }
+        rooms.entrySet()
+            .stream()
+            .filter(r -> r.getValue() == null)
+            .limit(1)
+            .forEach(r -> r.setValue(p));
+        /*
         for (final Entry<Integer, Patient> elem : rooms.entrySet()) {
             if (elem.getValue() == null) { //se � libera inserisco
                 elem.setValue(p);
                 break; //non mi convince molto
             }
         }
+        */
     }
     @Override
     public void removePatient(final Patient p) throws IllegalStateException {
         if (!rooms.containsValue(p)) {
             throw new IllegalStateException("Patient isn't present");
         }
-        for (final Entry<Integer, Patient> elem : rooms.entrySet()) {
-            if (elem.getValue() != null && elem.getValue().equals(p)) {
-                elem.setValue(null);
-            }
-        }
+        rooms.entrySet()
+        .stream()
+        .filter(r -> r.getValue() == p)
+        .limit(1)
+        .forEach(r -> r.setValue(null));
     }
     @Override
     public List<Patient> getPatients() {
-        return this.getOccupiedRooms().values().stream()
+        return this.getOccupiedRooms()
+                .values()
+                .stream()
                 .collect(Collectors.toList());
     }
     @Override
