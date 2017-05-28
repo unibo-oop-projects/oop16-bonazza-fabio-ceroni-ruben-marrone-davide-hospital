@@ -200,8 +200,8 @@ public interface Controller {
      * 
      * @param file
      *    the file on which to save the hospital
-     * @throws IOException
-     * @throws FileNotFoundException
+     * @throws IOException e
+     * @throws FileNotFoundException e
      */
     void save(String file) throws FileNotFoundException, IOException;
     
@@ -210,9 +210,9 @@ public interface Controller {
      * 
      * @param file
      *    the file from which to load the hospital
-     * @throws IOException 
-     * @throws FileNotFoundException 
-     * @throws ClassNotFoundException 
+     * @throws IOException e
+     * @throws FileNotFoundException e
+     * @throws ClassNotFoundException e
      */
     void load(String file) throws FileNotFoundException, IOException, ClassNotFoundException;
 
