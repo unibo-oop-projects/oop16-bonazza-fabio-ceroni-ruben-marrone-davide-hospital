@@ -24,9 +24,10 @@ public final class DoctorImpl implements Doctor, Serializable {
     private final Specializations specialization;
     private final int age;
     private final List<Patient> assignedPatients;
+    private boolean inSurgery;
 
     private DoctorImpl(final String name, final String surname, final String codfis, final Sexes sex, final Specializations specialization, final int age,
-            final List<Patient> assignedPatients) {
+            final List<Patient> assignedPatients, final boolean inSurgery) {
         super();
         this.name = name;
         this.surname = surname;
@@ -35,6 +36,7 @@ public final class DoctorImpl implements Doctor, Serializable {
         this.specialization = specialization;
         this.age = age;
         this.assignedPatients = assignedPatients;
+        this.inSurgery = inSurgery;
     }
     /**
      * 
@@ -49,6 +51,7 @@ public final class DoctorImpl implements Doctor, Serializable {
         private Specializations specialization1;
         private int age1;
         private final List<Patient> assignedPatients1 = new ArrayList<>();
+        private final boolean inSurgery = false;
         /**
          * adds the name.
          * 
@@ -118,7 +121,7 @@ public final class DoctorImpl implements Doctor, Serializable {
             if (this.name1.isEmpty() || this.surname1.isEmpty() || this.codfis1.isEmpty() || age1 < 0) {
                     throw new IllegalArgumentException("Invalid Input");
             }
-            return new DoctorImpl(this.name1, this.surname1, this.codfis1, this.sex1, this.specialization1, this.age1, this.assignedPatients1); //NOPMD
+            return new DoctorImpl(this.name1, this.surname1, this.codfis1, this.sex1, this.specialization1, this.age1, this.assignedPatients1, this.inSurgery); //NOPMD
         }
     }
     @Override
@@ -197,5 +200,13 @@ public final class DoctorImpl implements Doctor, Serializable {
     @Override
     public String toString() {
         return this.name + " " + this.surname + ": " + this.getSpecialization() + ", Code: " + this.codfis;
+    }
+    @Override
+    public boolean isInSurgery() {
+        return this.inSurgery;
+    }
+    @Override
+    public void setSurgery(final boolean s) {
+        this.inSurgery = s;
     }
 }
