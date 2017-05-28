@@ -34,8 +34,7 @@ public final class Application {
      * @param args args
      */
     public static void main(final String[] args) {
-        final Model m = new Hospital();
-        final Controller c = new ControllerImpl(m);
+        final Controller c = ControllerImpl.getController();
         initialize(c);
         final GUI g = new GUI(c);
     }
