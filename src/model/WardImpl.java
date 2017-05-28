@@ -4,7 +4,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 import util.Enums.WardTypes;
@@ -36,7 +35,7 @@ public final class WardImpl implements Ward, Serializable {
         }
         this.name = WardTypes.getFromString(name);
         this.numRooms = numRooms;
-        for (int i = 0; i <= numRooms; i++) {
+        for (int i = 1; i <= numRooms; i++) {
             rooms.put(i, null);
         }
     }
