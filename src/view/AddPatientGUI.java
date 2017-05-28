@@ -1,12 +1,9 @@
 package view;
 
 import java.awt.BorderLayout;
-import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Toolkit;
 
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
@@ -18,23 +15,21 @@ import javax.swing.JTextField;
 import util.Enums;
 
 /**
- * GUI opens window to add a patient.
- *
+ *  Class to add a patient to the hospital.
  */
 public class AddPatientGUI extends JFrame {
 
     /**
-     * 
+     * serialVersionUID to allow to save and load files.
      */
-    private static final long serialVersionUID = -6704660468332147609L;
+    private static final long serialVersionUID = 8022263936758126119L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
-    private final int textSize = 25;
-    private final Float font = 20.0f;
-
+    private GUIFactory fac = new MyGUIFactory();
     private String name, surname, codFis, sex, disease, priority;
     private int age;
+    private final Float font = 20.0f;
     /**
      * 
      */
@@ -48,55 +43,51 @@ public class AddPatientGUI extends JFrame {
         frame.setResizable(false);
 
         //Panels
-        JPanel canvas = new JPanel();
+        JPanel canvas = fac.createBoxPanel();
         frame.add(canvas, BorderLayout.WEST);
-        canvas.setLayout(new BoxLayout(canvas, BoxLayout.PAGE_AXIS));
-        JPanel canvas2 = new JPanel();
-        frame.add(canvas2,  BorderLayout.CENTER);
-        canvas2.setLayout(new BoxLayout(canvas2, BoxLayout.PAGE_AXIS));
-        JPanel canvas3 = new JPanel();
+        JPanel canvas2 = fac.createBoxPanel();
+        frame.add(canvas2, BorderLayout.CENTER);
+        JPanel canvas3 = fac.createFlowPanel();
         frame.add(canvas3,  BorderLayout.EAST);
-        canvas3.setLayout(new FlowLayout());
 
         //Labels and textfields
-        JLabel labelName = new JLabel("Name: ");
-        labelName.setFont(labelName.getFont().deriveFont(font));
-        labelName.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        JTextField textName = new JTextField();
-        textName.setColumns(textSize);
+        JLabel labelName = fac.createLabelRight("Name: ", font);
+        canvas.add(labelName);
+        JTextField textName = fac.createTextField();
+        canvas2.add(textName);
 
-        JLabel labelSurname = new JLabel("Surname: ");
-        labelSurname.setFont(labelSurname.getFont().deriveFont(font));
-        labelSurname.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        JTextField textSurname = new JTextField();
+        JLabel labelSurname = fac.createLabelRight("Surname: ", font);
+        canvas.add(labelSurname);
+        JTextField textSurname = fac.createTextField();
+        canvas2.add(textSurname);
 
-        JLabel labelCodFis = new JLabel("CodFis: ");
-        labelCodFis.setFont(labelCodFis.getFont().deriveFont(font));
-        labelCodFis.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        JTextField textCodFis = new JTextField();
+        JLabel labelCodFis = fac.createLabelRight("FisNum: ", font);
+        canvas.add(labelCodFis);
+        JTextField textCodFis = fac.createTextField();
+        canvas2.add(textCodFis);
 
-        JLabel labelAge = new JLabel("Age: ");
-        labelAge.setFont(labelAge.getFont().deriveFont(font));
-        labelAge.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        JTextField textAge = new JTextField();
+        JLabel labelAge = fac.createLabelRight("Age: ", font);
+        canvas.add(labelAge);
+        JTextField textAge = fac.createTextField();
+        canvas2.add(textAge);
 
-        JLabel labelSex = new JLabel("Sex: ");
-        labelSex.setFont(labelSex.getFont().deriveFont(font));
-        labelSex.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        JComboBox<String> textSex = new JComboBox<String>(Enums.Sexes.getSexNames());
+        JLabel labelSex = fac.createLabelRight("Sex: ", font);
+        canvas.add(labelSex);
+        JComboBox<String> textSex = fac.createCombo(Enums.Sexes.getSexNames());
+        canvas2.add(textSex);
 
-        JLabel labelDisease = new JLabel("Disease: ");
-        labelDisease.setFont(labelDisease.getFont().deriveFont(font));
-        labelDisease.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        JTextField textDisease = new JTextField();
+        JLabel labelDisease = fac.createLabelRight("Disease: ", font);
+        canvas.add(labelDisease);
+        JTextField textDisease = fac.createTextField();
+        canvas2.add(textDisease);
 
-        JLabel labelPriority = new JLabel("Priority: ");
-        labelPriority.setFont(labelPriority.getFont().deriveFont(font));
-        labelPriority.setAlignmentX(Component.RIGHT_ALIGNMENT);
-        JComboBox<String> textPriority = new JComboBox<String>(Enums.Priorities.getPrioNames());
+        JLabel labelPriority = fac.createLabelRight("Priority: ", font);
+        canvas.add(labelPriority);
+        JComboBox<String> textPriority = fac.createCombo(Enums.Priorities.getPrioNames());
+        canvas2.add(textPriority);
 
         //confirm button
-        JButton confirm = new JButton("Confirm");
+        JButton confirm = fac.createButton("Confirm");
         confirm.addActionListener(a -> {
             try {
                 name = textName.getText();
@@ -118,24 +109,7 @@ public class AddPatientGUI extends JFrame {
                 JOptionPane.showMessageDialog(frame, e.getMessage());
             }
         });
-
-        //adding componets to respective panels
-        canvas.add(labelName);
-        canvas2.add(textName);
-        canvas.add(labelSurname);
-        canvas2.add(textSurname);
-        canvas.add(labelCodFis);
-        canvas2.add(textCodFis);
-        canvas.add(labelAge);
-        canvas2.add(textAge);
-        canvas.add(labelSex);
-        canvas2.add(textSex);
-        canvas.add(labelDisease);
-        canvas2.add(textDisease);
-        canvas.add(labelPriority);
-        canvas2.add(textPriority);
         canvas3.add(confirm);
-
         frame.setVisible(true);
         frame.pack();
     }

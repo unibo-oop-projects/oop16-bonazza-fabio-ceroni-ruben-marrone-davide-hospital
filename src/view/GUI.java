@@ -3,8 +3,6 @@ package view;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.GridBagLayout;
-import java.awt.GridLayout;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -12,7 +10,6 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
 
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
 import javax.swing.JFrame;
@@ -21,7 +18,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
-import javax.swing.SwingConstants;
 
 import controller.Controller;
 import model.Doctor;
@@ -30,12 +26,12 @@ import model.Patient;
 import model.Ward;
 
 /**
- * 
+ * Main Gui, which opens all the others and gets called by Application.
  *
  */
 public class GUI extends JFrame implements ActionListener {
     /**
-     * 
+     * serialVersionUID to allow to save and load files.
      */
     private static final long serialVersionUID = 737862318607157490L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -44,19 +40,17 @@ public class GUI extends JFrame implements ActionListener {
     private JButton addPatient, addDoctor, load, save;
     private static JButton waitPat, doctors, hosPat, opRooms;
     private static JFrame frame;
-    private static JPanel box, west, center;
+    private static JPanel panel, center;
     private JScrollPane scroll;
-    private final int gridHeight = 10;
-    private final int gridWidth = 1;
-    private final Float font = 25.0f;
+    private final Float stdFont = 12.0f;
+    private final Float largeFont = 25.0f;
     private final Float font2 = 15.0f;
-    //private final int wardRooms = 20;
     private final Color orange = new Color(180, 80, 220);
     private final Color green = new Color(30, 140, 30);
+    private GUIFactory factory = new MyGUIFactory();
 
     private static Controller controller;
 /**
- * 
  * @param c the controller of the application.
  */
     public GUI(final Controller c) {
@@ -69,60 +63,42 @@ public class GUI extends JFrame implements ActionListener {
         frame.setLayout(new BorderLayout());
         frame.setMinimumSize(frame.getSize());
 
-        box = new JPanel();
-        box.setLayout(new GridLayout(gridHeight, gridWidth));
-        west = new JPanel(new GridBagLayout());
-        frame.add(west, BorderLayout.WEST);
-        west.add(box);
-        center = new JPanel();
-        center.setLayout(new BoxLayout(center, BoxLayout.PAGE_AXIS));
-        scroll = new JScrollPane(center);
+        panel = factory.createGridPanel();
+        frame.add(panel, BorderLayout.WEST);
+        center = factory.createBoxPanel();
+        scroll = factory.createScrollPane(center);
         frame.add(scroll, BorderLayout.CENTER);
 
-        addPatient = new JButton("Add patient");
-        addPatient.addActionListener(this);
-        addDoctor = new JButton("Add doctor");
-        addDoctor.addActionListener(this);
-        JSeparator sep1 = new JSeparator();
-        load = new JButton("Load");
+        load = factory.createButton("Load");
         load.addActionListener(this);
-        save = new JButton("Save");
+        panel.add(load);
+        save = factory.createButton("Save");
         save.addActionListener(this);
-        JSeparator sep2 = new JSeparator();
-        waitPat = new JButton("List waiting patients");
+        panel.add(save);
+        JSeparator sep1 = factory.createSep();
+        panel.add(sep1);
+        addPatient = factory.createButton("Add patient");
+        addPatient.addActionListener(this);
+        panel.add(addPatient);
+        addDoctor = factory.createButton("Add doctor");
+        addDoctor.addActionListener(this);
+        panel.add(addDoctor);
+        JSeparator sep2 = factory.createSep();
+        panel.add(sep2);
+        waitPat = factory.createButton("List waiting patients");
         waitPat.addActionListener(this);
-        doctors = new JButton("List doctors");
+        panel.add(waitPat);
+        doctors = factory.createButton("List doctors");
         doctors.addActionListener(this);
-        hosPat = new JButton("List hospital patients");
+        panel.add(doctors);
+        hosPat = factory.createButton("List hospital patients");
         hosPat.addActionListener(this);
-        opRooms = new JButton("List operating rooms");
+        panel.add(hosPat);
+        opRooms = factory.createButton("List operating rooms");
         opRooms.addActionListener(this);
-
-        box.add(load);
-        box.add(save);
-        box.add(sep1);
-        box.add(addPatient);
-        box.add(addDoctor);
-        box.add(sep2);
-        box.add(waitPat);
-        box.add(doctors);
-        box.add(hosPat);
-        box.add(opRooms);
-        //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<to be removed
-        /*
-        for (String elem : Enums.WardTypes.getWardNames()) {
-            controller.createWard(elem, wardRooms);
-        }
-        controller.createOperatingRoom("Sala 1");
-        controller.createOperatingRoom("Sala 2");*/
-
+        panel.add(opRooms);
         frame.setVisible(true);
     }
-    /*
-    public static void main(final  String[] args) {
-        new GUI();
-    }*/
-
     @Override
     public void actionPerformed(final ActionEvent event) {
         if (event.getSource() == addPatient) {
@@ -164,7 +140,6 @@ public class GUI extends JFrame implements ActionListener {
             this.refreshOpRooms();
         }
     }
-
     /**
      * Private method used to refresh waiting patients list on main GUI.
      */
@@ -172,16 +147,14 @@ public class GUI extends JFrame implements ActionListener {
         center.removeAll();
         center.repaint();
         try {
-            JLabel l = new JLabel("Waiting room patients list:");
-            l.setFont(l.getFont().deriveFont(font2));
+            JLabel l = factory.createLabel("Waiting room patients list:", font2);
             center.add(l);
-            center.add(new JSeparator(SwingConstants.HORIZONTAL));
+            center.add(factory.createSep());
             controller.getWaitingPatients().forEach(p -> {
-                center.add(new JLabel("Name: " + p.getName()));
-                center.add(new JLabel("Surname: " + p.getSurname()));
-                JLabel prio = new JLabel("Priority: " + p.getPriorityName());
+                center.add(factory.createLabel("Name: " + p.getName(), stdFont));
+                center.add(factory.createLabel("Surname: " + p.getSurname(), stdFont));
+                JLabel prio = factory.createLabel("Priority: " + p.getPriorityName(), stdFont);
                 prio.setOpaque(true);
-                //prio.setBackground(Color.BLACK);
                 center.add(prio);
                 if (p.getPriorityLevel() == 3) {
                     prio.setForeground(Color.RED);
@@ -190,17 +163,17 @@ public class GUI extends JFrame implements ActionListener {
                 } else if (p.getPriorityLevel() == 1) {
                     prio.setForeground(green);
                 }
-                JButton info = new JButton("View info");
-                info.addActionListener(b -> new PatientInfo(p, true));
+                JButton info = factory.createButton("View info");
+                info.addActionListener(b -> new PatientInfoGUI(p, true));
                 center.add(info);
-                center.add(new JLabel(""));
-                center.add(new JSeparator(SwingConstants.HORIZONTAL));
+                center.add(factory.createLabel("", stdFont));
+                center.add(factory.createSep());
             });
             center.revalidate();
         } catch (IllegalStateException e) {
             center.removeAll();
             center.repaint();
-            center.add(new JLabel(e.getMessage()));
+            center.add(factory.createLabel(e.getMessage(), stdFont));
             center.revalidate();
         }
     }
@@ -217,24 +190,23 @@ public class GUI extends JFrame implements ActionListener {
         center.removeAll();
         center.repaint();
         try {
-            JLabel l = new JLabel("Doctors list:");
-            l.setFont(l.getFont().deriveFont(font2));
+            JLabel l = factory.createLabel("Doctors list:", font2);
             center.add(l);
-            center.add(new JSeparator(SwingConstants.HORIZONTAL));
+            center.add(factory.createSep());
             controller.getDoctors().forEach(p -> {
-                center.add(new JLabel("Name: " + p.getName()));
-                center.add(new JLabel("Surname: " + p.getSurname()));
-                JButton info = new JButton("View info");
-                info.addActionListener(b -> new DoctorInfo(p));
+                center.add(factory.createLabel("Name: " + p.getName(), stdFont));
+                center.add(factory.createLabel("Surname: " + p.getSurname(), stdFont));
+                JButton info = factory.createButton("View info");
+                info.addActionListener(b -> new DoctorInfoGUI(p));
                 center.add(info);
-                center.add(new JLabel(""));
-                center.add(new JSeparator(SwingConstants.HORIZONTAL));
+                center.add(factory.createLabel("", stdFont));
+                center.add(factory.createSep());
             });
             center.revalidate();
         } catch (IllegalStateException e) {
             center.removeAll();
             center.repaint();
-            center.add(new JLabel(e.getMessage()));
+            center.add(factory.createLabel(e.getMessage(), stdFont));
             center.revalidate();
         }
     }
@@ -252,28 +224,26 @@ public class GUI extends JFrame implements ActionListener {
         center.repaint();
         try {
             controller.getWards().forEach(w -> {
-                center.add(new JLabel());
-                center.add(new JSeparator(SwingConstants.HORIZONTAL));
-                JLabel l = new JLabel(w.toString());
-                l.setFont(l.getFont().deriveFont(font));
+                center.add(factory.createSep());
+                JLabel l = factory.createLabel(w.toString(), largeFont);
                 center.add(l);
-                center.add(new JSeparator(SwingConstants.HORIZONTAL));
+                center.add(factory.createSep());
                 w.getOccupiedRooms().forEach((n, p) -> {
-                    center.add(new JLabel("Name: " + p.getName()));
-                    center.add(new JLabel("Surname: " + p.getSurname()));
-                    center.add(new JLabel("Room: " + n.toString()));
-                    JButton info = new JButton("View info");
-                    info.addActionListener(b -> new PatientInfo(p, false));
+                    center.add(factory.createLabel("Name: " + p.getName(), stdFont));
+                    center.add(factory.createLabel("Surname: " + p.getSurname(), stdFont));
+                    center.add(factory.createLabel("Room: " + n.toString(), stdFont));
+                    JButton info = factory.createButton("View info");
+                    info.addActionListener(b -> new PatientInfoGUI(p, false));
                     center.add(info);
-                    center.add(new JLabel(""));
-                    center.add(new JSeparator(SwingConstants.HORIZONTAL));
+                    center.add(factory.createLabel("", stdFont));
+                    center.add(factory.createSep());
                 });
             });
             center.revalidate();
         } catch (IllegalStateException e) {
             center.removeAll();
             center.repaint();
-            center.add(new JLabel(e.getMessage()));
+            center.add(factory.createLabel(e.getMessage(), stdFont));
             center.revalidate();
         }
     }
@@ -290,38 +260,36 @@ public class GUI extends JFrame implements ActionListener {
         center.removeAll();
         center.repaint();
         try {
-            JLabel t = new JLabel("Operating rooms list:");
-            t.setFont(t.getFont().deriveFont(font2));
+            JLabel t = factory.createLabel("Operating rooms list:", font2);
             center.add(t);
-            center.add(new JSeparator(SwingConstants.HORIZONTAL));
-            center.add(new JSeparator(SwingConstants.HORIZONTAL));
+            center.add(factory.createSep());
             controller.getOperatingRooms().forEach(r -> {
-                JLabel l = new JLabel("Name: " + r.getName());
-                l.setFont(l.getFont().deriveFont(font / 2));
+                JLabel l = factory.createLabel("Name: " + r.getName(), stdFont);
                 center.add(l);
                 if (r.getPatient() != null) {
-                    center.add(new JLabel("Current patient: " + r.getPatient().getName() + " " + r.getPatient().getSurname()));
-                    center.add(new JLabel("Current doctor: " + r.getDoctor().getName() + " " + r.getDoctor().getSurname()));
-                    JButton remove = new JButton("Free room");
+                    center.add(factory.createLabel("Current patient: " + r.getPatient().getName() + " " + r.getPatient().getSurname(), stdFont));
+                    center.add(factory.createLabel("Current doctor: " + r.getDoctor().getName() + " " + r.getDoctor().getSurname(), stdFont));
+                    JButton remove = factory.createButton("Free room");
                     remove.addActionListener(a -> {
                         controller.endOperation(r);
                         this.refreshOpRooms();
+                        PatientInfoGUI.close();
                     });
                     center.add(remove);
-                    JButton info = new JButton("View patient's info");
+                    JButton info = factory.createButton("View patient's info");
                     info.addActionListener(a -> {
-                        new PatientInfo(r.getPatient(), false);
+                        new PatientInfoGUI(r.getPatient(), false);
                     });
                 } else {
-                    center.add(new JLabel("Available for use"));
+                    center.add(factory.createLabel("Available for use", stdFont));
                 }
-                center.add(new JSeparator(SwingConstants.HORIZONTAL));
+                center.add(factory.createSep());
             });
             center.revalidate();
         } catch (IllegalStateException e) {
             center.removeAll();
             center.repaint();
-            center.add(new JLabel(e.getMessage()));
+            center.add(factory.createLabel(e.getMessage(), stdFont));
             center.revalidate();
         }
     }
@@ -332,94 +300,94 @@ public class GUI extends JFrame implements ActionListener {
         opRooms.doClick();
     }
     /**
-     *
-     * @param name        name.
-     * @param surname     surname.
-     * @param codFis      fiscal number.
-     * @param sex         sex.
-     * @param disease     disease.
-     * @param age         age.
-     * @param priority    priorità.
-     * @throws IllegalStateException      if patient already exists.
-     * @throws IllegalArgumentException   if arguments are invalid.
-     */
-    public static void createPatient(final String name, final String surname, final String codFis, final String sex,
-                                     final String disease, final int age, final String priority) throws IllegalStateException, IllegalArgumentException {
-        controller.createPatient(name, surname, codFis, sex, disease, age, priority);
-    }
-    /**.
-     * 
-     * @param patient   the patient to dismiss.
-     * @throws IllegalStateException    exception is thrown if patient is being operated, meaning he can't be removed.
-     */
-    public static void dismissPatient(final Patient patient) throws IllegalStateException {
-        controller.dismissPatient(patient);
-    }
-    /**
-     * 
-     * @param name name.
-     * @param surname surname.
-     * @param codFis fiscal number.
-     * @param sex sex.
-     * @param age age.
-     * @param specialization specialization.
-     * @throws IllegalStateException doctor already exists.
-     * @throws IllegalArgumentException input is not correct.
-     */
-    public static void createDoctor(final String name, final String surname, final String codFis, final String sex,
-                                    final int age, final String specialization) throws IllegalStateException, IllegalArgumentException {
-        controller.createDoctor(name, surname, codFis, age, sex, specialization);
-    }
-    /**
-     * 
-     * @param doctor doctor.
-     * @throws IllegalStateException if the doctor still has assigned patients.
-     */
-    public static void fireDoctor(final Doctor doctor) throws IllegalStateException {
-        controller.fireDoctor(doctor);
-    }
+    *
+    * @param name        name.
+    * @param surname     surname.
+    * @param codFis      fiscal number.
+    * @param sex         sex.
+    * @param disease     disease.
+    * @param age         age.
+    * @param priority    priorità.
+    * @throws IllegalStateException      if patient already exists.
+    * @throws IllegalArgumentException   if arguments are invalid.
+    */
+   public static void createPatient(final String name, final String surname, final String codFis, final String sex,
+                                    final String disease, final int age, final String priority) throws IllegalStateException, IllegalArgumentException {
+       controller.createPatient(name, surname, codFis, sex, disease, age, priority);
+   }
+   /**.
+    * 
+    * @param patient   the patient to dismiss.
+    * @throws IllegalStateException    exception is thrown if patient is being operated, meaning he can't be removed.
+    */
+   public static void dismissPatient(final Patient patient) throws IllegalStateException {
+       controller.dismissPatient(patient);
+   }
+   /**
+    * 
+    * @param name name.
+    * @param surname surname.
+    * @param codFis fiscal number.
+    * @param sex sex.
+    * @param age age.
+    * @param specialization specialization.
+    * @throws IllegalStateException doctor already exists.
+    * @throws IllegalArgumentException input is not correct.
+    */
+   public static void createDoctor(final String name, final String surname, final String codFis, final String sex,
+                                   final int age, final String specialization) throws IllegalStateException, IllegalArgumentException {
+       controller.createDoctor(name, surname, codFis, age, sex, specialization);
+   }
+   /**
+    * 
+    * @param doctor doctor.
+    * @throws IllegalStateException if the doctor still has assigned patients.
+    */
+   public static void fireDoctor(final Doctor doctor) throws IllegalStateException {
+       controller.fireDoctor(doctor);
+   }
 
-    /**
-     * 
-     * @return doctors.
-     * @throws IllegalStateException exceltion.
-     */
-    public static List<Doctor> getDoctors() throws IllegalStateException {
-        return controller.getDoctors();
-    }
-    /**
-     * 
-     * @return list of all wards.
-     * @throws IllegalStateException exception
-     */
-    public static List<Ward> getWards() throws IllegalStateException {
-        return controller.getWards();
-    }
-    /**
-     * 
-     * @return returns a list of all free operating rooms.
-     * @throws IllegalStateException if there are no free operating rooms.
-     */
-    public static List<OperatingRoom> getFreeOperatingRooms() {
-        return controller.getfreeOperatingRooms();
-    }
-    /**
-     * 
-     * @param patient   patient who starts surgery.
-     * @param room      romm in which he's being operatoed
-     * @throws IllegalStateException if patient or room don't exist.
-     */
-    public static void startOperation(final Patient patient, final OperatingRoom room) throws IllegalStateException {
-        controller.startOperation(patient, room);
-    }
-    /**
-     * @param patient the Patient to assign
-     * @param doctor  the Doctor to whom the Patient is assigned
-     * @param ward    the Ward in which the Patient will be placed
-     * @throws IllegalStateException if arguments are not valid.
-     */
-    public static void assignPatient(final Patient patient, final Doctor doctor, final Ward ward) throws IllegalStateException {
-        controller.assignPatient(patient, doctor, ward);
-    }
+   /**
+    * 
+    * @return doctors.
+    * @throws IllegalStateException exceltion.
+    */
+   public static List<Doctor> getDoctors() throws IllegalStateException {
+       return controller.getDoctors();
+   }
+   /**
+    * 
+    * @return list of all wards.
+    * @throws IllegalStateException exception
+    */
+   public static List<Ward> getWards() throws IllegalStateException {
+       return controller.getWards();
+   }
+   /**
+    * 
+    * @return returns a list of all free operating rooms.
+    * @throws IllegalStateException if there are no free operating rooms.
+    */
+   public static List<OperatingRoom> getFreeOperatingRooms() {
+       return controller.getfreeOperatingRooms();
+   }
+   /**
+    * 
+    * @param patient   patient who starts surgery.
+    * @param room      romm in which he's being operatoed
+    * @throws IllegalStateException if patient or room don't exist.
+    */
+   public static void startOperation(final Patient patient, final OperatingRoom room) throws IllegalStateException {
+       controller.startOperation(patient, room);
+   }
+   /**
+    * @param patient the Patient to assign
+    * @param doctor  the Doctor to whom the Patient is assigned
+    * @param ward    the Ward in which the Patient will be placed
+    * @throws IllegalStateException if arguments are not valid.
+    */
+   public static void assignPatient(final Patient patient, final Doctor doctor, final Ward ward) throws IllegalStateException {
+       controller.assignPatient(patient, doctor, ward);
+   }
 }
 

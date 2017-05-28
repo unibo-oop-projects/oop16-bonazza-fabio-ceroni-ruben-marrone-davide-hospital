@@ -2,9 +2,7 @@ package view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Toolkit;
-import java.awt.event.WindowEvent;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -19,20 +17,21 @@ import model.Ward;
  * 
  *
  */
-public class TreatPatient extends JFrame {
+public class TreatPatientGUI extends JFrame {
     /**
-     * 
+     * serialVersionUID to allow to save and load files.
      */
     private static final long serialVersionUID = 5563350235022769850L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
+    private GUIFactory fac = new MyGUIFactory();
 
     /**
      * 
      * @param patient patient.
      */
-    public TreatPatient(final Patient patient) {
+    public TreatPatientGUI(final Patient patient) {
         JFrame frame = new JFrame();
         frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         frame.setSize(width / 3, height / 3);
@@ -41,8 +40,7 @@ public class TreatPatient extends JFrame {
         frame.setTitle("Assign doctor and ward to patient");
         frame.setResizable(false);
 
-        JPanel canvas = new JPanel();
-        canvas.setLayout(new FlowLayout());
+        JPanel canvas = fac.createFlowPanel();
         frame.add(canvas);
 
         JComboBox<Doctor> doctor = new JComboBox<Doctor>();
@@ -53,18 +51,18 @@ public class TreatPatient extends JFrame {
         GUI.getWards().forEach(w -> {
             ward.addItem(w);
         });
-        JButton confirm = new JButton("Confirm");
+        JButton confirm = fac.createButton("Confirm");
         confirm.addActionListener(a -> {
             try {
                 GUI.assignPatient(patient, (Doctor) doctor.getSelectedItem(), (Ward) ward.getSelectedItem());
                 GUI.refreshHospitalPatients();
-                frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
-                PatientInfo.close();
+                frame.dispose();
+                //frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
+                PatientInfoGUI.close();
             } catch (IllegalStateException e) {
                 JOptionPane.showMessageDialog(frame, e.getMessage());
             }
         });
-
         canvas.add(doctor);
         canvas.add(ward);
         canvas.add(confirm);

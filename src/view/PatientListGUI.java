@@ -6,34 +6,31 @@ import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
-import javax.swing.JSeparator;
-import javax.swing.SwingConstants;
 
 import model.Doctor;
 /**
  * 
  *
  */
-public class PatientList extends JFrame {
+public class PatientListGUI extends JFrame {
     /**
-     * 
+     * serialVersionUID to allow to save and load files.
      */
     private static final long serialVersionUID = -7559645812146745214L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
-
+    private final Float font = 12.0f;
+    private GUIFactory fac = new MyGUIFactory();
     /**
      * 
      * @param doctor    listing all patients from this doctor.
      */
-    public PatientList(final Doctor doctor) {
+    public PatientListGUI(final Doctor doctor) {
         JFrame frame = new JFrame();
         frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         frame.setSize(width / 4, height / 3);
@@ -42,20 +39,18 @@ public class PatientList extends JFrame {
         frame.setTitle("Doctor's patients");
         frame.setMinimumSize(frame.getSize());
 
-        JPanel canvas = new JPanel();
-        canvas.setLayout(new BoxLayout(canvas, BoxLayout.PAGE_AXIS));
-        JScrollPane scroll = new JScrollPane(canvas);
+        JPanel canvas = fac.createBoxPanel();
+        JScrollPane scroll = fac.createScrollPane(canvas);
         frame.add(scroll, BorderLayout.CENTER);
 
         doctor.getAssignedPatients().forEach(p -> {
-            canvas.add(new JSeparator(SwingConstants.HORIZONTAL));
-            canvas.add(new JLabel("Name: " + p.getName()));
-            canvas.add(new JLabel("Surname: " + p.getSurname()));
-            JButton info = new JButton("View info");
-            info.addActionListener(b -> new PatientInfo(p, false));
+            canvas.add(fac.createSep());
+            canvas.add(fac.createLabel("Name: " + p.getName(), font));
+            canvas.add(fac.createLabel("Surname: " + p.getSurname(), font));
+            JButton info = fac.createButton("View info");
+            info.addActionListener(b -> new PatientInfoGUI(p, false));
             canvas.add(info);
-            canvas.add(new JLabel(""));
-            canvas.add(new JSeparator(SwingConstants.HORIZONTAL));
+            canvas.add(fac.createSep());
         });
         frame.setVisible(true);
     }

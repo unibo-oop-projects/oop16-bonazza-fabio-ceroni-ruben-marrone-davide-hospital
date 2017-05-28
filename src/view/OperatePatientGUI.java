@@ -2,9 +2,7 @@ package view;
 
 import java.awt.BorderLayout;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Toolkit;
-import java.awt.event.WindowEvent;
 
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -20,37 +18,36 @@ import model.Patient;
  * 
  *
  */
-public class OperatePatient extends JFrame {
+public class OperatePatientGUI extends JFrame {
     /**
-     * 
+     * serialVersionUID to allow to save and load files.
      */
     private static final long serialVersionUID = -6650979307710774425L;
     private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
     private final Float font = 15.0f;
+    private GUIFactory fac = new MyGUIFactory();
 
     /**
      * 
      * @param patient patient to assign.
      */
-    public OperatePatient(final Patient patient) {
+    public OperatePatientGUI(final Patient patient) {
         JFrame frame = new JFrame();
         frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
         frame.setSize(width / 3, height / 3);
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
         frame.setTitle("Assign patient to an operating room");
-        frame.setMinimumSize(frame.getSize());
+        frame.setResizable(false);
 
-        JPanel canvas = new JPanel();
-        canvas.setLayout(new FlowLayout());
+        //Panel
+        JPanel canvas = fac.createFlowPanel();
         frame.add(canvas);
 
-        JLabel label = new JLabel("Selezionare sala operatoria: ");
-        label.setFont(label.getFont().deriveFont(font));
+        JLabel label = fac.createLabel("Selezionare sala operatoria: ", font);
         canvas.add(label);
-
         JComboBox<OperatingRoom> rooms = new JComboBox<OperatingRoom>();
         canvas.add(rooms);
         try {
@@ -58,20 +55,22 @@ public class OperatePatient extends JFrame {
                 rooms.addItem(r);
             });
         } catch (IllegalStateException e) {
-            //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
-            frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
+            //frame.dispatchEvent(new WindowEvent(frame, WindowEvent.WINDOW_CLOSING));
             JOptionPane.showMessageDialog(frame, e.getMessage());
+            frame.dispose();
         }
 
-        JButton confirm = new JButton("Confirm");
+        JButton confirm = fac.createButton("Confirm");
         confirm.addActionListener(a -> {
             try {
                 GUI.startOperation(patient, (OperatingRoom) rooms.getSelectedItem());
-                PatientInfo.refreshData(); //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+                PatientInfoGUI.refreshData(); //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
                 frame.dispose();
+                PatientInfoGUI.close();
             } catch (IllegalStateException e) {
                 JOptionPane.showMessageDialog(frame, e.getMessage());
                 frame.dispose();
+                PatientInfoGUI.close();
             }
         });
         canvas.add(confirm);
