@@ -46,7 +46,7 @@ public class AddDoctorGUI extends JFrame {
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
         frame.setTitle("Insert doctor info");
-        frame.setMinimumSize(frame.getSize());
+        frame.setResizable(false);
 
         //Panels
         JPanel canvas = new JPanel();

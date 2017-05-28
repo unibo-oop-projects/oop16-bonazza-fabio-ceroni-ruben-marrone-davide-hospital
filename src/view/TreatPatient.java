@@ -39,6 +39,7 @@ public class TreatPatient extends JFrame {
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
         frame.setTitle("Assign doctor and ward to patient");
+        frame.setResizable(false);
 
         JPanel canvas = new JPanel();
         canvas.setLayout(new FlowLayout());

@@ -45,7 +45,7 @@ public class AddPatientGUI extends JFrame {
         frame.setLocationByPlatform(true);
         frame.setLayout(new BorderLayout());
         frame.setTitle("Insert patient info");
-        frame.setMinimumSize(frame.getSize());
+        frame.setResizable(false);
 
         //Panels
         JPanel canvas = new JPanel();
