@@ -3,7 +3,6 @@ package model;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
-
 import util.Enums.Sexes;
 import util.Enums.Specializations;
 
@@ -51,7 +50,7 @@ public final class DoctorImpl implements Doctor, Serializable {
         private Specializations specialization1;
         private int age1;
         private final List<Patient> assignedPatients1 = new ArrayList<>();
-        private final boolean inSurgery = false;
+        private final boolean inSurgery = false; //NOPMD
         /**
          * adds the name.
          * 

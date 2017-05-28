@@ -4,8 +4,6 @@ import java.util.stream.IntStream;
 
 import controller.Controller;
 import controller.ControllerImpl;
-import model.Hospital;
-import model.Model;
 import util.Enums;
 import view.MainGUI;
 
