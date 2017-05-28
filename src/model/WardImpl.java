@@ -4,7 +4,6 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 import util.Enums.WardTypes;
@@ -36,7 +35,7 @@ public final class WardImpl implements Ward, Serializable {
         }
         this.name = WardTypes.getFromString(name);
         this.numRooms = numRooms;
-        for (int i = 0; i <= numRooms; i++) {
+        for (int i = 1; i <= numRooms; i++) {
             rooms.put(i, null);
         }
     }
@@ -61,27 +60,28 @@ public final class WardImpl implements Ward, Serializable {
         if (this.getOccupiedRooms().size() == numRooms) {
             throw new IllegalStateException("Ward is full");
         }
-        for (final Entry<Integer, Patient> elem : rooms.entrySet()) {
-            if (elem.getValue() == null) { //se � libera inserisco
-                elem.setValue(p);
-                break; //non mi convince molto
-            }
-        }
+        rooms.entrySet()
+            .stream()
+            .filter(r -> r.getValue() == null)
+            .limit(1)
+            .forEach(r -> r.setValue(p));
     }
     @Override
     public void removePatient(final Patient p) throws IllegalStateException {
         if (!rooms.containsValue(p)) {
             throw new IllegalStateException("Patient isn't present");
         }
-        for (final Entry<Integer, Patient> elem : rooms.entrySet()) {
-            if (elem.getValue() != null && elem.getValue().equals(p)) {
-                elem.setValue(null);
-            }
-        }
+        rooms.entrySet()
+        .stream()
+        .filter(r -> r.getValue() == p)
+        .limit(1)
+        .forEach(r -> r.setValue(null));
     }
     @Override
     public List<Patient> getPatients() {
-        return this.getOccupiedRooms().values().stream()
+        return this.getOccupiedRooms()
+                .values()
+                .stream()
                 .collect(Collectors.toList());
     }
     @Override
