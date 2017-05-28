@@ -35,8 +35,8 @@ public final class Application {
      */
     public static void main(final String[] args) {
         final Model m = new Hospital();
-        final Controller c = new ControllerImpl(m);
+        final ControllerImpl c = new ControllerImpl(m);
         initialize(c);
-        final GUI g = new GUI(c);
+        new GUI(c);
     }
 }
