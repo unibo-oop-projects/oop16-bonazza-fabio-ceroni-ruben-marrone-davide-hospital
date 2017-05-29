@@ -6,6 +6,8 @@ import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.List;
@@ -103,6 +105,16 @@ public class MainGUI extends JFrame implements ActionListener, MainGUIInterface 
         quit.addActionListener(this);
         panel.add(quit);
         frame.setVisible(true);
+        frame.addWindowListener(new WindowAdapter() {
+            public void windowClosing(final WindowEvent e) {
+                int confirmed = JOptionPane.showConfirmDialog(null, 
+                    "Are you sure you want to quit?\nUnsaved changes will be lost.", "Quit Program?",
+                    JOptionPane.YES_NO_OPTION);
+                if (confirmed == JOptionPane.YES_OPTION) {
+                  frame.dispose();
+                }
+              }
+            });
     }
 
     @Override
@@ -145,10 +157,9 @@ public class MainGUI extends JFrame implements ActionListener, MainGUIInterface 
         } else if (event.getSource() == opRooms) {
             this.refreshOpRooms();
         } else if (event.getSource() == quit) {
-            int dialogResult = JOptionPane.showConfirmDialog(frame, "Are you sure you want to quit?\nUnsaved changes will be lost");
-            //int dialogResult = JOptionPane.showConfirmDialog (null, "Would You Like to Save your Previous Note First?","Warning",dialogButton);
-            if (dialogResult == JOptionPane.YES_OPTION) {
-                frame.dispose();
+            int confirmed = JOptionPane.showConfirmDialog(null, "Are you sure you want to quit?\nUnsaved changes will be lost.", "Quit Program?", JOptionPane.YES_NO_OPTION);
+            if (confirmed == JOptionPane.YES_OPTION) {
+              frame.dispose();
             }
         }
     }
