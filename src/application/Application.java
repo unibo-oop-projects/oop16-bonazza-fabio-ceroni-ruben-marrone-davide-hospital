@@ -2,6 +2,9 @@ package application;
 
 import java.util.stream.IntStream;
 
+import javax.swing.UIManager;
+import javax.swing.UIManager.LookAndFeelInfo;
+
 import controller.Controller;
 import controller.ControllerImpl;
 import util.Enums;
@@ -32,6 +35,16 @@ public final class Application {
      * @param args args
      */
     public static void main(final String[] args) {
+        try {
+            for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
         final Controller c = ControllerImpl.getController();
         initialize(c);
         new MainGUI(c);
