@@ -61,7 +61,7 @@ public class AddDoctorGUI extends JFrame {
         JTextField textSurname = fac.createTextField();
         canvas2.add(textSurname);
 
-        JLabel labelCodFis = fac.createLabelRight("FisNum: ", font);
+        JLabel labelCodFis = fac.createLabelRight("CodFis: ", font);
         canvas.add(labelCodFis);
         JTextField textCodFis = fac.createTextField();
         canvas2.add(textCodFis);

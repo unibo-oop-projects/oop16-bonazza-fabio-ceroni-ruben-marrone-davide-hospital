@@ -99,9 +99,7 @@ public class MainGUI extends JFrame implements ActionListener, MainGUIInterface 
         panel.add(opRooms);
         frame.setVisible(true);
     }
-    /* (non-Javadoc)
-     * @see view.MainGUIInterface#actionPerformed(java.awt.event.ActionEvent)
-     */
+
     @Override
     public void actionPerformed(final ActionEvent event) {
         if (event.getSource() == addPatient) {
@@ -112,14 +110,14 @@ public class MainGUI extends JFrame implements ActionListener, MainGUIInterface 
             JFileChooser fc = new JFileChooser();
             fc.showOpenDialog(this);
             try {
-                controller.load(fc.getSelectedFile().toString()); //<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<    exceptions to be handled
+                controller.load(fc.getSelectedFile().toString());
                 this.refreshWait();
             } catch (FileNotFoundException e) {
-                JOptionPane.showMessageDialog(frame, "File not found");
+                JOptionPane.showMessageDialog(frame, "Error, file not found");
             } catch (ClassNotFoundException e) {
-                JOptionPane.showMessageDialog(frame, "Class not found");
+                JOptionPane.showMessageDialog(frame, "Error, class not found");
             } catch (IOException e) {
-                JOptionPane.showMessageDialog(frame, "I/O Error");
+                JOptionPane.showMessageDialog(frame, "Error, invalid file");
             } catch (NullPointerException e) {
                 //Filechooser was closed with no file selected.
             }
