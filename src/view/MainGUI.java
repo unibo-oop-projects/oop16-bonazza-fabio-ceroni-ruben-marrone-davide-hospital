@@ -38,7 +38,7 @@ public class MainGUI extends JFrame implements ActionListener, MainGUIInterface 
     private int width = (int) screenSize.getWidth();
     private int height = (int) screenSize.getHeight();
     private JButton addPatient, addDoctor, load, save;
-    private static JButton waitPat, doctors, hosPat, opRooms;
+    private static JButton waitPat, doctors, hosPat, opRooms, quit;
     private static JFrame frame;
     private static JPanel panel, center;
     private JScrollPane scroll;
@@ -56,7 +56,7 @@ public class MainGUI extends JFrame implements ActionListener, MainGUIInterface 
     public MainGUI(final Controller c) {
         controller = c;
         frame = new JFrame();
-        frame.setDefaultCloseOperation(EXIT_ON_CLOSE);
+        frame.setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
         frame.setSize(width / 2, height / 2);
         frame.setLocationByPlatform(true);
         frame.setTitle("Main view");
@@ -97,6 +97,11 @@ public class MainGUI extends JFrame implements ActionListener, MainGUIInterface 
         opRooms = factory.createButton("List operating rooms");
         opRooms.addActionListener(this);
         panel.add(opRooms);
+        JSeparator sep3 = factory.createSep();
+        panel.add(sep3);
+        quit = factory.createButton("Quit program");
+        quit.addActionListener(this);
+        panel.add(quit);
         frame.setVisible(true);
     }
 
@@ -139,6 +144,12 @@ public class MainGUI extends JFrame implements ActionListener, MainGUIInterface 
             this.refreshHosPat();
         } else if (event.getSource() == opRooms) {
             this.refreshOpRooms();
+        } else if (event.getSource() == quit) {
+            int dialogResult = JOptionPane.showConfirmDialog(frame, "Are you sure you want to quit?\nUnsaved changes will be lost");
+            //int dialogResult = JOptionPane.showConfirmDialog (null, "Would You Like to Save your Previous Note First?","Warning",dialogButton);
+            if (dialogResult == JOptionPane.YES_OPTION) {
+                frame.dispose();
+            }
         }
     }
     /**

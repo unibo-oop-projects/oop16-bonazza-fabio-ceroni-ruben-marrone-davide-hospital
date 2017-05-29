@@ -22,7 +22,7 @@ import javax.swing.SwingConstants;
  *
  */
 public class MyGUIFactory implements GUIFactory {
-    private final int gridHeight = 10;
+    private final int gridHeight = 12;
     private final int gridWidth = 1;
     private final int columns = 30;
     private final int rows = 5;
