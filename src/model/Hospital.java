@@ -15,7 +15,8 @@ public class Hospital implements Model, Serializable {
     /**
      * 
      */
-    private static final long serialVersionUID = -7863786660617651848L;
+    private static final long serialVersionUID = 5482636455417647870L;
+
     private final List<Patient> waitingRoom;
     private final List<Doctor> doctors;
     private final List<Ward> wards;
@@ -24,7 +25,6 @@ public class Hospital implements Model, Serializable {
      * default constructor.
      */
     public Hospital() {
-        super();
         this.waitingRoom = new ArrayList<>();
         this.doctors = new ArrayList<>();
         this.wards = new ArrayList<>();

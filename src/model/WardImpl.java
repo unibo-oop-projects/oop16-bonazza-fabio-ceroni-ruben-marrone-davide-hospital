@@ -22,6 +22,7 @@ public final class WardImpl implements Ward, Serializable {
     private final WardTypes name;
     private final int numRooms;
     private final Map<Integer, Patient> rooms = new  HashMap<>();
+
     /**
      * Constructor, creates an empty ward given name and number of rooms.
      * @param name String

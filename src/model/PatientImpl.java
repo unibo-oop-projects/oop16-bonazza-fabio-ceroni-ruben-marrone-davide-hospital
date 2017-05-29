@@ -54,9 +54,9 @@ public final class PatientImpl implements Patient, Serializable {
         private String log1 = "";
         private int age1;
         private Priorities priority1;
-        private final boolean isoperated1 = false; //falso a prescindere quando arriva
-        private final Doctor doctor1 = null;
-        private final Ward ward1 = null;
+        private final boolean isoperated1 = false; //NOPMD
+        private final Doctor doctor1 = null; //NOPMD
+        private final Ward ward1 = null; //NOPMD
         /**
          * adds the name. 
          * @param n name
