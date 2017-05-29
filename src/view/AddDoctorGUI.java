@@ -94,7 +94,7 @@ public class AddDoctorGUI extends JFrame {
                 MainGUI.createDoctor(name, surname, codFis, sex, age, spec);
                 JOptionPane.showMessageDialog(frame, "Doctor added correctly");
                 frame.dispose();
-                MainGUI.refreshWaiting();
+                MainGUI.refreshDoctors();
             } catch (NumberFormatException e) {
                     JOptionPane.showMessageDialog(frame, "Invalid age");
             } catch (IllegalArgumentException e) {
