@@ -34,7 +34,7 @@ public interface Controller {
      */
     void createPatient(String name, String surname, String codFis,
         String sex, String disease, int age, String priority) throws IllegalArgumentException, IllegalStateException;
-  
+
     /**
      * uses the Model method to dismiss a Patient.
      * 
@@ -42,7 +42,7 @@ public interface Controller {
      *          the Patient to dismiss
      */
     void dismissPatient(Patient patient) throws IllegalStateException;
-  
+
     /**
      * creates a Doctor using the input info and
      * uses the Model method to add him to the queue.
@@ -63,7 +63,7 @@ public interface Controller {
      */
     void createDoctor(String name, String surname, String codFis, int age, 
         String sex, String specialization) throws IllegalArgumentException, IllegalStateException;
-  
+
     /**
      * uses the Model method to fire a Patient.
      * 
@@ -72,7 +72,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     void fireDoctor(Doctor doctor) throws IllegalStateException;
-    
+
     /**
      * creates a Ward using the input info and
      * uses the Model method to add it to the hospital.
@@ -84,7 +84,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     void createWard(String name, int numRooms) throws IllegalStateException;
-    
+
     /**
      * creates a OperatingRoom using the input info and
      * uses the Model method to add it to the hospital.
@@ -94,7 +94,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     void createOperatingRoom(String name) throws IllegalStateException;
-    
+
     /**
      * uses the Model method to cancel an OperatingRoom.
      * 
@@ -103,7 +103,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     void deleteOperatingRoom(OperatingRoom room) throws IllegalStateException;
-  
+
     /**
      * uses the Model method to assign a Patient to a Doctor.
      * 
@@ -116,7 +116,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     void assignPatient(Patient patient, Doctor doctor, Ward ward) throws IllegalStateException;
-  
+
     /**
      * uses the Model method to return the List of Patients in the Wards.
      * 
@@ -124,7 +124,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     List<Patient> getPatients() throws IllegalStateException;
-    
+
     /**
      * uses the Model method to return the List of Patients in the waiting room.
      * 
@@ -132,7 +132,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     List<Patient> getWaitingPatients() throws IllegalStateException;
-  
+
     /**
      * uses the Model method to return the List of all Doctors.
      * 
@@ -140,7 +140,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     List<Doctor> getDoctors() throws IllegalStateException;
-    
+
     /**
      * uses the model method to return a list of the wards in the hospital.
      * 
@@ -148,7 +148,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     List<Ward> getWards() throws IllegalStateException;
-  
+
     /**
      * uses the Model method to start a surgery operation.
      * 
@@ -159,7 +159,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     void startOperation(Patient patient, OperatingRoom room) throws IllegalStateException;
-    
+
     /**
      * uses the Model method to end a surgery operation.
      * 
@@ -168,7 +168,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     void endOperation(OperatingRoom room) throws IllegalStateException;
-  
+
     /**
      * uses the Model method to return the List of all Operating Rooms.
      * 
@@ -176,7 +176,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     List<OperatingRoom> getOperatingRooms() throws IllegalStateException;
-    
+
     /**
      * uses the Model method to return the List of all free Operating Rooms.
      * 
@@ -184,7 +184,7 @@ public interface Controller {
      * @throws IllegalStateException e
      */
     List<OperatingRoom> getfreeOperatingRooms() throws IllegalStateException;
-    
+
     /**
      * uses the Model method to update a Patient's log.
      * 
@@ -194,7 +194,7 @@ public interface Controller {
      *    the message to add to the log
      */
     void updateLog(Patient patient, String log) throws IllegalStateException;
-    
+
     /**
      * Save the current hospital.
      * 
@@ -204,7 +204,7 @@ public interface Controller {
      * @throws FileNotFoundException e
      */
     void save(String file) throws FileNotFoundException, IOException;
-    
+
     /**
      * load a hospital.
      * 
