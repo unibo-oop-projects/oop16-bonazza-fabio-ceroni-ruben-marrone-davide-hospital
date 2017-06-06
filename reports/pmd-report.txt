@@ -1,0 +1,227 @@
+src/application/Application.java:39:	Local variable 'info' could be declared final
+src/controller/Controller.java:35:	Rather than using a lot of String arguments, consider using a container object for those values.
+src/controller/Controller.java:64:	Rather than using a lot of String arguments, consider using a container object for those values.
+src/controller/ControllerImpl.java:28:	Rather than using a lot of String arguments, consider using a container object for those values.
+src/controller/ControllerImpl.java:50:	Rather than using a lot of String arguments, consider using a container object for those values.
+src/test/DoctorImplTest.java:93:	Local variable 'l2' could be declared final
+src/test/DoctorImplTest.java:128:	Use assertEquals(x, y) instead of assertTrue(x.equals(y))
+src/test/HospitalTest.java:48:	Perhaps 'w3' could be replaced by a local variable.
+src/test/HospitalTest.java:106:	The String literal "test" appears 4 times in this file; the first occurrence is on line 106
+src/test/HospitalTest.java:192:	JUnit 4 tests that execute tests should use the @Test annotation
+src/test/OperatingRoomImplTest.java:29:	Perhaps 'h' could be replaced by a local variable.
+src/test/OperatingRoomImplTest.java:30:	Perhaps 'w' could be replaced by a local variable.
+src/test/PatientImplTest.java:111:	Local variable 'log' could be declared final
+src/test/PatientImplTest.java:143:	Use assertTrue(x)/assertFalse(x) instead of assertEquals(true, x)/assertEquals(false, x)   or assertEquals(Boolean.TRUE, x)/assertEquals(Boolean.FALSE, x).
+src/test/WardImplTest.java:28:	Use explicit scoping instead of the default package private level
+src/test/WardImplTest.java:29:	Use explicit scoping instead of the default package private level
+src/test/WardImplTest.java:30:	Use explicit scoping instead of the default package private level
+src/test/WardImplTest.java:108:	Use assertTrue(x)/assertFalse(x) instead of assertEquals(true, x)/assertEquals(false, x)   or assertEquals(Boolean.TRUE, x)/assertEquals(Boolean.FALSE, x).
+src/util/Enums.java:63:	This call to Collection.toArray() may be optimizable
+src/util/Enums.java:125:	This call to Collection.toArray() may be optimizable
+src/util/Enums.java:199:	This call to Collection.toArray() may be optimizable
+src/util/Enums.java:294:	This call to Collection.toArray() may be optimizable
+src/view/AddDoctorGUI.java:26:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/view/AddDoctorGUI.java:27:	Private field 'width' could be made final; it is only initialized in the declaration or constructor.
+src/view/AddDoctorGUI.java:28:	Private field 'height' could be made final; it is only initialized in the declaration or constructor.
+src/view/AddDoctorGUI.java:29:	Private field 'fac' could be made final; it is only initialized in the declaration or constructor.
+src/view/AddDoctorGUI.java:32:	This final field could be made static
+src/view/AddDoctorGUI.java:37:	Local variable 'frame' could be declared final
+src/view/AddDoctorGUI.java:46:	Local variable 'canvas' could be declared final
+src/view/AddDoctorGUI.java:48:	Local variable 'canvas2' could be declared final
+src/view/AddDoctorGUI.java:50:	Local variable 'canvas3' could be declared final
+src/view/AddDoctorGUI.java:54:	Local variable 'labelName' could be declared final
+src/view/AddDoctorGUI.java:56:	Local variable 'textName' could be declared final
+src/view/AddDoctorGUI.java:59:	Local variable 'labelSurname' could be declared final
+src/view/AddDoctorGUI.java:61:	Local variable 'textSurname' could be declared final
+src/view/AddDoctorGUI.java:64:	Local variable 'labelCodFis' could be declared final
+src/view/AddDoctorGUI.java:66:	Local variable 'textCodFis' could be declared final
+src/view/AddDoctorGUI.java:69:	Local variable 'labelAge' could be declared final
+src/view/AddDoctorGUI.java:71:	Local variable 'textAge' could be declared final
+src/view/AddDoctorGUI.java:74:	Local variable 'labelSex' could be declared final
+src/view/AddDoctorGUI.java:76:	Local variable 'textSex' could be declared final
+src/view/AddDoctorGUI.java:79:	Local variable 'labelSpec' could be declared final
+src/view/AddDoctorGUI.java:81:	Local variable 'textSpec' could be declared final
+src/view/AddDoctorGUI.java:85:	Local variable 'confirm' could be declared final
+src/view/AddPatientGUI.java:26:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/view/AddPatientGUI.java:27:	Private field 'width' could be made final; it is only initialized in the declaration or constructor.
+src/view/AddPatientGUI.java:28:	Private field 'height' could be made final; it is only initialized in the declaration or constructor.
+src/view/AddPatientGUI.java:29:	Private field 'fac' could be made final; it is only initialized in the declaration or constructor.
+src/view/AddPatientGUI.java:32:	This final field could be made static
+src/view/AddPatientGUI.java:37:	Local variable 'frame' could be declared final
+src/view/AddPatientGUI.java:46:	Local variable 'canvas' could be declared final
+src/view/AddPatientGUI.java:48:	Local variable 'canvas2' could be declared final
+src/view/AddPatientGUI.java:50:	Local variable 'canvas3' could be declared final
+src/view/AddPatientGUI.java:54:	Local variable 'labelName' could be declared final
+src/view/AddPatientGUI.java:56:	Local variable 'textName' could be declared final
+src/view/AddPatientGUI.java:59:	Local variable 'labelSurname' could be declared final
+src/view/AddPatientGUI.java:61:	Local variable 'textSurname' could be declared final
+src/view/AddPatientGUI.java:64:	Local variable 'labelCodFis' could be declared final
+src/view/AddPatientGUI.java:66:	Local variable 'textCodFis' could be declared final
+src/view/AddPatientGUI.java:69:	Local variable 'labelAge' could be declared final
+src/view/AddPatientGUI.java:71:	Local variable 'textAge' could be declared final
+src/view/AddPatientGUI.java:74:	Local variable 'labelSex' could be declared final
+src/view/AddPatientGUI.java:76:	Local variable 'textSex' could be declared final
+src/view/AddPatientGUI.java:79:	Local variable 'labelDisease' could be declared final
+src/view/AddPatientGUI.java:81:	Local variable 'textDisease' could be declared final
+src/view/AddPatientGUI.java:84:	Local variable 'labelPriority' could be declared final
+src/view/AddPatientGUI.java:86:	Local variable 'textPriority' could be declared final
+src/view/AddPatientGUI.java:90:	Local variable 'confirm' could be declared final
+src/view/DoctorInfoGUI.java:23:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/view/DoctorInfoGUI.java:24:	Private field 'width' could be made final; it is only initialized in the declaration or constructor.
+src/view/DoctorInfoGUI.java:25:	Private field 'height' could be made final; it is only initialized in the declaration or constructor.
+src/view/DoctorInfoGUI.java:26:	This final field could be made static
+src/view/DoctorInfoGUI.java:27:	Private field 'fac' could be made final; it is only initialized in the declaration or constructor.
+src/view/DoctorInfoGUI.java:33:	Local variable 'frame' could be declared final
+src/view/DoctorInfoGUI.java:42:	Local variable 'west' could be declared final
+src/view/DoctorInfoGUI.java:44:	Local variable 'center' could be declared final
+src/view/DoctorInfoGUI.java:46:	Local variable 'east' could be declared final
+src/view/DoctorInfoGUI.java:50:	Local variable 'labelName' could be declared final
+src/view/DoctorInfoGUI.java:51:	Local variable 'labelSurname' could be declared final
+src/view/DoctorInfoGUI.java:52:	Local variable 'labelCodFis' could be declared final
+src/view/DoctorInfoGUI.java:53:	Local variable 'labelAge' could be declared final
+src/view/DoctorInfoGUI.java:54:	Local variable 'labelSex' could be declared final
+src/view/DoctorInfoGUI.java:55:	Local variable 'labelSpec' could be declared final
+src/view/DoctorInfoGUI.java:64:	Local variable 'name' could be declared final
+src/view/DoctorInfoGUI.java:65:	Local variable 'surname' could be declared final
+src/view/DoctorInfoGUI.java:66:	Local variable 'codFis' could be declared final
+src/view/DoctorInfoGUI.java:67:	Local variable 'num' could be declared final
+src/view/DoctorInfoGUI.java:68:	Local variable 'age' could be declared final
+src/view/DoctorInfoGUI.java:69:	Local variable 'sex' could be declared final
+src/view/DoctorInfoGUI.java:70:	Local variable 'spec' could be declared final
+src/view/DoctorInfoGUI.java:78:	Local variable 'fireDoctor' could be declared final
+src/view/DoctorInfoGUI.java:90:	Local variable 'viewPat' could be declared final
+src/view/GUIFactory.java:115:	Consider using varargs for methods or constructors which take an array the last parameter.
+src/view/MainGUI.java:39:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/view/MainGUI.java:40:	Private field 'width' could be made final; it is only initialized in the declaration or constructor.
+src/view/MainGUI.java:41:	Private field 'height' could be made final; it is only initialized in the declaration or constructor.
+src/view/MainGUI.java:42:	Private field 'addDoctor' could be made final; it is only initialized in the declaration or constructor.
+src/view/MainGUI.java:42:	Private field 'addPatient' could be made final; it is only initialized in the declaration or constructor.
+src/view/MainGUI.java:42:	Private field 'load' could be made final; it is only initialized in the declaration or constructor.
+src/view/MainGUI.java:42:	Private field 'save' could be made final; it is only initialized in the declaration or constructor.
+src/view/MainGUI.java:43:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/MainGUI.java:43:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/MainGUI.java:43:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/MainGUI.java:43:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/MainGUI.java:43:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/MainGUI.java:44:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/MainGUI.java:45:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/MainGUI.java:45:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/MainGUI.java:46:	Perhaps 'scroll' could be replaced by a local variable.
+src/view/MainGUI.java:46:	Private field 'scroll' could be made final; it is only initialized in the declaration or constructor.
+src/view/MainGUI.java:47:	This final field could be made static
+src/view/MainGUI.java:48:	This final field could be made static
+src/view/MainGUI.java:49:	This final field could be made static
+src/view/MainGUI.java:52:	Private field 'factory' could be made final; it is only initialized in the declaration or constructor.
+src/view/MainGUI.java:54:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/MainGUI.java:80:	Local variable 'sep1' could be declared final
+src/view/MainGUI.java:88:	Local variable 'sep2' could be declared final
+src/view/MainGUI.java:102:	Local variable 'sep3' could be declared final
+src/view/MainGUI.java:110:	Local variable 'confirmed' could be declared final
+src/view/MainGUI.java:127:	Local variable 'fc' could be declared final
+src/view/MainGUI.java:138:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/view/MainGUI.java:138:	Avoid empty catch blocks
+src/view/MainGUI.java:142:	Local variable 'fc' could be declared final
+src/view/MainGUI.java:148:	Avoid catching NullPointerException; consider removing the cause of the NPE.
+src/view/MainGUI.java:148:	Avoid empty catch blocks
+src/view/MainGUI.java:160:	Local variable 'confirmed' could be declared final
+src/view/MainGUI.java:173:	Local variable 'l' could be declared final
+src/view/MainGUI.java:177:	The String literal "Name: " appears 4 times in this file; the first occurrence is on line 177
+src/view/MainGUI.java:179:	Local variable 'prio' could be declared final
+src/view/MainGUI.java:189:	Local variable 'info' could be declared final
+src/view/MainGUI.java:216:	Local variable 'l' could be declared final
+src/view/MainGUI.java:222:	Local variable 'info' could be declared final
+src/view/MainGUI.java:251:	Local variable 'l' could be declared final
+src/view/MainGUI.java:258:	Local variable 'info' could be declared final
+src/view/MainGUI.java:286:	Local variable 't' could be declared final
+src/view/MainGUI.java:290:	Local variable 'l' could be declared final
+src/view/MainGUI.java:295:	Local variable 'remove' could be declared final
+src/view/MainGUI.java:302:	Local variable 'info' could be declared final
+src/view/MainGUI.java:337:	Rather than using a lot of String arguments, consider using a container object for those values.
+src/view/MainGUI.java:360:	Rather than using a lot of String arguments, consider using a container object for those values.
+src/view/MyGUIFactory.java:25:	This final field could be made static
+src/view/MyGUIFactory.java:26:	This final field could be made static
+src/view/MyGUIFactory.java:27:	This final field could be made static
+src/view/MyGUIFactory.java:28:	This final field could be made static
+src/view/MyGUIFactory.java:29:	This final field could be made static
+src/view/MyGUIFactory.java:33:	Local variable 'panel' could be declared final
+src/view/MyGUIFactory.java:40:	Local variable 'panel' could be declared final
+src/view/MyGUIFactory.java:47:	Local variable 'grid' could be declared final
+src/view/MyGUIFactory.java:54:	Local variable 'panel' could be declared final
+src/view/MyGUIFactory.java:55:	Consider simply returning the value vs storing it in local variable 'panel'
+src/view/MyGUIFactory.java:60:	Local variable 'scroll' could be declared final
+src/view/MyGUIFactory.java:61:	Consider simply returning the value vs storing it in local variable 'scroll'
+src/view/MyGUIFactory.java:66:	Local variable 'button' could be declared final
+src/view/MyGUIFactory.java:73:	Local variable 'label' could be declared final
+src/view/MyGUIFactory.java:80:	Local variable 'label' could be declared final
+src/view/MyGUIFactory.java:88:	Local variable 'label' could be declared final
+src/view/MyGUIFactory.java:96:	Local variable 'text' could be declared final
+src/view/MyGUIFactory.java:103:	Local variable 'area' could be declared final
+src/view/MyGUIFactory.java:112:	Local variable 'combo' could be declared final
+src/view/MyGUIFactory.java:113:	Consider simply returning the value vs storing it in local variable 'combo'
+src/view/OperatePatientGUI.java:26:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/view/OperatePatientGUI.java:27:	Private field 'width' could be made final; it is only initialized in the declaration or constructor.
+src/view/OperatePatientGUI.java:28:	Private field 'height' could be made final; it is only initialized in the declaration or constructor.
+src/view/OperatePatientGUI.java:29:	This final field could be made static
+src/view/OperatePatientGUI.java:30:	Private field 'fac' could be made final; it is only initialized in the declaration or constructor.
+src/view/OperatePatientGUI.java:37:	Local variable 'frame' could be declared final
+src/view/OperatePatientGUI.java:46:	Local variable 'canvas' could be declared final
+src/view/OperatePatientGUI.java:49:	Local variable 'label' could be declared final
+src/view/OperatePatientGUI.java:51:	Local variable 'rooms' could be declared final
+src/view/OperatePatientGUI.java:63:	Local variable 'confirm' could be declared final
+src/view/PatientInfoGUI.java:28:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/view/PatientInfoGUI.java:29:	Private field 'width' could be made final; it is only initialized in the declaration or constructor.
+src/view/PatientInfoGUI.java:30:	Private field 'height' could be made final; it is only initialized in the declaration or constructor.
+src/view/PatientInfoGUI.java:32:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/PatientInfoGUI.java:33:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/PatientInfoGUI.java:34:	Possible unsafe assignment to a non-final static field in a constructor.
+src/view/PatientInfoGUI.java:35:	This final field could be made static
+src/view/PatientInfoGUI.java:36:	Private field 'fac' could be made final; it is only initialized in the declaration or constructor.
+src/view/PatientInfoGUI.java:52:	Local variable 'west' could be declared final
+src/view/PatientInfoGUI.java:56:	Local variable 'east' could be declared final
+src/view/PatientInfoGUI.java:58:	Local variable 'south' could be declared final
+src/view/PatientInfoGUI.java:62:	Local variable 'labelName' could be declared final
+src/view/PatientInfoGUI.java:63:	Local variable 'labelSurname' could be declared final
+src/view/PatientInfoGUI.java:64:	Local variable 'labelCodFis' could be declared final
+src/view/PatientInfoGUI.java:65:	Local variable 'labelAge' could be declared final
+src/view/PatientInfoGUI.java:66:	Local variable 'labelSex' could be declared final
+src/view/PatientInfoGUI.java:67:	Local variable 'labelDisease' could be declared final
+src/view/PatientInfoGUI.java:68:	Local variable 'labelPriority' could be declared final
+src/view/PatientInfoGUI.java:69:	Local variable 'labelDoctor' could be declared final
+src/view/PatientInfoGUI.java:70:	Local variable 'labelOperated' could be declared final
+src/view/PatientInfoGUI.java:82:	Local variable 'name' could be declared final
+src/view/PatientInfoGUI.java:83:	Local variable 'surname' could be declared final
+src/view/PatientInfoGUI.java:84:	Local variable 'codFis' could be declared final
+src/view/PatientInfoGUI.java:85:	Local variable 'num' could be declared final
+src/view/PatientInfoGUI.java:86:	Local variable 'age' could be declared final
+src/view/PatientInfoGUI.java:87:	Local variable 'sex' could be declared final
+src/view/PatientInfoGUI.java:88:	Local variable 'disease' could be declared final
+src/view/PatientInfoGUI.java:89:	Local variable 'priority' could be declared final
+src/view/PatientInfoGUI.java:90:	Local variable 'doctor' could be declared final
+src/view/PatientInfoGUI.java:112:	Local variable 'patientLog' could be declared final
+src/view/PatientInfoGUI.java:113:	Local variable 'log' could be declared final
+src/view/PatientInfoGUI.java:116:	Local variable 'scrollPane' could be declared final
+src/view/PatientInfoGUI.java:117:	Local variable 'logUpdate' could be declared final
+src/view/PatientInfoGUI.java:119:	Local variable 'scrollPane2' could be declared final
+src/view/PatientInfoGUI.java:120:	Local variable 'patientUpdate' could be declared final
+src/view/PatientInfoGUI.java:122:	Local variable 'updateLog' could be declared final
+src/view/PatientInfoGUI.java:130:	Local variable 'dismiss' could be declared final
+src/view/PatientInfoGUI.java:141:	Local variable 'treatPatient' could be declared final
+src/view/PatientInfoGUI.java:151:	Local variable 'operate' could be declared final
+src/view/PatientListGUI.java:24:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/view/PatientListGUI.java:25:	Private field 'width' could be made final; it is only initialized in the declaration or constructor.
+src/view/PatientListGUI.java:26:	Private field 'height' could be made final; it is only initialized in the declaration or constructor.
+src/view/PatientListGUI.java:27:	This final field could be made static
+src/view/PatientListGUI.java:28:	Private field 'fac' could be made final; it is only initialized in the declaration or constructor.
+src/view/PatientListGUI.java:34:	Local variable 'frame' could be declared final
+src/view/PatientListGUI.java:42:	Local variable 'canvas' could be declared final
+src/view/PatientListGUI.java:43:	Local variable 'scroll' could be declared final
+src/view/PatientListGUI.java:50:	Local variable 'info' could be declared final
+src/view/TreatPatientGUI.java:25:	Private field 'screenSize' could be made final; it is only initialized in the declaration or constructor.
+src/view/TreatPatientGUI.java:26:	Private field 'width' could be made final; it is only initialized in the declaration or constructor.
+src/view/TreatPatientGUI.java:27:	Private field 'height' could be made final; it is only initialized in the declaration or constructor.
+src/view/TreatPatientGUI.java:28:	Private field 'fac' could be made final; it is only initialized in the declaration or constructor.
+src/view/TreatPatientGUI.java:35:	Local variable 'frame' could be declared final
+src/view/TreatPatientGUI.java:43:	Local variable 'canvas' could be declared final
+src/view/TreatPatientGUI.java:46:	Local variable 'doctor' could be declared final
+src/view/TreatPatientGUI.java:50:	Local variable 'ward' could be declared final
+src/view/TreatPatientGUI.java:54:	Local variable 'confirm' could be declared final

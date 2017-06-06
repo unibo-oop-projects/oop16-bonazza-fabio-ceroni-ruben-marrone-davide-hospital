@@ -1,0 +1,349 @@
+Found a 38 line (227 tokens) duplication in the following files: 
+Starting at line 42 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/AddDoctorGUI.java
+Starting at line 42 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/AddPatientGUI.java
+
+        frame.setTitle("Insert doctor info");
+        frame.setResizable(false);
+
+        //Panels
+        JPanel canvas = fac.createBoxPanel();
+        frame.add(canvas, BorderLayout.WEST);
+        JPanel canvas2 = fac.createBoxPanel();
+        frame.add(canvas2, BorderLayout.CENTER);
+        JPanel canvas3 = fac.createFlowPanel();
+        frame.add(canvas3,  BorderLayout.EAST);
+
+        //Labels and textfields
+        JLabel labelName = fac.createLabelRight("Name: ", font);
+        canvas.add(labelName);
+        JTextField textName = fac.createTextField();
+        canvas2.add(textName);
+
+        JLabel labelSurname = fac.createLabelRight("Surname: ", font);
+        canvas.add(labelSurname);
+        JTextField textSurname = fac.createTextField();
+        canvas2.add(textSurname);
+
+        JLabel labelCodFis = fac.createLabelRight("CodFis: ", font);
+        canvas.add(labelCodFis);
+        JTextField textCodFis = fac.createTextField();
+        canvas2.add(textCodFis);
+
+        JLabel labelAge = fac.createLabelRight("Age: ", font);
+        canvas.add(labelAge);
+        JTextField textAge = fac.createTextField();
+        canvas2.add(textAge);
+
+        JLabel labelSex = fac.createLabelRight("Sex: ", font);
+        canvas.add(labelSex);
+        JComboBox<String> textSex = fac.createCombo(Enums.Sexes.getSexNames());
+        canvas2.add(textSex);
+
+        JLabel labelSpec = fac.createLabelRight("Specialization: ", font);
+=====================================================================
+Found a 24 line (114 tokens) duplication in the following files: 
+Starting at line 32 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/test/PatientImplTest.java
+Starting at line 33 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/test/WardImplTest.java
+
+    @Before
+    public void setUp() throws Exception {
+        w = new WardImpl("Medicine",100);
+         p = new PatientImpl.Builder()
+                .name("Mario")
+                .surname("Rossi")
+                .codfis("MRARSS137492789K")
+                .sex("Male")
+                .disease("mal di pancia")
+                .age(10)
+                .priority("High")
+                .build(); 
+         d = new DoctorImpl.Builder()
+                 .name("Carlo")
+                 .surname("Conti")
+                 .age(34)
+                 .codfis("fdfg")
+                 .sex("Other")
+                 .specializ("Oncologist")
+                 .build();
+    }
+
+    @Test
+    public final void testGetName() {
+=====================================================================
+Found a 20 line (90 tokens) duplication in the following files: 
+Starting at line 170 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/model/DoctorImpl.java
+Starting at line 211 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/model/PatientImpl.java
+
+    }
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((codfis == null) ? 0 : codfis.hashCode());
+        return result;
+    }
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final DoctorImpl other = (DoctorImpl) obj;
+=====================================================================
+Found a 17 line (89 tokens) duplication in the following files: 
+Starting at line 29 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/test/DoctorImplTest.java
+Starting at line 35 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/test/PatientImplTest.java
+Starting at line 37 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/test/WardImplTest.java
+
+        p = new PatientImpl.Builder()
+                .name("Mario")
+                .surname("Rossi")
+                .codfis("MRARSS137492789K")
+                .sex("Male")
+                .disease("mal di pancia")
+                .age(10)
+                .priority("High")
+                .build(); 
+         d = new DoctorImpl.Builder()
+                 .name("Carlo")
+                 .surname("Conti")
+                 .age(34)
+                 .codfis("fdfg")
+                 .sex("Other")
+                 .specializ("Oncologist")
+                 .build();
+=====================================================================
+Found a 17 line (82 tokens) duplication in the following files: 
+Starting at line 190 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/MainGUI.java
+Starting at line 223 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/MainGUI.java
+
+                info.addActionListener(b -> new PatientInfoGUI(p, true));
+                center.add(info);
+                center.add(factory.createLabel("", stdFont));
+                center.add(factory.createSep());
+            });
+            center.revalidate();
+        } catch (IllegalStateException e) {
+            center.removeAll();
+            center.repaint();
+            center.add(factory.createLabel(e.getMessage(), stdFont));
+            center.revalidate();
+        }
+    }
+    /**
+     * Public method to refresh waiting patients list on main GUI.
+     */
+    public static void refreshWaiting() {
+=====================================================================
+Found a 14 line (77 tokens) duplication in the following files: 
+Starting at line 97 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/AddDoctorGUI.java
+Starting at line 103 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/AddPatientGUI.java
+
+                MainGUI.refreshDoctors();
+            } catch (NumberFormatException e) {
+                    JOptionPane.showMessageDialog(frame, "Invalid age");
+            } catch (IllegalArgumentException e) {
+                JOptionPane.showMessageDialog(frame, e.getMessage());
+            } catch (IllegalStateException e) {
+                JOptionPane.showMessageDialog(frame, e.getMessage());
+            }
+        });
+        canvas3.add(confirm);
+        frame.setVisible(true);
+        frame.pack();
+    }
+}
+=====================================================================
+Found a 41 line (75 tokens) duplication in the following files: 
+Starting at line 60 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/model/DoctorImpl.java
+Starting at line 65 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/model/PatientImpl.java
+
+        public Builder name(final String n) {
+            this.name1 = n;
+            return this;
+        }
+        /**
+         * adds the surname.
+         * 
+         * @param c surname
+         * @return doctor
+         */
+        public Builder surname(final String c) {
+            this.surname1 = c;
+            return this;
+        }
+        /**
+         * adds the fiscal code.
+         * 
+         * @param cf fiscal code
+         * @return doctor
+         */
+        public Builder codfis(final String cf) {
+            this.codfis1 = cf;
+            return this;
+        }
+        /**
+         * adds the sex.
+         * 
+         * @param s sex
+         * @return doctor
+         */
+        public Builder sex(final String s) {
+            this.sex1 = Sexes.getFromString(s);
+            return this;
+        }
+        /**
+         * adds the age.
+         * 
+         * @param a age
+         * @return doctor
+         */
+        public Builder age(final int a) {
+=====================================================================
+Found a 21 line (63 tokens) duplication in the following files: 
+Starting at line 123 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/model/DoctorImpl.java
+Starting at line 142 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/model/PatientImpl.java
+
+            return new DoctorImpl(this.name1, this.surname1, this.codfis1, this.sex1, this.specialization1, this.age1, this.assignedPatients1, this.inSurgery); 
+        }
+    }
+    @Override
+    public String getName() {
+        return this.name;
+    }
+    @Override
+    public String getSurname() {
+        return this.surname;
+    }
+    @Override
+    public String getCodfis() {
+        return this.codfis;
+    }
+    @Override
+    public String getSex() {
+        return this.sex.getSex();
+    }
+    @Override
+    public String getSpecialization() {
+=====================================================================
+Found a 13 line (61 tokens) duplication in the following files: 
+Starting at line 189 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/model/DoctorImpl.java
+Starting at line 230 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/model/PatientImpl.java
+
+        final DoctorImpl other = (DoctorImpl) obj;
+        if (codfis == null) {
+            if (other.codfis != null) {
+                return false;
+            }
+        } else if (!codfis.equals(other.codfis)) {
+            return false;
+        }
+        return true;
+    }
+    @Override
+    public String toString() {
+        return this.name + " " + this.surname + ": " + this.getSpecialization() + ", Code: " + this.codfis;
+=====================================================================
+Found a 14 line (61 tokens) duplication in the following files: 
+Starting at line 193 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/MainGUI.java
+Starting at line 226 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/MainGUI.java
+Starting at line 309 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/MainGUI.java
+
+                center.add(factory.createSep());
+            });
+            center.revalidate();
+        } catch (IllegalStateException e) {
+            center.removeAll();
+            center.repaint();
+            center.add(factory.createLabel(e.getMessage(), stdFont));
+            center.revalidate();
+        }
+    }
+    /**
+     * Public method to refresh waiting patients list on main GUI.
+     */
+    public static void refreshWaiting() {
+=====================================================================
+Found a 15 line (56 tokens) duplication in the following files: 
+Starting at line 175 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/model/DoctorImpl.java
+Starting at line 216 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/model/PatientImpl.java
+Starting at line 92 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/model/WardImpl.java
+
+        result = prime * result + ((codfis == null) ? 0 : codfis.hashCode());
+        return result;
+    }
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final DoctorImpl other = (DoctorImpl) obj;
+=====================================================================
+Found a 5 line (55 tokens) duplication in the following files: 
+Starting at line 26 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/AddDoctorGUI.java
+Starting at line 26 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/AddPatientGUI.java
+
+    private Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+    private int width = (int) screenSize.getWidth();
+    private int height = (int) screenSize.getHeight();
+    private GUIFactory fac = new MyGUIFactory();
+    private String name, surname, codFis, sex, spec;
+=====================================================================
+Found a 14 line (52 tokens) duplication in the following files: 
+Starting at line 193 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/MainGUI.java
+Starting at line 226 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/MainGUI.java
+Starting at line 263 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/MainGUI.java
+Starting at line 309 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/MainGUI.java
+
+                center.add(factory.createSep());
+            });
+            center.revalidate();
+        } catch (IllegalStateException e) {
+            center.removeAll();
+            center.repaint();
+            center.add(factory.createLabel(e.getMessage(), stdFont));
+            center.revalidate();
+        }
+    }
+    /**
+     * Public method to refresh waiting patients list on main GUI.
+     */
+    public static void refreshWaiting() {
+=====================================================================
+Found a 10 line (51 tokens) duplication in the following files: 
+Starting at line 82 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/AddDoctorGUI.java
+Starting at line 87 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/AddPatientGUI.java
+
+        canvas2.add(textSpec);
+
+        //confirm button
+        JButton confirm = fac.createButton("Confirm");
+        confirm.addActionListener(a -> {
+            try {
+                name = textName.getText();
+                surname = textSurname.getText();
+                codFis = textCodFis.getText();
+                sex = textSex.getSelectedItem().toString();
+=====================================================================
+Found a 7 line (50 tokens) duplication in the following files: 
+Starting at line 36 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/OperatePatientGUI.java
+Starting at line 34 of /home/danysk/Dropbox/Didattica/2016-17/Programmazione ad Oggetti/Progetti/oop16-bonazza-fabio-ceroni-ruben-marrone-davide-hospital/src/view/TreatPatientGUI.java
+
+    public OperatePatientGUI(final Patient patient) {
+        JFrame frame = new JFrame();
+        frame.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+        frame.setSize(width / 3, height / 3);
+        frame.setLocationByPlatform(true);
+        frame.setLayout(new BorderLayout());
+        frame.setTitle("Assign patient to an operating room");
