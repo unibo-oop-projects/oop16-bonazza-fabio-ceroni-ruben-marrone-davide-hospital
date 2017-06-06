@@ -54,9 +54,9 @@ public final class PatientImpl implements Patient, Serializable {
         private String log1 = "";
         private int age1;
         private Priorities priority1;
-        private final boolean isoperated1 = false; //NOPMD
-        private final Doctor doctor1 = null; //NOPMD
-        private final Ward ward1 = null; //NOPMD
+        private final boolean isoperated1 = false;
+        private final Doctor doctor1 = null;
+        private final Ward ward1 = null;
         /**
          * adds the name. 
          * @param n name
@@ -138,7 +138,7 @@ public final class PatientImpl implements Patient, Serializable {
             if (this.name1.isEmpty() || this.surname1.isEmpty() || this.codfis1.isEmpty() || disease1.isEmpty() || age1 < 0) { 
                     throw new IllegalArgumentException("Invalid Input");
             }
-            return new PatientImpl(this.name1, this.surname1, this.codfis1, this.sex1, this.disease1, this.log1, this.age1, this.priority1, this.isoperated1, //NOPMD
+            return new PatientImpl(this.name1, this.surname1, this.codfis1, this.sex1, this.disease1, this.log1, this.age1, this.priority1, this.isoperated1,
                     this.doctor1, this.ward1);
         }
     }

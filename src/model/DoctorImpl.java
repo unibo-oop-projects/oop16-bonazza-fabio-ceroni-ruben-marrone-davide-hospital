@@ -50,7 +50,7 @@ public final class DoctorImpl implements Doctor, Serializable {
         private Specializations specialization1;
         private int age1;
         private final List<Patient> assignedPatients1 = new ArrayList<>();
-        private final boolean inSurgery = false; //NOPMD
+        private final boolean inSurgery = false;
         /**
          * adds the name.
          * 
@@ -120,7 +120,7 @@ public final class DoctorImpl implements Doctor, Serializable {
             if (this.name1.isEmpty() || this.surname1.isEmpty() || this.codfis1.isEmpty() || age1 < 0) {
                     throw new IllegalArgumentException("Invalid Input");
             }
-            return new DoctorImpl(this.name1, this.surname1, this.codfis1, this.sex1, this.specialization1, this.age1, this.assignedPatients1, this.inSurgery); //NOPMD
+            return new DoctorImpl(this.name1, this.surname1, this.codfis1, this.sex1, this.specialization1, this.age1, this.assignedPatients1, this.inSurgery);
         }
     }
     @Override
